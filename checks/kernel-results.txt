@@ -1,0 +1,9 @@
+Passed n=2, s=7, D=1, proper reduced denominators=()
+Passed n=4, s=9, D=2, proper reduced denominators=(2, 4)
+Passed n=4, s=10, D=3, proper reduced denominators=(2, 3, 6)
+Passed n=2, s=12, D=5, proper reduced denominators=(5, 10)
+Passed n=2, s=13, D=5, proper reduced denominators=(2, 5, 10)
+Checked 1146 Laurent coefficients and 90 independent function evaluations.
+Checked 960 finite-tail sums; 462 needed cancellation between separately nonintegral terms.
+First genuine cancellation (n,s,i,j,theta,k,ell,primes): (4, 9, 0, 0, Fraction(1, 4), 2, 1, [5])
+Checked 538 signed-mass recurrences and 7320 analytic-basis zeros or upper bounds.

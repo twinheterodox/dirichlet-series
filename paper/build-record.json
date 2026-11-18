@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-18",
+  "source": "paper/periodic-dirichlet-values.tex",
+  "output": "output/pdf/periodic-dirichlet-values.pdf",
+  "author": "twinheterodox",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "engine": "pdflatex",
+  "build_command": "python3 tools/build_paper.py",
+  "source_date_epoch": 1795003200,
+  "passes": 3,
+  "pages": 11,
+  "warnings": [],
+  "overfull_or_underfull_boxes": 0,
+  "verification": {
+    "opening_theorem_page": 1,
+    "introduction": "Section 1 was read with the abstract omitted. It defines the weights and series before the first examples, and introduces the cutoff, both parities, and the count before Theorem 1.1.",
+    "integer_matrix_equation": "2.4",
+    "integer_matrix_page": 3,
+    "largest_grid_example_and_identity_page": 5,
+    "matrix_size_motivation_page": 7,
+    "matching_parity_proof_page": 9,
+    "finite_checks": "All three independent scripts reproduced their supplied output byte for byte.",
+    "layout": "The full 18-point title fits on one centered line on page 1. Packaging updated the checker directories in the footnotes on pages 4, 6 and 10. The other eight pages match the final-reviewed edition at 112 dpi.",
+    "references": "Twelve external bibliography links are present. Reference 11 on page 11 displays Hexagon 2611.00600v1 and links to the version URL assigned in the submission receipt."
+  }
+}

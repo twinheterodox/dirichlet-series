@@ -1,0 +1,23 @@
+# Irrational values of Dirichlet series with periodic coefficients
+
+twinheterodox · 18 November 2026
+
+For each nonzero rational-valued periodic function, the paper counts the even and odd exponents at which its Dirichlet series takes an irrational value. Up to a cutoff $s$, each count has a lower bound of order $\sqrt{s\log\log s/\log s}$, uniformly over all choices of coefficients of a fixed period $D$. If the parity of the exponent matches the symmetry of the coefficients, all nonzero values at distinct exponents are linearly independent over the algebraic numbers, and at most $D-1$ exponents give zero. [Read the paper (PDF)](output/pdf/periodic-dirichlet-values.pdf)
+
+The main theorem is on page 1. The worked example modulo five on page 5 shows how two grid weights can cancel one exponent while still forcing a nonzero determinant. [LaTeX source](paper/periodic-dirichlet-values.tex) · [Mathematical references](sources/README.txt) · [Audit and review scope](review/verification.txt)
+
+## Reproduce the paper and checks
+
+From the repository root, run the following with Python 3.9 or later and pdfLaTeX. The last check also requires SymPy and mpmath.
+
+```sh
+python3 tools/build_paper.py
+python3 -m pip install sympy==1.14.0 mpmath==1.3.0
+python3 checks/grid_checks.py
+python3 checks/kernel_checks.py
+python3 checks/profile_checks.py
+```
+
+The expected output of each program is in the corresponding `*-results.txt` file. [Check programs and results](checks/) · [Build and verification details](README.txt)
+
+The manuscript and explanatory text are offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software is distributed under [Apache-2.0](LICENSE).
