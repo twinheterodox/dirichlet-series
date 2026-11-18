@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-18",
+  "source": "paper/growing-period-dirichlet-values.tex",
+  "output": "output/pdf/growing-period-dirichlet-values.pdf",
+  "author": "twinheterodox",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "engine": "pdflatex",
+  "build_command": "python3 tools/build_paper.py",
+  "source_date_epoch": 1795003200,
+  "passes": 3,
+  "pages": 10,
+  "warnings": [],
+  "overfull_or_underfull_boxes": 0,
+  "verification": {
+    "main_theorem_and_universal_bound_page": 1,
+    "kumar_tosi_v1_footnote_page": 2,
+    "first_grid_count_page": 4,
+    "integer_matrix_page": 5,
+    "grouped_finite_correction_identity_page": 6,
+    "sparse_modulo_five_corollary_page": 9,
+    "layout": "All ten revised pages were rendered and visually inspected. The title occupies one line.",
+    "references": "Thirteen distinct external bibliography links on page 10 and a version-specific arXiv link in the page-two footnote.",
+    "reproduction": "A clean temporary project reproduced the reader PDF and the project grid-check output byte for byte. The supplied independent verification program also reproduced its recorded JSON byte for byte."
+  },
+  "review_stage": "A final independent audit of the exposition revision verified Theorem 1.1 and Corollary 6.1. The current reader copy incorporates the audit’s footnote and shorter proof of (2.7). Its four formal statements and 46 displayed formulas match the audited copy byte for byte."
+}

@@ -1,0 +1,24 @@
+Independent audit of the 18 November 2026 exposition revision
+
+The auditor found no mathematical gap in Theorem 1.1 or Corollary 6.1.
+The review covered uniformity in the period and coefficient profile,
+the signed-moment nonvanishing criterion, integerization of the grouped
+finite corrections, the two limiting arguments and the modulo-five
+coefficient for each of the two character components.
+
+The audit identified a gap in the nonvanishing argument of Kumar and
+Tosi, arXiv:2610.41458v1, by checking their Lemma 18 for a=b=1 and
+ℓ=h=y=0. The current paper records the counterexample in the footnote on
+page 2 and cites the signed-moment criterion used for its own proof.
+The direct count of the first grid supporting a fraction in (2.7) also
+comes from this audit. The authoring session checked these transfers and
+verified all four formal statements and all 46 displayed formulas against
+the audited version.
+
+The independent program tested 576 period/cutoff pairs, 3,217 first-grid
+counts, and 32 sparse fraction sets. Its exact arithmetic checks cover
+40 rational functions, 1,012 local coefficients and 1,440 grouped
+corrections. In 427 of these groups an individual term still has a
+denominator after scaling, and the group sum is an integer. The source
+and expected output are checks/independent-checks.py and
+checks/independent-results.json in the repository.

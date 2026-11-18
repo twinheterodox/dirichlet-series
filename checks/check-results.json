@@ -1,0 +1,11 @@
+{
+  "denominator_limit": 3200,
+  "dyadic_cutoffs": 27,
+  "lcm_fibers": 1102,
+  "maximum_cutoff": 40,
+  "method": "exact fractions and integer sieve",
+  "period_cutoffs": 106,
+  "sparse_pairs": 14,
+  "status": "PASS",
+  "truncated_prime_means": 60
+}

@@ -1,0 +1,34 @@
+{
+  "grids": {
+    "period_cutoff_pairs": 576,
+    "physical_grid_fibers": 3217,
+    "sparse_pair_set_equalities": 32
+  },
+  "arithmetic": {
+    "rational_functions": 40,
+    "local_coefficients": 1012,
+    "grouped_corrections": 1440,
+    "groups_requiring_cancellation": 427
+  },
+  "example_of_cancellation": {
+    "n": 2,
+    "s": 5,
+    "theta": [
+      "1/3",
+      "2/3"
+    ],
+    "i": 0,
+    "j": 0,
+    "k": 2,
+    "v": 1,
+    "x": "1/3",
+    "individual_denominators": [
+      1,
+      1,
+      1,
+      8,
+      8
+    ],
+    "scaled_group_sum": "-185490"
+  }
+}
