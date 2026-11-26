@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-26",
+  "source": "paper/three-node-denominator-test.tex",
+  "pdf": "output/pdf/three-node-denominator-test.pdf",
+  "command": "make pdf",
+  "engine": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 4,
+  "pdf_author": "twinheterodox",
+  "verification": [
+    "A build from a clean source copy produced the same four pages of extracted text. Both final TeX logs had no unresolved references or box warnings.",
+    "All four pages were rendered and inspected. External links and the one-line title were checked.",
+    "With python-flint 0.9.0 the seven default computational records reproduced byte-for-byte. The first exact fraction was checked in lowest terms. The 574 congruences modulo prime squares at the first two cutoffs were replayed."
+  ]
+}

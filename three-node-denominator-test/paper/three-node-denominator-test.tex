@@ -1,0 +1,335 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,left=.94in,right=.94in,top=.84in,bottom=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{hyperref}
+\definecolor{linkblue}{HTML}{174D85}
+\hypersetup{colorlinks=true,allcolors=linkblue,
+  pdftitle={A three-node denominator test for approximations to beta(4)},
+  pdfauthor={twinheterodox},
+  pdfsubject={An addendum on signed moment determinants}}
+\urlstyle{same}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1em}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries A three-node denominator test for approximations to \(\boldsymbol{\beta(4)}\)\par}
+  \vspace{.65em}
+  twinheterodox\\
+  {\small Prepared with Codex}\\[.3em]
+  {\small 26 November 2026}
+\end{center}
+
+\begin{abstract}
+For signed two-by-two moment approximations to \(\beta(4)\), the row
+values at \(1,3,5\) can determine the denominator at every sufficiently
+large prime in an interval. We give a test for a fourth power to survive
+in lowest terms and a condition for cancellation to persist at the next
+node. An explicit family achieves exponential accuracy and cancels prime
+factors throughout one interval. The primes in the adjacent interval
+alone force its errors multiplied by the reduced denominators to grow
+exponentially.
+\end{abstract}
+
+\section{Which primes survive in the denominator?}
+Write \(B=\beta(4)=1-3^{-4}+5^{-4}-7^{-4}+\cdots\).
+If \(B=A/D\) with \(D>0\), every nonzero \(qB-a\) with \(a,q\in\Z\)
+has absolute value at least \(1/D\). The classical irrationality
+criterion therefore asks for \(0<|qB-a|\to0\) \cite[\S1]{Zudilin}.
+The first approximation below is within \(1.124\times10^{-15}\) of
+\(B\) and has a \(3102\)-digit denominator in lowest terms. Which
+prime factors already suffice to rule out this family? The companion
+supplement detects primes in Euler--Boole approximations by inspecting
+short partial sums \cite[\S4]{Supplement}. Here the approximant has a
+second term that can cancel those primes.
+
+Let \(\chi\) be the nonprincipal character modulo \(4\), with
+\(\chi(1)=1\) and \(\chi(3)=-1\). Choose rational-valued functions
+\(f,g\) on the positive odd integers \(k\le N\).
+At each cutoff \(m\le N\) we use the same \(f,g\) and sum over
+positive odd \(k\le m\). Put
+\[
+ S_m=\sum\frac{\chi(k)}{k^4},\qquad
+ U_m=\sum\frac{\chi(k)f(k)}{k^3},\qquad
+ V_m=\sum\frac{\chi(k)g(k)}{k^3},\qquad
+ W_m=\sum\frac{\chi(k)f(k)g(k)}{k^2}.
+\]
+The determinant and its rational zero are
+\begin{equation}\label{eq:root}
+ \det\begin{pmatrix} S_m-X&U_m\\ V_m&W_m\end{pmatrix},
+ \qquad R_m=S_m-\frac{U_m V_m}{W_m}\quad(W_m\ne0).
+\end{equation}
+If \(N/7<p\le N/5\) for a prime \(p>5\), the odd multiples of \(p\)
+in the sums are \(p,3p,5p\). When \(f(pk)=f(k)\) and \(g(pk)=g(k)\),
+we can read their contributions from the nodes \(1,3,5\).
+
+\begin{proposition}\label{prop:local}
+Let \(p\) be an odd prime with \(p\le N<p^2\) and \(m=\lfloor N/p\rfloor\).
+Assume all values of \(f,g\) are \(p\)-integral and that
+\(f(pk)=f(k),\ g(pk)=g(k)\) for odd \(k\le m\).
+If \(W_m\) is a \(p\)-adic unit, then \(W_N\ne0\) and
+\begin{equation}\label{eq:local}
+ p^4 R_N\equiv\chi(p)R_m\pmod{p^2}.
+\end{equation}
+Write \(R_N=a_N/q_N\) in lowest terms with \(q_N>0\).
+If \(R_m\) is a \(p\)-adic unit, then \(v_p(q_N)=4\).
+If \(R_m=0\), then \(v_p(q_N)\le2\).
+\end{proposition}
+
+\begin{proof}
+In the localization \(\Z_{(p)}\), split each sum into multiples of \(p\)
+and terms with denominator prime to \(p\). Multiplicativity of \(\chi\)
+gives
+\begin{align*}
+ p^4S_N&\equiv\chi(p)S_m\pmod{p^4},&
+ p^3U_N&\equiv\chi(p)U_m\pmod{p^3},\\
+ p^3V_N&\equiv\chi(p)V_m\pmod{p^3},&
+ p^2W_N&\equiv\chi(p)W_m\pmod{p^2}.
+\end{align*}
+The last expression is a unit. Subtract
+\((p^3U_N)(p^3V_N)/(p^2W_N)\) from \(p^4S_N\) and reduce modulo
+\(p^2\). This gives \eqref{eq:local} and both valuation assertions.
+\end{proof}
+
+\section{How the third node changes the answer}
+Section~\ref{sec:family} constructs rows with the following values at
+every cutoff. Under the assumptions of Proposition~\ref{prop:local},
+these entries determine the outcome in both prime intervals.
+\begin{center}
+\begin{tabular}{@{}c r r r@{}}
+\toprule
+Odd node \(k\)&Weight \(w_k=\chi(k)/k^4\)&\(u_k=kf(k)\)&\(v_k=kg(k)\)\\
+\midrule
+1 & \(1\)     & \(1\) & \(1\)\\
+3 & \(-1/81\) & \(1\) & \(3\)\\
+5 & \(1/625\) & \(5\) & \(-620\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the first two nodes \(u_k=1\), so \(U_3=S_3\) and \(W_3=V_3\).
+Consequently \(R_3=0\), just as \(R_1=0\). For \(N/5<p\le N\),
+only one or two odd multiples occur. Proposition~\ref{prop:local}
+then gives \(v_p(q_N)\le2\) whenever its hypotheses hold.
+
+There is a precise condition for the third node to preserve that
+cancellation. On an initial set of nodes write
+\((S,U,V,W)=\sum_k w_k(1,u_k,v_k,u_kv_k)\).
+Suppose \(SW=UV\) and \(S\ne0\). Adding a node of nonzero weight \(w\)
+and values \(u,v\) gives
+\begin{equation}\label{eq:update}
+ (S+w)(W+wuv)-(U+wu)(V+wv)
+   =wS\left(u-\frac US\right)\left(v-\frac VS\right).
+\end{equation}
+The constant term of the determinant stays zero
+precisely when at least one of the new values equals its earlier
+signed weighted mean. If \(W+wuv\ne0\), this also characterizes a
+zero root on the enlarged set. At nodes \(1,3\) the means are \(1\) and
+\((1-3/81)/(1-1/81)=39/40\). Thus \(R_5=0\) would require
+\(u_5=1\) or \(v_5=39/40\).
+
+For the displayed rows \(u_5=5\) and \(v_5=-620\).
+Substitution in \eqref{eq:root}, or division of \eqref{eq:update} by
+the updated \(W\), gives
+\begin{equation}\label{eq:three}
+ W_5=-\frac{2698}{675},\qquad R_5=\frac{99356}{101175}.
+\end{equation}
+Both are units at all but finitely many primes. If the rows satisfy
+Proposition~\ref{prop:local} throughout \(N/7<p\le N/5\), every
+sufficiently large prime in this interval has \(v_p(q_N)=4\).
+Summing \(4\log p\) over these primes and using
+\(\sum_{p\le x}\log p\sim x\) gives
+\begin{equation}\label{eq:cost}
+ \liminf_{N\to\infty}\frac{\log q_N}{N}
+ \ \ge\ 4\left(\frac15-\frac17\right)=\frac8{35}.
+\end{equation}
+The limit inferior is over the cutoffs satisfying the hypotheses.
+Changing row values beyond node \(5\) preserves the bound under the same
+integrality and dilation conditions. In particular, any real error of
+the form \(\exp(-\lambda N+o(N))\) with \(\lambda<8/35\) yields
+exponentially growing \(\lvert q_N B-a_N\rvert\).
+
+For comparison, replace \(u_5=5\) in the table by \(u_5=1\).
+Then \(W_5=-98/3375\ne0\) and \eqref{eq:update} gives \(R_5=0\).
+Rows with these initial values and the same dilation and integrality
+properties save at least two powers in the second interval as well.
+
+\section{A family with exponentially small real error}\label{sec:family}
+Divisor weights will prescribe the first three nodes. A free parameter
+affecting only later nodes will let us tune the real error.
+
+Take \(N=1620J\) with \(J\) a positive integer. Define
+\[
+ F_b(z)=(1-9z)(1-27z)(1+110z/3+bz^2),\qquad G(y)=1-125y.
+\]
+Write \(A_{3^j}=[z^j]F_b(z)\) and \(C_{5^j}=[y^j]G(y)\). With
+all other coefficients zero, let
+\[
+ f(k)=\sum_{d\mid k}\chi(d)A_d,\qquad
+ g(k)=\sum_{e\mid k}\chi(e)C_e .
+\]
+The coefficient \(A_3=2/3\) gives \(f(3)=1/3\), and \(C_5=-125\)
+gives \(g(5)=-124\), producing the table above. The parameter \(b\)
+first enters at \(d=9\). For a dyadic \(b\) both weights are
+\(p\)-integral and invariant under multiplication by \(p\) for
+every prime \(p>5\). It remains to choose \(b\).
+
+For \(s>1\), weighting the odd terms of the Dirichlet series for
+\(\beta(s)\) by \(f(k)\) multiplies its sum by \(F_b(3^{-s})\).
+Indeed each \(A_d\) contributes \(A_d\,d^{-s}\beta(s)\) upon summing over
+multiples of \(d\). The factor for \(g\) is \(G(5^{-s})\), and for
+\(fg\) it is the product, since \(d\) and \(e\) are coprime.
+The equalities \(F_b(3^{-3})=F_b(3^{-2})=G(5^{-3})=0\)
+therefore make the infinite sums defining \(U,V,W\) vanish.
+Their finite sums can now be evaluated as tails.
+
+For \(4\mid L\), the terms after \(L\) start at \(L+1\) with positive
+sign. Integrating their geometric sum gives
+\[
+ \beta(s)-\sum_{k\le L}\frac{\chi(k)}{k^s}
+ =\frac1{2\Gamma(s)}\int_0^\infty t^{s-1}e^{-Lt}\sech t\,\dd t.
+\]
+The largest dilation is \(D=81\cdot5=405\). Taking \(N=4DJ\)
+ensures \(4\mid N/(de)\) for every pair in the sums. Put
+\[
+ Z_{s,d}=\frac1{\Gamma(s)}\int_0^\infty
+             x^{s-1}e^{-x}\sech(dx/N)\,\dd x.
+\]
+For any array \(H_{s,d}\), use
+\(H_s^F=\sum_d A_d H_{s,d}\), \(H_s^G=\sum_e C_e H_{s,e}\) and
+\(H_s^{FG}=\sum_{d,e} A_dC_e H_{s,de}\).
+The tail formula gives \(U_N=-Z_3^F/(2N^3)\),
+\(V_N=-Z_3^G/(2N^3)\), and \(W_N=-Z_2^{FG}/(2N^2)\). Hence
+\begin{equation}\label{eq:error}
+ R_N-B=\frac{K_N(b)}{2N^4 Z_2^{FG}},\qquad
+ K_N(b)=Z_3^F Z_3^G-Z_{4,1}Z_2^{FG}.
+\end{equation}
+The numerator is affine in \(b\). To choose \(b\) using rational
+arithmetic, take \(M=3J\) terms from the expansion of \(\sech\) in
+each integral. At the largest dilation the least term occurs near
+\(M=\pi J\), as the gamma factor in \eqref{eq:scale} below shows.
+Writing \(\sech t=\sum_{j\ge0}E_{2j}t^{2j}/(2j)!\) near zero in
+terms of the signed Euler numbers \cite[\S24.2(ii)]{DLMF} gives the
+rational quantities
+\begin{equation}\label{eq:trunc}
+ T_{s,d}=\sum_{j=0}^{M-1} E_{2j}\binom{s+2j-1}{s-1}
+                   \left(\frac dN\right)^{2j}.
+\end{equation}
+Form \(\widehat K_N(b)=T_3^F T_3^G-T_{4,1}T_2^{FG}\), and let
+\(b^*\) be its zero. Round to a dyadic rational by setting
+\begin{equation}\label{eq:round}
+ t_N=\lceil N/64\rceil,\qquad
+ b_N=2^{-t_N}\left\lfloor 2^{t_N}b^*+\tfrac12\right\rfloor .
+\end{equation}
+Dyadic rounding introduces no odd prime in the denominator of \(b_N\).
+
+\begin{theorem}\label{thm:family}
+For all sufficiently large \(J\), \(b^*\) and the approximation
+\(R_N=a_N/q_N\) defined by \eqref{eq:root} and \eqref{eq:round}
+exist. With \(N=1620J\) and natural logarithms,
+\[
+ \lim_{J\to\infty}\frac{-\log|R_N-B|}{N}
+   =\lambda=\frac{1+\log(\pi/3)}{270},\qquad
+ \liminf_{J\to\infty}\frac{\log q_N}{N}\ge\frac8{35}.
+\]
+In particular \(\liminf_{J\to\infty}N^{-1}\log|q_N B-a_N|
+\ge 8/35-\lambda>0.22469\).
+\end{theorem}
+
+\begin{proof}
+The arithmetic bound is \eqref{eq:cost}. For the real bound we first
+compare a single integral with its truncation. Write \(r=\pi/2\) and
+\(\Delta_{s,d}=Z_{s,d}-T_{s,d}\). The signed Taylor remainder for
+\(\sech t\) from \cite[\S4]{Supplement} has sign \((-1)^M\) for \(t>0\).
+Its magnitude lies between \((1-3^{1-2M})H_M(t)\) and \(H_M(t)\), where
+\[
+ H_M(t)=\frac4\pi\,\frac{(t/r)^{2M}}{1+(t/r)^2}.
+\]
+Indeed the partial fraction expansion of \(\sech t\) is the alternating
+sum, over odd \(h=1,3,\ldots\), of
+\(4/[\pi h(1+(t/(hr))^2)]\), starting with positive sign. A finite
+geometric expansion leaves alternating remainders whose magnitudes
+decrease with \(h\). The second is at most \(3^{1-2M}\) times the first.
+
+After integration, the scale of this first remainder is
+\begin{equation}\label{eq:scale}
+ |\Delta_{s,d}|\asymp
+ \frac{\Gamma(s+2M)}{\Gamma(s)}
+            \left(\frac{d}{rN}\right)^{2M}.
+\end{equation}
+Indeed division of the integrated \(H_M\) by the right-hand side gives
+\((4/\pi)\,\mathbb E[1/(1+(dY/(rN))^2)]\), where \(Y\) has gamma law of
+shape \(s+2M\) and rate one. The expectation is at most one. Jensen's
+inequality bounds it below by \((1+(d/(rN))^2\mathbb E Y^2)^{-1}\),
+bounded away from zero since \(\mathbb E Y^2=(s+2M)(s+2M+1)\)
+and \(2M/N=1/270\).
+
+Stirling's formula in \eqref{eq:scale} gives
+\(\log|\Delta_{2,D}|/N\to
+(\log(D/(270r))-1)/270=-\lambda\).
+For \(d<D\), the ratio to \(|\Delta_{2,D}|\) has the extra factor
+\((d/D)^{2M}\) up to powers of \(N\). All truncation errors are therefore
+exponentially small. Integrating the bound
+\(\sech t=1-t^2/2+O(t^4)\) for \(t\ge0\) gives
+\(T_{s,d}=1-s(s+1)d^2/(2N^2)+O(N^{-4})\).
+
+We can now check that \(\widehat K_N\) has a unique zero for all
+large \(J\). Its constant term in \(N^{-1}\) vanishes identically.
+Putting \(c=G(25)/G(1)=781/31\), the coefficient of \(N^{-2}\) is
+\[
+ G(1)\big[(10-6c)F_b(1)+(3c-6)F_b(9)\big].
+\]
+This affine function is positive at \(b=-5\) and negative at \(b=-4\).
+Thus \(N^2\widehat K_N\) converges coefficientwise to an affine
+function with a simple zero \(b_0\in(-5,-4)\), and \(b^*,b_N\to b_0\).
+At either parameter \(Z_2^{FG}\to F_{b_0}(1)G(1)\ne0\).
+
+Finally \(D\) occurs only in \(Z_2^{FG}\), with coefficient
+\(A_{81}C_5=-30375b\). At \(b=b^*\), subtract
+\(\widehat K_N(b^*)=0\) in \eqref{eq:error}. All factors remain bounded,
+and the estimates after \eqref{eq:scale} leave
+\[
+ K_N(b^*)=-Z_{4,1}(-30375b^*)\Delta_{2,D}
+                 +o(|\Delta_{2,D}|).
+\]
+Its leading coefficient tends to \(30375b_0\ne0\).
+The slope of \(K_N\) is bounded, so rounding changes its value by
+\(O(2^{-N/64})=o(|\Delta_{2,D}|)\), since \((\log 2)/64>\lambda\).
+Equation \eqref{eq:error} gives the asserted rate and eventual
+nonvanishing. Multiplication by \(q_N\) yields the final bound.
+\end{proof}
+
+\section*{Verification}
+The program \texttt{checks/check\_approximations.py} in the addendum
+bundle constructs all seven fractions at \(N=1620\cdot2^j\),
+\(0\le j\le6\), in lowest terms, checks their prime valuations in
+both intervals and encloses their real errors by ball arithmetic using
+\(B=(\zeta(4,1/4)-\zeta(4,3/4))/256\). At the first two cutoffs it
+also recomputes the fractions by direct summation and verifies
+\eqref{eq:local} modulo \(p^2\) at every nonexceptional prime in both
+intervals.
+
+{\small
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{Zudilin} W.~Zudilin, A determinantal approach to irrationality,
+\emph{Constructive Approximation} \textbf{45} (2017), 301--310.
+\href{https://doi.org/10.1007/s00365-016-9333-7}{doi:10.1007/s00365-016-9333-7}.
+\bibitem{Supplement} twinheterodox,
+\emph{Investigations of irrationality constructions for \(\beta(4)\)},
+technical supplement (2026), \S4, Euler--Boole truncations at every
+endpoint.
+\href{https://github.com/twinheterodox/beta4/blob/main/output/pdf/beta4-investigations.pdf}{Repository PDF}.
+\bibitem{DLMF} K.~Dilcher, Bernoulli and Euler polynomials,
+in the \emph{NIST Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/24.2.ii}{\S24.2(ii)}.
+\end{thebibliography}}
+\end{document}

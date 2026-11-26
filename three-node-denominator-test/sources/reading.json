@@ -1,0 +1,31 @@
+{
+  "consulted_on": "2026-11-26",
+  "sources": [
+    {
+      "title": "A determinantal approach to irrationality",
+      "author": "Wadim Zudilin",
+      "version": "arXiv:1507.05697v2 (2 February 2016), published in Constructive Approximation 45 (2017), 301–310",
+      "source_url": "https://arxiv.org/abs/1507.05697v2",
+      "publication_url": "https://doi.org/10.1007/s00365-016-9333-7",
+      "pdf_retrieved_at_utc": "2026-10-27T21:41:50.979930+00:00",
+      "pdf_sha256": "5b9ce0da2370473eff453a436dcf2901ed886e58fd9521db01e5c1818166788c",
+      "reading_scope": "Section 1 gives the classical integer linear form criterion used in the introduction. Its extension under additional moment hypotheses is outside the argument of this addendum."
+    },
+    {
+      "title": "Investigations of irrationality constructions for β(4)",
+      "version": "Companion technical supplement dated 1 November 2026",
+      "source_url": "https://github.com/twinheterodox/beta4/blob/main/output/pdf/beta4-investigations.pdf",
+      "tex_path_from_repository_root": "supplement/sections/03-boole.tex",
+      "reading_scope": "Section 4 of the PDF. Read the reduction of a scalar beta partial sum at large primes, the Fourier derivation of the partial fractions of sech, and the two-sided bound on the signed Taylor remainder. The addendum applies the remainder bound to a finite collection of dilated tails."
+    },
+    {
+      "title": "NIST Digital Library of Mathematical Functions, §24.2(ii), Euler Numbers and Polynomials",
+      "author": "Karl Dilcher",
+      "version": "DLMF 1.2.8",
+      "source_url": "https://dlmf.nist.gov/24.2#ii",
+      "retrieved_at_utc": "2026-11-25T20:12:54.019806+00:00",
+      "html_sha256": "720d6279c244ae80652adadb122ef5d44b1664c865a52ae6df474a1b7d2ec6da",
+      "reading_scope": "The generating function fixes the normalization and signs of the Euler numbers in the truncated tails."
+    }
+  ]
+}

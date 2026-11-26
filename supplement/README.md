@@ -2,6 +2,8 @@
 
 [Read the supplement](../output/pdf/beta4-investigations.pdf) · [LaTeX entry point](beta4-investigations.tex) · [Final editorial reading](../planning/supplement-final-reading-2026-11-02.txt)
 
+The [three-node addendum](../three-node-denominator-test/output/pdf/three-node-denominator-test.pdf) develops the prime calculation in the Euler–Boole section for signed two-by-two moment determinants. In the example, the values at 1, 3 and 5 force an entire interval of primes to survive to the fourth power in the reduced denominator. The [source and exact checker](../three-node-denominator-test/README.md) accompany the note.
+
 This 67-page draft is a mathematical starting point for continuing the investigation behind the [focused determinant paper](../paper/README.md). Its substantial constructions can now be reconstructed from the text and accompanying certificate files, without recovering definitions or missing proof steps from research logs.
 
 The introduction explains the irrationality criterion and the denominator problem, then gives separate guides to the obstruction proofs and unfinished constructions. The case studies cover interleaved determinants, squared and unsquared quarter poles, the common-base polylogarithm ladder, endpoint interpolation, prime deletion, modular transformations, coupled period reductions, rationality-dependent sources, paired hypergeometric identities, compatible pole multipliers and slow logarithmic dilations. Each explains its motivation, supplies explicit formulas and established arguments, and identifies the remaining estimate or nonvanishing question.
