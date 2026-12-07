@@ -4,7 +4,7 @@ title: "Irrational values of Dirichlet series with growing period"
 type: software
 authors:
   - name: twinheterodox
-repository-code: "https://github.com/twinheterodox/growing-period-dirichlet-values"
+repository-code: "https://github.com/twinheterodox/dirichlet-series/tree/main/growing-period-dirichlet-values"
 license: Apache-2.0
 preferred-citation:
   type: report

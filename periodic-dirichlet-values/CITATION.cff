@@ -4,7 +4,7 @@ title: "Irrational values of Dirichlet series with periodic coefficients"
 type: software
 authors:
   - name: twinheterodox
-repository-code: "https://github.com/twinheterodox/periodic-dirichlet-values"
+repository-code: "https://github.com/twinheterodox/dirichlet-series/tree/main/periodic-dirichlet-values"
 license: Apache-2.0
 preferred-citation:
   type: report

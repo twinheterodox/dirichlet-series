@@ -1,4 +1,13 @@
-# Irrationality and linear independence of Dirichlet beta values
+# Dirichlet series and special values
+
+Project-owned material is available under the [Apache License, Version 2.0](LICENSE). Earlier license grants and third-party notices continue to apply.
+
+## Dirichlet series with periodic coefficients
+
+- [Irrational values of Dirichlet series with periodic coefficients](periodic-dirichlet-values/output/pdf/periodic-dirichlet-values.pdf) · [Source and checks](periodic-dirichlet-values/)
+- [Irrational values of Dirichlet series with growing period](growing-period-dirichlet-values/output/pdf/growing-period-dirichlet-values.pdf) · [Source and checks](growing-period-dirichlet-values/)
+
+## Irrationality and linear independence of Dirichlet beta values
 
 This repository collects research on even Dirichlet beta values. The project began with the irrationality question for
 
@@ -62,7 +71,7 @@ The canonical determinant's decay exceeds its available arithmetic cost by about
 
 ## Irrational values in shifted intervals
 
-**Versions:** v2 (current): [PDF](shifted-even-beta/output/pdf/shifted-even-beta.pdf) · [sources and checks](shifted-even-beta/) | v1: [PDF](https://github.com/twinheterodox/beta4/blob/shifted-even-beta-v1/shifted-even-beta/output/pdf/shifted-even-beta.pdf) · [sources and checks](https://github.com/twinheterodox/beta4/tree/shifted-even-beta-v1/shifted-even-beta).
+**Versions:** v2 (current): [PDF](shifted-even-beta/output/pdf/shifted-even-beta.pdf) · [sources and checks](shifted-even-beta/) | v1: [PDF](https://github.com/twinheterodox/dirichlet-series/blob/shifted-even-beta-v1/shifted-even-beta/output/pdf/shifted-even-beta.pdf) · [sources and checks](https://github.com/twinheterodox/dirichlet-series/tree/shifted-even-beta-v1/shifted-even-beta).
 
 Version 2 of the [shifted-interval paper](shifted-even-beta/output/pdf/shifted-even-beta.pdf) proves that, for every positive odd integer m, at least one of
 

@@ -8,7 +8,7 @@ The main theorem is on page 1. The worked example modulo five on page 5 shows ho
 
 ## Reproduce the paper and checks
 
-From the repository root, run the following with Python 3.9 or later and pdfLaTeX. The last check also requires SymPy and mpmath.
+From this paper’s directory, run the following with Python 3.9 or later and pdfLaTeX. The last check also requires SymPy and mpmath.
 
 ```sh
 python3 tools/build_paper.py

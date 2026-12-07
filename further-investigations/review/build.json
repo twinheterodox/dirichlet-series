@@ -8,7 +8,7 @@
     },
     {
       "path": "paper/references.tex",
-      "sha256": "b9396b2ace8e00c0d0c7e12581075fb3f74897689783320ade67fffeddb7ca34"
+      "sha256": "fd159a7cb5202a8d8f99755123467e49aa19eaece65d3b0b3e49d12460bb4cae"
     },
     {
       "path": "paper/sections/01-introduction.tex",
@@ -52,7 +52,7 @@
     }
   ],
   "pdf": "output/pdf/further-investigations.pdf",
-  "pdf_sha256": "8f8b8e46d1cf74d75203d877531249dd168c49610054b8db2c9c36fdb6a96a06",
+  "pdf_sha256": "76ed974a141b7de159578e2de1f232e844726817cd97f59445b078998299f4bf",
   "unresolved_references": false,
   "overfull_or_underfull_boxes": false,
   "scope": "Build and log checks; mathematical and visual reviews recorded separately."

@@ -1,10 +1,10 @@
 {
-  "pdf_sha256": "52cb98cb3d4346aa7a8837d6b899f0daaf7358b45fbeb9f1f125f5723f5d9018",
+  "pdf_sha256": "d34fa2ba475e361875b13b7ad3a96b34d3237429cac41f07540af1859c700842",
   "pages": 31,
   "warnings": [],
   "source_sha256": {
     "paper/arithmetic-investigations.tex": "6b64d8535acdb1d13d61b8b4b83dfa476e6878a989282f1ea8f22626fd34f4ca",
-    "paper/references.tex": "409823f3136d9d21ed14954532aa15401e6373f4d9829ed75997740822a55272",
+    "paper/references.tex": "61438f2929d1e59e6ff13acb0a32ab42a2e6616f7a97736fa1cd4ebffee829a5",
     "paper/sections/01-introduction.tex": "44ea40d69d1ab9f6ddad23e3837db085e31c1d2a79ba8d0b24db14fe06957696",
     "paper/sections/02-moments.tex": "490fc6ff3848eff54514fd8d0c100c48dabcad9fd62c3ffbe1fcceee8a138804",
     "paper/sections/03-valuations.tex": "c03ab714127e70c9a3985c26527055cff87d660eb02cf315235212098ff763bf",

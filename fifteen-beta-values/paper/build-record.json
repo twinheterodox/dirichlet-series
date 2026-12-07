@@ -10,10 +10,10 @@
     "paper/sections/05-nonvanishing.tex": "31ed9e7c58a8bbf00259091a2db2ebc154883f9863432f30d6d7cacbb9588da0",
     "paper/sections/06-computations.tex": "1e43177e18560e42048fd65dbfbaf476200285ede68ca47a5291f6ae8ebcee79",
     "paper/sections/appendix-small-primes.tex": "012a705fcb691af93abf7f29f275e9db53a16ea4c992d97b84fefb6b1c4dc745",
-    "paper/sections/references.tex": "8f2f416deaa0e6a237992230c6fe39560337fa5f9d7b0426ec2aa4e75526f1dd"
+    "paper/sections/references.tex": "e5bb088b96416c80c681ba69b90fb61dca5cb9584673ed734621d3558baef04a"
   },
   "pdf": "output/pdf/fifteen-beta-values.pdf",
-  "pdf_sha256": "9dd2620177a1b4ed14cd9bc0f21c81e34fe3d1ec3e083950d02641267299b934",
+  "pdf_sha256": "4038861ef66bf8c29d20e876ebd366f3e53b9378f4d15c268580f7f4d710740d",
   "unresolved_references": false,
   "overfull_boxes": false,
   "underfull_warnings": [],

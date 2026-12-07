@@ -15,7 +15,7 @@ D-1 zero exponents are lost. Theorem 1.1 defines both constants.
 
 Building the paper
 
-From the repository root use Python 3 and pdfLaTeX, with the AMS, Latin
+From this paper’s directory use Python 3 and pdfLaTeX, with the AMS, Latin
 Modern, geometry, microtype, xcolor, mathtools and hyperref packages.
 
   python3 tools/build_paper.py

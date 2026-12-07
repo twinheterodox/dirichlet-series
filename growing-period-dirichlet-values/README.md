@@ -8,7 +8,7 @@ For the real and imaginary parts of the quartic character modulo five, Corollary
 
 ## Reproduce the paper and its checks
 
-From the repository root, use Python 3.9 or later and a TeX Live installation with pdfLaTeX. Both checkers use the Python standard library.
+From this paper’s directory, use Python 3.9 or later and a TeX Live installation with pdfLaTeX. Both checkers use the Python standard library.
 
 ```sh
 python3 tools/build_paper.py
