@@ -1,0 +1,9 @@
+Two-tail identity passed 31340 profile/parity/weight cases at periods 1..7.
+Cases with integer witness: 106; exactly one tail residue zero: 20204; fraction reduced: 4552.
+Passed 171 Fourier/Bernoulli vs Hurwitz-sum evaluations, 85 decimal digits.
+Largest absolute discrepancy: 1.9303e-85
+Exact matching-parity zero example: D=3, f(n)=1-9*1_{3|n}, L_f(2)=0.
+Signed Hankel minor 1, certified sign -1, approximate relative enclosure width 3.4e-24.
+Signed Hankel minor 2, certified sign +1, approximate relative enclosure width 4.02e-21.
+Signed Hankel minor 3, certified sign +1, approximate relative enclosure width 1.5e-14.
+The enclosures use exact rational finite sums and a rigorous infinite-tail bound.

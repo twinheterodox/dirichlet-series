@@ -1,0 +1,10 @@
+/build/
+/tmp/
+/.codex/
+/.venv/
+__pycache__/
+*.py[cod]
+*.aux
+*.out
+*.log
+*.synctex.gz

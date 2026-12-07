@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript."
+title: "Irrational values of Dirichlet series with growing period"
+type: software
+authors:
+  - name: twinheterodox
+repository-code: "https://github.com/twinheterodox/growing-period-dirichlet-values"
+license: Apache-2.0
+preferred-citation:
+  type: report
+  title: "Irrational values of Dirichlet series with growing period"
+  authors:
+    - name: twinheterodox
+  year: 2026

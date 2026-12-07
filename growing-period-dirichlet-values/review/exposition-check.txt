@@ -1,0 +1,26 @@
+Author's exposition review, 18 November 2026
+
+I read the introduction beginning at Section 1 with the abstract covered.
+It defines the periodic coefficients, their Dirichlet series, the parity
+and the count by exponent before giving the theorem. The question is
+posed as the dependence of the starting cutoff on D. Theorem 1.1 and the
+universal bound both fit on the first page, and the title fits on one line.
+The abstract gives the scale, range and modulo-five consequence.
+
+The D=4 example separates a grid used for elimination from a new reduced
+denominator that consumes a numerator shift. In Section 2 the weights
+arise from φ(Dr)/φ(D), then from the contribution at lcm(b,D). Before
+the upper estimate the reader sees why a level of both tails costs
+2H roots. Section 5 explains both requirements on m/n and states which
+limit eliminates the unbounded coefficient heights.
+
+The modulo-five section opens with 3/10 on the 10- and 20-grids before
+computing the full cutoff for each pair. The references identify the
+fixed-period theorem and the sources of the inherited arithmetic basis,
+signed nonvanishing criterion, inverse-totient grids and elimination.
+The verification paragraph identifies the review as one of the research
+proof. The subsequent typeset-manuscript audits will be separate.
+
+The author's visual pass checked every page of the compiled PDF for
+title fit, heading placement, readable displays, formula numbers, page
+numbers, the normalized determinant box and the bibliography links.

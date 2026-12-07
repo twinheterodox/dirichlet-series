@@ -1,0 +1,131 @@
+Irrational values of Dirichlet series with growing period
+Mathematical and exposition audit of the 18 November 2026 typeset draft
+
+Theorem 1.1 and Corollary 6.1 pass this mathematical review. The proof
+gives one cutoff for every D ≤ s^(1−η) and every nonzero rational
+profile of period D, including profiles whose heights grow with s.
+Two citations need correction and a third needs its primary reference.
+The most consequential change for readers
+is to identify the even exponents as the case improved for the real
+and imaginary parts of the quartic character modulo five.
+
+Source corrections
+
+1. Earlier work, page 2, TeX lines 125–129. Kumar and Tosi's Theorem 1
+assumes a real character of conductor T ≥ 2. The arXiv submission history
+showed a single version on the date of this review. Its Lemma 18 has an
+explicit counterexample in the case a=b=1, h=0 and ℓ=0. The factor with
+j=rn−1 in the defining product is t, so K₀(0)=0. The sum defining
+g₀,₁,₁(0) equals 1 by the empty-product convention. Lemma 18 would
+therefore assign a finite valuation to zero. This lemma enters the
+preprint's nonvanishing argument. The present paper uses a different
+criterion. I suggest “For real characters of conductor T ≥ 2,
+Kumar and Tosi [Theorem 1] state a lower bound of order √(s/log s)
+in the parity opposite to the character.” The example concerns the
+preprint's proof. It gives no counterexample to its main conclusion.
+https://arxiv.org/abs/2610.41458v1
+
+2. Arithmetic of the shifts, pages 5–6, lines 373–390 and 402–409.
+The first passage credits Sprang's Lemma 1.4 for the Taylor coefficient
+bound. In Sprang, Lemma 1.2 counts multiples of prime powers in an
+arithmetic progression, and Lemma 1.3 gives the partial-fraction
+coefficient integrality and reflection. Cite those two lemmas at the
+first passage. Lemma 1.4 is the grouped finite-correction argument
+using a zero of the numerator. Cite it at the second passage, alongside
+Fischler–Sprang–Zudilin, Lemma 2. The single-fraction normalization and
+the reflected-zero argument in the manuscript itself both work.
+https://arxiv.org/abs/1802.09410v1
+https://doi.org/10.1112/S0010437X1900722X
+
+3. Attribution at the start of Lemma 2.1, page 2, lines 172–176.
+Erdős attributes the D=1 asymptotic to joint work with Turán on
+p. 540 of his 1945 paper and proves it on pp. 543–544. That proof
+already uses a second moment of m/φ(m) to control the tail. Dressler's
+Theorem 1.1 identifies the constant as ζ(2)ζ(3)/ζ(6). Cite both
+papers here. The simultaneous truncation for varying D and the
+second weight v_D are the additions that the present proof needs.
+https://doi.org/10.1090/S0002-9904-1945-08390-6
+https://doi.org/10.2140/pjm.1970.34.371
+
+Mathematical checks
+
+• In Lemma 2.1, the second-moment estimate gives O(x/R) for the
+  discarded tail. The remaining errors can be made small by choosing
+  R, τ, the prime cutoff y and then x in the printed order, independently
+  of D. The lower bound on the means gives relative uniformity.
+  Summing φ(b) over lcm(b,D)=Dr gives the stated D λ_D(r) v_D(r),
+  including b=1. This yields G=K_D R_D for general profiles and
+  G=K_D on units. The universal coefficient is 2√ζ(2)=π√(2/3).
+
+• In §3 the two triangular changes of basis supply exactly
+  ∏ E_{n,i}⁻². At a proper shift the zero of the reflected numerator
+  controls the sum at one pole through the denominators at the other
+  poles. The signed-moment criterion in Fischler–Lai–Sprang–Zudilin,
+  Lemma 5.1 and Proposition 5.4, requires the recurrence after
+  extension by zero, absolute moments through T−1, degree d ≤ T and
+  2(M+d−1)−2 < T. The two boundary factors cover the integer endpoints.
+  The first discrepancy on the largest surviving grid gives unequal
+  residues in one translation class, excluding a rational solution.
+  These checks justify the nonzero determinant in the required window.
+  https://arxiv.org/abs/2611.16156v1
+
+• In §§4–5 there are 2H roots per level, and the factorial basis
+  absorbs the power n^{m(m−1)}. The limit n→∞ is taken with s,D,f
+  fixed. Thus log(C₀m)/n disappears before any uniform assertion
+  about D or the profile height. The bound φ(D)²G ≤ κD forces
+  B/φ(D)→∞ throughout the claimed range. The leading coefficient in
+  the contradiction is (1−ρ)²−1 < 0. The Mellin sign-change proof
+  gives at most D−1 zeros at matching parity. In §6 the even-denominator
+  deficit gives G*=K₅−3K₁₀/8=3K₅/4, hence the factor 2/√3.
+
+Exposition
+
+For a number theorist familiar with Dirichlet series and determinants,
+the D=4 example explains why a grid and a new fraction have different
+roles. The example 3/10 on the 10- and 20-grids illustrates the precise
+extra cost underlying the modulo-five corollary. The separate limits
+in §§4–5 explain how the theorem can be uniform in coefficient height.
+
+• Abstract, page 1, lines 37–38, and Corollary 6.1, page 9,
+  lines 689–691. Write “For each of the real and imaginary parts
+  of the quartic character modulo five, this improves the previous
+  lower-bound coefficient at even exponents by a factor of 2/√3.”
+  Keep the corollary for arbitrary profiles on either pair and for
+  both parities. For the choice χ(2)=i in §6 each block of the series
+  is positive at real x>1. Its terms are (5k+1)⁻ˣ−(5k+4)⁻ˣ, or
+  (5k+2)⁻ˣ−(5k+3)⁻ˣ. The Fourier identity in §5 consequently gives
+  transcendence at every odd j≥3 for each component.
+
+• On page 1, line 83, identify ζ(x)=∑_{n≥1}n⁻ˣ for x>1 as the
+  Riemann zeta function. On page 2, lines 145–148, give the totient
+  ratio explicitly. The ratio φ(pD)/φ(D) is p for p|D and p−1 for p∤D.
+
+• Pages 5–6, lines 392–416. Name the displayed finite correction
+  E_U(θ). With G_U(t)=R_n(t)[U(t+n/2)+U(−t−n/2)], the bridge is
+
+       ∑_{v≥0} G_U(v+θ) = E_U(θ) + ∑_{2≤ℓ≤s, ℓ≡s (mod 2)} ρ_ℓ ζ(ℓ,θ).
+
+  A reader can then see that the same ρ_ℓ occurs for every shift.
+  Summation over j on a grid contributes q^ℓ L_f(ℓ), which is exactly
+  the term to which the elimination equations apply.
+
+Reproduction and scope
+
+I read the full TeX and inspected all ten rendered pages. A clean run
+of “python3 tools/build_paper.py” reproduced the supplied PDF byte for
+byte. Running “python3 checks/check_grids.py” from the paper project
+also reproduced the supplied JSON byte for byte, including 1,102 lcm
+fibers and 14 sparse-pair checks. Both the displays and their equation
+numbers fit on all ten pages.
+
+As a separate arithmetic check I took D=5, B=n=4, s=8, the pair
+{1,4} and U=U₂U₄. Exact partial fractions give 35 nonzero coefficients.
+After scaling by 12⁸, all 70 groups indexed by (θ,k,v), including
+the endpoint test, are integers. In 31 groups individual terms still
+have denominators. At θ=1/5, k=3, v=2, one denominator is 11⁶ and
+the full group before its overall minus sign is 3 modulo 11.
+
+The scope was the two manuscript statements, their proofs, the cited
+steps described above, and exposition. I checked the hypotheses of the
+external signed-moment theorem against its primary statement. The
+uniform conclusions were checked from the arguments in the manuscript.

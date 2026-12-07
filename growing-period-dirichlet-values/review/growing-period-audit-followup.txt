@@ -1,0 +1,34 @@
+Irrational values of Dirichlet series with growing period
+Follow-up on the revised typeset manuscript, 18 November 2026
+
+All findings in the first manuscript audit are resolved. I compared the
+complete TeX changes with that audit and checked the new mathematical
+passages in context. Theorem 1.1 retains its original statement. The
+lower bound in Corollary 6.1 still covers every nonzero rational profile
+on either of the two specified residue pairs and either parity.
+
+The abstract and Corollary 6.1 now identify the factor of 2/√3 as the
+improvement at even exponents for each of the two named quartic-character
+components. Section 6 gives the positive paired terms for each component.
+Together with the Fourier evaluation in §5 they imply transcendence at
+every odd integer j ≥ 3.
+
+Section 1 now gives Kumar and Tosi's conductor range and identifies the
+bound as a statement of their preprint. Section 2 credits the asymptotic
+to Erdős and Turán, identifies Erdős's second-moment argument, and cites
+Dressler for the constant. Section 3 cites Sprang's Lemmas 1.2–1.3 for
+progression counting and coefficient integrality, and Lemma 1.4 with
+Fischler–Sprang–Zudilin's Lemma 2 for the grouped finite correction.
+The Riemann zeta function and the two cases of the totient ratio are
+explicit at first use.
+
+I verified the sign and indices of E_U(θ) in the new display in §3.1.
+Reindexing the summand with pole −k removes exactly the terms with
+0 ≤ v < k. A common cutoff and ρ₁=0 handle the first-order poles.
+The surviving ρ_ℓ are common to the shifts, so the q-grid sum produces
+the coefficient q^ℓ L_f(ℓ) used by the elimination equations.
+
+I inspected the revised pages and rebuilt the final ten-page PDF from
+a clean copy with the project's build script. The output matched the
+reader PDF byte for byte. The finite grid checker is identical to the
+version replayed during the first audit.

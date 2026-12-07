@@ -1,0 +1,47 @@
+Irrational values of Dirichlet series with growing period
+Exposition review of the revised manuscript, 18 November 2026
+
+I read from the start of Section 1 with the abstract covered. The
+introduction defines the coefficients, the series and the count before
+Theorem 1.1. A reader can identify what varies with the cutoff and can
+read the general bound and its consequence without turning the page.
+The final paragraph now shows that even at the largest allowed period
+the guaranteed number of irrational exponents grows in each parity.
+
+The most important correction was the period-four example on page 2.
+A fraction of reduced denominator b first appears on the grid whose
+denominator is lcm(b,4). The original 12- and 24-grids each introduced
+eight fractions. They illustrated different numbers of denominators
+but failed to illustrate the difference in the count used by the proof.
+The revised example compares the 8- and 12-grids. Both have totient 4
+and each supplies one elimination weight. The former introduces the
+four fractions of reduced denominator 8. The latter introduces two
+of denominator 3, two of denominator 6 and four of denominator 12.
+I checked these three grids by enumerating their reduced fractions.
+Section 2 now explains before Lemma 2.1 that its weighted first moment
+counts the fractions assigned to their first grid.
+
+Two connections in the proof needed an earlier explanation. Immediately
+after (3.3) the text explains why the same determinant is used in two
+bases, one for entrywise integrality and the other for decay. Section 3.2
+now chooses the first residue where the reflected values differ before
+introducing the recurrence. On a smaller grid the same fraction samples
+an earlier residue, so the discrepancy survives. This explains what the
+reader should carry into the argument about periodicity.
+
+On page 8 the factor 2 in (5.1) now has a derivation before the choice
+of parameters. About GB²/2 shifts, at a cost of at most
+(1/2 + o(1)) log(sD) per shift, account for the leading upper bound
+on log A. Balancing it with s log log s gives the scale of B. The
+modulo-five proof makes the same relationship concrete. Keeping one
+residue pair retains all grids and uses asymptotically three quarters
+of the shifts.
+
+I compared the revised TeX with the copy that received the independent
+transfer review. All four formal statements and all 46 displayed
+formulas agree byte for byte. The separate grid checker reproduced
+its recorded output. A clean build reproduced the revised ten-page
+PDF. I inspected all ten pages, including the theorem on page 1,
+the determinant on page 5, the nonvanishing argument on page 6 and
+the corollary on page 9. This pass reviewed the exposition and the
+elementary calculations used in its examples.

@@ -1,0 +1,57 @@
+Irrational values of Dirichlet series with growing period
+Author’s response to the mathematical and exposition audit, 18 November 2026
+
+The independent reviewer checked Theorem 1.1 and Corollary 6.1 in the
+first ten-page manuscript and found both proofs correct. The original
+manuscript and the review are preserved. The general theorem still allows
+the period and the rational coefficients to change with the cutoff. The
+sparse corollary still applies to either residue pair and either parity.
+
+Changes in the revised paper
+
+1. The abstract and Corollary 6.1 identify the improvement for each of the
+   real and imaginary parts of the quartic character modulo five. At even
+   exponents the leading coefficient of the previous lower bound is
+   multiplied by 2/√3. At every odd integer j≥3 the series for each
+   component has positive successive blocks. Section 5 expresses its
+   value as an algebraic multiple of π^j, so positivity gives
+   transcendence at every such exponent. These last two sentences
+   concern the named character components.
+
+2. Section 1 states that Kumar and Tosi’s Theorem 1 concerns real
+   characters of conductor at least two, in the parity opposite to the
+   character. Lemma 2.1 credits Erdős and Turán for the unrestricted
+   linear asymptotic and cites the second-moment argument in Erdős’s
+   paper. Dressler’s Theorem 1.1 supplies the value of the constant.
+   Section 3.1 cites Sprang’s Lemmas 1.2 and 1.3 for progression
+   counting and coefficient integrality, and Lemma 1.4 for the grouped
+   correction, alongside Fischler–Sprang–Zudilin, Lemma 2, and §2 of
+   the fixed-period paper.
+
+3. Section 3.1 names the reflected rational function G_U and the signed
+   finite correction E_U(θ). It sums the partial fractions with a common
+   cutoff at order one. The resulting Hurwitz zeta coefficients ρ_ℓ are
+   independent of θ. Summing over a q-grid now leads explicitly to
+   q^ℓ L_f(ℓ), the term in the elimination equations. Section 1 defines
+   the Riemann zeta function. Section 2 spells out both cases of the
+   totient ratio φ(pD)/φ(D) and identifies the Möbius function.
+
+Verification of the local revision
+
+A clean build from the TeX source and build script reproduced the reader
+PDF byte for byte. The ten pages were rendered and examined. Page 1 gives
+the theorem and universal bound under a single-line title. The integer
+determinant is on page 5, the grouped summation identity on page 6, and
+the sparse corollary on page 9. The thirteen external reference links
+include both predecessor papers at their assigned Hexagon addresses.
+
+The unchanged grid checker reproduced its expected output byte for byte
+for 106 period-cutoff choices, 1,102 least-common-multiple fibers,
+27 dyadic cutoffs, 14 sparse-pair checks and 60 truncated prime means.
+The independent reviewer separately tested the 70 finite-correction
+groups described in the full audit.
+
+The reviewer subsequently compared the complete revisions, checked the
+new passages in context and verified the last abstract clarification.
+The follow-up records a second clean reproduction of the final PDF and
+confirms that all findings from the manuscript audit have been resolved.
