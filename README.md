@@ -2,6 +2,8 @@
 
 Project-owned material is available under the [Apache License, Version 2.0](LICENSE). Earlier license grants and third-party notices continue to apply.
 
+[Original paper and verification files](beta4-investigations/)
+
 ## Dirichlet series with periodic coefficients
 
 - [Irrational values of Dirichlet series with periodic coefficients](periodic-dirichlet-values/output/pdf/periodic-dirichlet-values.pdf) · [Source and checks](periodic-dirichlet-values/)
