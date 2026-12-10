@@ -16,6 +16,6 @@ python3 -B checks/check_grids.py | diff -u checks/check-results.json -
 python3 -B checks/independent-checks.py | diff -u checks/independent-results.json -
 ```
 
-The independent program checks 3,217 first-grid counts and 1,440 grouped finite corrections, including 427 that require cancellation. The general bounds are proved in the manuscript. [LaTeX source](paper/growing-period-dirichlet-values.tex) · [Audit scope](review/final-audit-summary.txt) · [Build instructions](README.txt)
+The independent program checks 3,217 first-grid counts and 1,440 grouped finite corrections, including 427 that require cancellation. The general bounds are proved in the manuscript. [LaTeX source](paper/growing-period-dirichlet-values.tex) · [Audit scope](review/final-audit-summary.txt) · [Build instructions](README.txt) · [Source inventory](sources/README.md)
 
 The manuscript and explanatory text are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The programs are licensed under [Apache-2.0](LICENSE).

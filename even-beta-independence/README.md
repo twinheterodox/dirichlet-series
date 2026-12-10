@@ -1,6 +1,6 @@
 # Linear independence of even Dirichlet beta values
 
-**[Read the paper (PDF, 19 pages)](output/pdf/even-beta-independence.pdf)** · [LaTeX source](paper/even-beta-independence.tex) · [Exact supporting checks](checks/README.txt)
+**[Read the paper (PDF, 19 pages)](output/pdf/even-beta-independence.pdf)** · [LaTeX source](paper/even-beta-independence.tex) · [Lean formalization](lean/README.md) · [Exact supporting checks](checks/README.md)
 
 For every sufficiently large even integer $s$, the paper proves
 
@@ -22,7 +22,7 @@ The exposition now includes a two-integration denominator example, a worked comm
 - [Developing assistant's audit](review/audit.txt) and [original review questions](review/review-request.txt).
 - [Earlier independent model cross-check](review/independent-model-review-2026-11-02.json), applying to its recorded revision.
 - [Final exposition revision](review/human-reader-exposition-revision-2026-11-03-round2.json), [review-status update](review/verification-status-update-2026-11-03.json) and [repository consolidation](review/consolidation-2026-11-03.json).
-- [Exact-check coverage and limitations](checks/README.txt), [earlier publication replay](checks/reproduction.json), [local-system results](checks/local-system-results.json) and [linear-form results](checks/half-shift-forms-checks.json).
+- [Exact-check coverage and limitations](checks/README.md), [earlier publication replay](checks/reproduction.json), [local-system results](checks/local-system-results.json) and [linear-form results](checks/half-shift-forms-checks.json).
 - [Source versions and reading scopes](sources/reading-record.json). Archive-relative paths identify the original local copies; the papers themselves are not distributed. Source URLs and checksums are supplied.
 - [Build record](paper/build-record.json) and [visual review](review/visual-review.json).
 

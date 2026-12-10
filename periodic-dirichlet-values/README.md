@@ -4,7 +4,7 @@ twinheterodox · 18 November 2026
 
 For each nonzero rational-valued periodic function, the paper counts the even and odd exponents at which its Dirichlet series takes an irrational value. Up to a cutoff $s$, each count has a lower bound of order $\sqrt{s\log\log s/\log s}$, uniformly over all choices of coefficients of a fixed period $D$. If the parity of the exponent matches the symmetry of the coefficients, all nonzero values at distinct exponents are linearly independent over the algebraic numbers, and at most $D-1$ exponents give zero. [Read the paper (PDF)](output/pdf/periodic-dirichlet-values.pdf)
 
-The main theorem is on page 1. The worked example modulo five on page 5 shows how two grid weights can cancel one exponent while still forcing a nonzero determinant. [LaTeX source](paper/periodic-dirichlet-values.tex) · [Mathematical references](sources/README.txt) · [Audit and review scope](review/verification.txt)
+The main theorem is on page 1. The worked example modulo five on page 5 shows how two grid weights can cancel one exponent while still forcing a nonzero determinant. [LaTeX source](paper/periodic-dirichlet-values.tex) · [Mathematical references](sources/README.md) · [Audit and review scope](review/verification.txt)
 
 ## Reproduce the paper and checks
 
