@@ -1,0 +1,96 @@
+version: "v0.4"
+
+project:
+  name: Linear independence of even Dirichlet beta values
+  description: >-
+    Lean proof that the rational span of the even Dirichlet beta values
+    through s has dimension at least 0.21 times the square root of
+    s divided by log s, for every sufficiently large even cutoff s.
+  authors: [twinheterodox]
+  license: Apache-2.0
+  responsible_maintainers: [twinheterodox]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11J72", "11M06"]
+
+sources:
+  - title: Linear independence of even Dirichlet beta values
+    authors: [twinheterodox]
+    id: "https://hexagonmath.org/2611.00044v2"
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+  - title: Linear independence of odd zeta values using Siegel's lemma
+    authors: [Stéphane Fischler]
+    id: "https://doi.org/10.1112/jlms.70535"
+    type: paper
+    location: "Proposition 1, Lemma 2, and Theorems 3 and 4 in the author version of 26 March 2026"
+    relationship: adapts
+    note: The criterion and LCM argument are used here. A counting argument supplies the Laurent conditions, and the multiplicity argument is specialized to the triangular system.
+  - title: Shidlovsky's multiplicity estimate and irrationality of zeta values
+    authors: [Stéphane Fischler]
+    id: "https://doi.org/10.1017/S1446788717000386"
+    type: paper
+    location: "Theorem 3.1"
+    relationship: background
+    note: Supporting proof for the multiplicity estimate required in Section 6.
+
+status:
+  scope: >-
+    Complete proof of Theorem 1. The solution constructs the integer
+    rows and verifies their exponential coefficient and value bounds,
+    weak rank, and the limiting numerical constant. The proof
+    placeholders are confined to the statement file Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Mathlib, and Comparator
+      cost:
+        spend_usd: not tracked
+  spend_usd: not tracked
+
+fidelity:
+  divergences: >-
+    The criterion uses a distinguished coordinate equal to 1, as in the
+    article. The Laurent coefficient construction uses ordinary LCM
+    powers. Lean verifies that the resulting bounded addition to the
+    logarithmic rate preserves the limiting constant. The real Laplace
+    representation supplies the analytic germs at the evaluation point.
+    The proof of weak rank uses a polynomial determinant specialized
+    to the triangular differential system.
+
+review:
+  status: self-assessed
+  notes: >-
+    The Challenge statement was compared against the published theorem.
+    The complete solution was built with Lean 4.36.0 and Mathlib 4.36.0.
+    The local Comparator accepted the exact Theorem 1 comparison.
+    The proof passed Lean, Con-Ron, and NanoDa.
+
+alignment:
+  namespace: EvenBeta
+  statements:
+    - source: Theorem 1
+      lean: EvenBeta.even_beta_independence
+      module: EvenBeta.Independence
+      status: proved
+    - source: "Section 7, reduction from the rows of Sections 3–6"
+      lean: EvenBeta.even_beta_independence_of_linear_forms
+      module: EvenBeta.MainReduction
+      status: proved
+    - source: "Section 4, distinct-product LCM formula"
+      lean: EvenBeta.delta_eq_prod_lcm
+      module: EvenBeta.Lcm
+      status: proved
+
+acknowledgements: Prepared with Codex using Lean and Mathlib.

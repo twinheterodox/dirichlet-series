@@ -5,7 +5,7 @@
 For every sufficiently large even integer $s$, the paper proves
 
 $$
-\dim_{\mathbb Q}\operatorname{span}_{\mathbb Q}\{\beta(2),\beta(4),\ldots,\beta(s)\}
+\dim_{\mathbb Q}\mathrm{span}_{\mathbb Q}\{\beta(2),\beta(4),\ldots,\beta(s)\}
 \geq 0.21\sqrt{\frac{s}{\log s}}.
 $$
 
