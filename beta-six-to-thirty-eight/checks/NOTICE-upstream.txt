@@ -1,0 +1,33 @@
+beta-4-22-irrationality
+Copyright 2026 Shawn Krisman. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Lean 4 proof that at least one of beta(4), beta(6), ..., beta(22) is irrational, where beta is Dirichlet's beta
+function.
+
+The definition of beta and general library code are imported from the Lean formalisation BetaIrrational,
+https://github.com/telaviv/beta-irrationality (Apache License 2.0), used as a Lake dependency at commit
+e8702ef61211e3441965913768efef7a2c692a56. Its PNT/Port directory is ported from PrimeNumberTheoremAnd
+(A. Kontorovich, T. Tao et al., Apache License 2.0).
+
+The method follows M. Davidson, "The irrationality of zeta(5) and finite windows of odd zeta values",
+arXiv:2612.06858. Some files here retype and adapt lemmas from its Lean supplement,
+https://github.com/morley988/four-odd-zeta, which is distributed under the following licence:
+
+  MIT License
+
+  Copyright (c) 2026 Morley Davidson
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+  documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+  rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+  permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+  the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+  WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+  COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+  OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Each adapted file names its source in its docstring.

@@ -1,0 +1,97 @@
+\section{A single linear form reaches \texorpdfstring{\(\beta(54)\)}{beta(54)}}\label{sec:single}
+The determinant gives the endpoint 38. For comparison one can improve the earlier endpoint 66 using only a small nonzero \emph{number} instead of a small nonzero minor. We give the construction, including the separate argument that prevents the number from vanishing.
+
+\begin{proposition}\label{prop:single}
+At least one of \(\beta(6),\beta(8),\ldots,\beta(54)\) is irrational. This follows from one sequence of rational linear forms in these twenty-five values and 1.
+\end{proposition}
+
+\subsection*{The form and its coefficients}
+Set \(N=156,\ k=109,\ r=k/N,\ S=51\), and let \(n\) be a positive multiple of \(N\). Each interval \(I_j\) contributes one denominator factor \(t+a+\tfrac12\) for each \(a\in I_j\). Define the intervals and the resulting denominator exponents by
+\[
+ I_j=[jn/N,(1-j/N)n]\cap\Z \quad(0\le j<S),\qquad
+ B_a=\#\{j:a\in I_j\}\quad(0\le a\le n).
+\]
+Use a fivefold zero at each integer of
+\(\Lambda=[-(1+r)n-1,rn]\cap\Z\). Define
+\[
+ R_n(t)=(2t+n+1)\frac{\displaystyle\prod_{v\in\Lambda}(t-v)^5}
+ {\displaystyle\prod_{a=0}^n(t+a+\tfrac12)^{B_a}},
+ \qquad L_n=\sum_{t=0}^{\infty}(-1)^t R_n^{(4)}(t).
+\]
+At \(a=n/2\) all 51 intervals contribute a denominator factor. The prefactor \(2t+n+1=2(t+a+\tfrac12)\) cancels one of them. All the other numerator factors have integer roots, so the central pole has order 50. At every other address the pole order is \(B_a\).
+
+Write \(\delta_j=j/N,\ \gamma=\sum_{j=0}^{S-1}(1-2\delta_j)\), and \(G=\gamma-5(1+2r)=68/3\). The denominator degree exceeds the numerator degree by \(Gn+O(1)\), so the derivative series converges absolutely. Let \(c_{a,i}\) be the coefficient of \((t+a+\tfrac12)^{-i}\) in the Laurent expansion of \(R_n\). In particular \(c_{n/2,51}=0\). Reflection about \(-(n+1)/2\) gives \(c_{n-a,i}=(-1)^i c_{a,i}\). Put \(h_a(s)=\sum_{v=0}^{a-1}(-1)^v(2v+1)^{-s}\). Termwise differentiation and summation give
+\begin{equation}\label{eq:single-expansion}
+ L_n=\sum_{a=0}^n\sum_{i=1}^{B_a}(-1)^a 2^{i+4}(i)_4 c_{a,i}
+ \bigl(\beta(i+4)-h_a(i+4)\bigr),\qquad (i)_4=i(i+1)(i+2)(i+3).
+\end{equation}
+Since \(n\) is even, the coefficients of \(\beta(i+4)\) with odd \(i\) cancel. The even orders \(2,\ldots,50\) give precisely the allowed range.
+
+\subsection*{Clearing denominators}
+Let \(D_n\) be a common positive integer denominator for the rational coefficients in~\eqref{eq:single-expansion}, after collecting the constant term. We bound how large \(D_n\) needs to be. The principal saving comes from an isolated pole modulo an odd prime. In the finite sums \(h_a\), put \(v=a-\ell\), where \(1\le\ell\le n\). The sign is then \((-1)^{a+v}=(-1)^\ell\), independent of \(a\), and only the class \(2a+1\equiv2\ell\pmod p\) can give a harmonic denominator divisible by \(p\). The sum over \(a\ge\ell\) consists of principal parts evaluated at \(t=-\ell\). Since \(R_n^{(4)}(-\ell)=0\), it equals minus the sum over \(a<\ell\). If a problematic residue contains only one pole address, one of these two sums omits it. This is the isolated-pole argument of~\cite[\S\S3--4 and Appendix~A]{Fifteen}.
+
+More explicitly, for an odd prime \(\sqrt{8n}<p\le n\), sum the denominator exponents \(B_a\) over the addresses \(a\) in each residue class modulo \(p\), then subtract five times the number of \(v\in\Lambda\) with \(p\mid 2a+1+2v\) for that class. Let \(J\) be the largest resulting count among classes containing at least two pole addresses. At an address in such a class a principal-part coefficient of order \(i\) has \(p\)-valuation at least \(i-J\). Indeed the factors at other addresses of the same residue cost one power per denominator factor, the divisible zero factors supply five powers per zero, and taking the next Taylor coefficient costs at most one power per order. All distances are less than \(p^2\). At isolated addresses the principal parts are \(p\)-integral. A harmonic denominator costs at most \(i+4\) further powers, so \(\max(0,J+4)\) suffices for the whole form. At \(p>n\) all addresses are isolated, and the swap gives integrality.
+
+For smaller odd primes let \(\lambda=\lfloor\log_p(8n+8)\rfloor\). Counting multiples of \(p^e\) on either side of \(a\) in \(I_j\) bounds the sum of valuations of nonzero pole distances by \(|I_j|/(p-1)+O(\lambda+1)\) per block. The absolute zero distances \( |2a+1+2v|\) form two odd lists \(1,3,\ldots,2u-1\) whose lengths add to \(|\Lambda|\). Each has total valuation \(v_p((2u)!/u!)\ge u/(p-1)-O(\lambda+1)\). Taylor extraction and the harmonic correction together cost at most \((S+4)\lambda\) further powers. After subtracting \(Gv_p(n!)\) the remaining charge is \(O(\lambda+1)\); its logarithmic contribution summed over \(p\le\sqrt{8n}\) is \(o(n)\). At 2 the zero factors at a half-integer have valuation \(-1\), the pole distances cost at most \(\gamma n+O(\log n)\), and the denominators in \(h_a\) are odd. Taylor extraction costs \(O(\log n)\). The exponent beyond \(Gv_2(n!)\) is thus at most \(10(1+2r)n+O(\log n)\).
+
+Here are the details needed to reproduce the bound for the large odd primes. Use \(x=n/p\) and let \(y\) denote the residue of the pole address divided by \(p\), reduced modulo 1. Define
+\begin{align*}
+ J_x&=[0,\min(1,x-1)],&
+ N_j(x,y)&=\#\{v\in\Z:\delta_jx\le y+v\le(1-\delta_j)x\},\\
+ C(x,y)&=\lfloor y+rx+\tfrac12\rfloor-\lfloor y-(1+r)x+\tfrac12\rfloor .
+\end{align*}
+Repeated classes can only occur in \(J_x\). To count divisible zeros, choose the least residue \(a_0\) with \(y=a_0/p\) and write \(2a_0+1+2v=(2m+1)p\). For \(v\in\Lambda\) the integers \(m+1\) fill the closed interval
+\[
+ \left[y-(1+r)x+\tfrac12-\tfrac{1}{2p},\
+       y+rx+\tfrac12+\tfrac{1}{2p}\right].
+\]
+It contains \((y-(1+r)x+\tfrac12,\,y+rx+\tfrac12]\), whose integer count is \(C(x,y)\). This gives the required lower bound for the zeros~\cite[Appendix~A]{Fifteen}. Hence an upper bound for the excess exponent over \(G\lfloor x\rfloor\) is
+\[
+ e(x)=\max\!\left(0,4+\max_{y\in J_x}
+ \left\{\sum_{j=0}^{S-1}N_j(x,y)-5C(x,y)\right\}\right)-G\lfloor x\rfloor .
+\]
+The prime number theorem gives the normalized charge at most \(\int_1^\infty e(x)x^{-2}\,dx\). For a finite cutoff this follows piecewise: the set of boundary crossings is finite, and a prime at an exceptional endpoint costs \(o(n)\). On the tail each count differs from its interval length by at most one, so \(e(x)\le S+4+5+G\{x\}\); the corresponding prime sum is uniformly \(O(1/X)\) after division by \(n\) for \(x>X\).
+
+To evaluate the integral, sort the points where two of \(\delta_jx,(1-\delta_j)x,-rx-\tfrac12,(1+r)x-\tfrac12\) agree modulo 1, together with the integer values of \(x\). Between successive crossings their cyclic order is constant, and only one endpoint changes at a time as \(y\) varies. A pole endpoint is counted on its interval side. When \(1<x<2\), the value at \(y=0\) is its right limit and the value at \(y=x-1\) its left limit. For \(x>2\) use periodicity at 1. Thus one rational interior sample in each \(x\)-interval and a sweep of its open \(y\)-intervals suffice. To \(X=1600\) this gives 244,249 intervals. Rounding each integral upwards to a multiple of \(2^{-60}\) and adding the tail \((S+4+5+G)/1600=31/600\) gives an odd-prime charge below \(13.159270\). Including 2 gives
+\begin{equation}\label{eq:single-den}
+ \limsup_n n^{-1}\bigl(\log D_n-G\log(n!)\bigr)
+ \le 13.159270+16.617760.
+\end{equation}
+
+\subsection*{Size and nonvanishing}
+The fivefold zeros remove all terms with \(0\le t\le rn\). Put \(f(v)=v\log v\), with \(f(0)=0\). For \(x\ge r\) the exponential part of the remaining sum is
+\[
+ \Phi(x)=5\{f(x+1+r)-f(x-r)\}+
+ \sum_{j=0}^{S-1}\{f(x+\delta_j)-f(x+1-\delta_j)\}.
+\]
+Indeed, Stirling's formula for the consecutive products gives
+\(\log R_n(t)=-G\log(n!)+n\Phi(t/n)+O(\log(n+t))\) for \(t\ge rn+1\).
+The logarithmic derivatives up to fourth order cost \(O((1+\log n)^4)\) in bounding \(|R_n^{(4)}(t)|/R_n(t)\), by summation of reciprocal distances. Since \(x\Phi'(x)\longrightarrow-G\), beyond a fixed \(x_0\) the phase decreases by at least \((G/2)\log(x/x_0)\). The tail is consequently summable with the same exponential upper bound as the maximum on the finite range.
+
+For \(y=N(x-r)>0\), the sign of \(\Phi'(x)\) is the sign of
+\[
+ (y+N+2k)^5\prod_{j=0}^{S-1}(y+k+j)
+   -y^5\prod_{j=0}^{S-1}(y+k+N-j).
+\]
+Its integer coefficients in increasing order have positive first and negative last coefficient and one sign change. Descartes' rule gives a unique maximum. Rational bisection and rational bounds on the logarithms give \(\max\Phi<-29.8296220662\). Together with~\eqref{eq:single-den}, this gives
+\(\limsup_n n^{-1}\log|D_n L_n|<-0.0525\).
+
+To prove nonvanishing under rationality, we use the auxiliary-prime principle of Lai and Sprang~\cite[Lemma~2.3]{LS} in the form of the beta dilation in~\cite[\S5]{Fifteen}. We dilate the pole positions by a large prime. Reduction modulo that prime isolates one fixed finite configuration of poles, whose rational correction can be checked once. Take \(n=Np\) for large odd primes \(p\), put \(z=2t+n+1\), and let \(L=N+2k=374\). Up to a common power of 2 the centered weight is
+\[
+ F_n(z)=\frac{z\prod_{v\ {\rm odd},\,|v|\le(1+2r)n+1}(z-v)^5}
+                  {\prod_{a=0}^n(z-n+2a)^{B_a}} .
+\]
+The fourth derivative in the centered variable also changes the form by a common power of 2, a unit modulo \(p\). In \(F_{Np}(pz)\) the pole addresses divisible by \(p\) are \(pa\) for \(0\le a\le N\). Their denominator exponents agree with those at scale \(N\). The corresponding zeros have indices \(pv\) for odd \(|v|\le L-1\). Each pole block contains \(N-2j+1\) addresses in residue zero and \(N-2j\) in each nonzero residue. Exactly \(L\) odd zero indices are divisible by \(p\), each with multiplicity five, and the numerator \(z\) contributes one more power of \(p\). All other factors reduce to nonzero constants. It follows that \(p^{A_0}F_{Np}(pz)\), with \(A_0=GN+S-1=3586\), reduces up to a common unit to
+\[
+ F^*(z)=\frac{z\displaystyle\prod_{v\ {\rm odd},\,|v|\le 373}(z-v)^5}
+                  {\displaystyle\prod_{a=0}^N(z-N+2a)^{B_a(N)}} ,
+\]
+where \(B_a(N)\) denotes the denominator exponent at scale \(N\). The statement holds separately for the principal parts after the selected pole is removed, since each remaining unit denominator has invertible constant term.
+
+Set \(\tau=A_0+4=3590\). At a selected address the order-\(i\) coefficient multiplied by \(p^{A_0-i}\) reduces to that of \(F^*\) times the same unit. At an unselected address each pole block contributes just its width at scale \(N\), and at least \(L\) zero indices occur in its residue. Taylor extraction gives valuation at least \(i-GN\). Thus \(p^\tau\) kills the beta coefficients modulo \(p\); at an unselected address even after the largest harmonic loss \(i+4\) it leaves at least \(S-1\) powers of \(p\). At a selected address,
+\[
+ p^s h_{pa}(s)\equiv (-1)^{(p-1)/2}h_a(s)\pmod p,
+\]
+since the surviving indices are \(v=pu+(p-1)/2\), for which \(2v+1=p(2u+1)\) and \((-1)^v=(-1)^u(-1)^{(p-1)/2}\). The outer sign also agrees at the two scales, since \((-1)^{pa}=(-1)^a\). It follows that the scaled rational term is a common unit times the finite rational constant obtained from \(F^*\) by the centered version of~\eqref{eq:single-expansion}. This constant is nonzero: expansion at its 157 possible pole addresses gives residues 4163 modulo 10007 and 1736 modulo 10009. The checker also reconstructs \(F^*\) at three regular points in each field.
+
+If all twenty-five values were rational, choose a common denominator \(Q\). Outside finitely many primes dividing \(Q\) or the numerator or denominator of the finite rational constant, the preceding reduction proves \(L_{Np}\ne0\). Then \(QD_{Np}L_{Np}\) is a nonzero integer tending to zero. This contradiction proves Proposition~\ref{prop:single}.

@@ -1,0 +1,57 @@
+Sources and scope, December 10, 2026
+
+Rivoal and Zudilin, Math. Ann. 326 (2003), Theorems 1 and 2.
+Historical comparison for infinitely many irrational values and the finite
+list ending at β(14).
+https://doi.org/10.1007/s00208-003-0420-2
+
+Zudilin, Abh. Math. Semin. Univ. Hambg. 89 (2019), Theorem 1.
+Historical comparison for the even values through β(12).
+https://doi.org/10.1007/s12188-019-00203-w
+
+Lai and Zhou, Publ. Math. Debrecen 101 (2022), arXiv:2103.00904v2,
+Theorem 6.1. Historical comparison for the five values ending at β(10).
+https://doi.org/10.5486/PMD.2022.9252
+
+OpenAI, Catalan’s constant is irrational, September 24, 2026. Theorem 1.1
+identifies the individual value β(2). The community record documents the
+formal verification. This is historical context.
+https://mathcommunity.github.io/oai-math-revised/papers/Catalans-constant-is-irrational-September-24-2026/
+
+twinheterodox, Hexagon 2611.00601v1 and 2611.00605v1. Consulted for the
+previous endpoint 66 for a list beginning at β(6), and the treatment of
+higher derivatives. The earlier paper 2611.00346v1, §§3–5 and Appendix A,
+supplies the isolated-pole denominator and prime dilation method used in
+the single-form appendix.
+https://hexagonmath.org/2611.00601v1
+https://hexagonmath.org/2611.00605v1
+https://hexagonmath.org/2611.00346v1
+
+Krisman, Hexagon 2612.00909v1, §§2–5. The starting-at-four window, the
+alternating Pearson identity, finite functionals, denominator estimates,
+and the contour and change-of-basis argument were used in the written
+proof. The present fourth derivative, fivefold zeros, fixed profile and
+certificates must be justified for the new construction.
+https://hexagonmath.org/2612.00909v1
+https://github.com/telaviv/beta-4-22-irrationality
+
+Davidson, arXiv:2612.06858v1, §§2.5–2.6. Used for the Hankel-minor
+selection argument, the extension lemma and its application to zeta
+windows.
+https://arxiv.org/abs/2612.06858v1
+
+Brambilla and Staglianò, Found. Comput. Math. 21 (2021), 1003–1022.
+The apolarity definition and Proposition 1.7 are the binary-form input
+for the truncated Hankel extension. The journal version and arXiv v2
+were compared at that proposition.
+https://doi.org/10.1007/s10208-020-09474-9
+https://arxiv.org/abs/1911.01958v2
+
+Rivoal, Acta Arith. 103 (2002), 157–167, §2, Lemma 1. Consulted for the
+derivative construction removing the lowest odd zeta index.
+https://doi.org/10.4064/aa103-2-5
+
+Lai and Sprang, arXiv:2306.10393v2, Lemma 2.3. The auxiliary-prime
+criterion explains why a nonzero rational constant modulo an unbounded
+sequence of primes suffices in the single-form proof.
+https://arxiv.org/abs/2306.10393v2

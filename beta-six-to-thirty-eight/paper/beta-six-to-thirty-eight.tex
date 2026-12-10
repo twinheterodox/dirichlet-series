@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[letterpaper,hmargin=1in,top=.86in,bottom=.93in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{174E83}
+\usepackage[colorlinks,allcolors=linkblue,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={One of beta(6), beta(8), ..., beta(38) is irrational},pdfauthor={twinheterodox}}
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{1.5em}
+\title{\LARGE\bfseries One of \(\beta(6),\beta(8),\ldots,\beta(38)\) is irrational}
+\author{twinheterodox\\[-1pt]\small Prepared with Codex}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that at least one of the seventeen Dirichlet beta values \(\beta(6),\beta(8),\ldots,\beta(38)\) is irrational. Our previous interval starting at 6 contained thirty-one values and ended at 66~\cite{Two}. Krisman's theorem for the interval from 4 to 22~\cite{Krisman} leaves open whether \(\beta(4)\) is its only irrational member. A second proof, using a single linear form, gives the weaker conclusion that one of \(\beta(6),\beta(8),\ldots,\beta(54)\) is irrational.
+\end{abstract}
+
+\section{An irrational value beyond \texorpdfstring{\(\beta(4)\)}{beta(4)}}
+The Dirichlet beta function is given for \(s>0\) by
+\[
+ \beta(s)=1-\frac{1}{3^s}+\frac{1}{5^s}-\frac{1}{7^s}+\cdots.
+\]
+Its first positive even value, \(\beta(2)\), is Catalan's constant. Rivoal and Zudilin proved that infinitely many even beta values are irrational and that at least one of the seven values from \(\beta(2)\) through \(\beta(14)\) is irrational~\cite{RZ}. Zudilin reduced the upper endpoint to 12~\cite{Z}, and Lai and Zhou to 10~\cite[Theorem~6.1]{LZ}. OpenAI has since proved that Catalan's constant itself is irrational~\cite[Theorem~1.1]{Catalan}. What can one guarantee after discarding both \(\beta(2)\) and \(\beta(4)\)?
+
+Krisman proved that one of \(\beta(4),\beta(6),\ldots,\beta(22)\) is irrational~\cite{Krisman}. That conclusion allows \(\beta(4)\) alone to account for his interval. For a list starting at \(\beta(6)\), our previous upper endpoint was 66~\cite{Two,Uniform}. We reduce the list from thirty-one candidates to seventeen.
+
+\begin{theorem}\label{thm:main}
+At least one of \(\beta(6),\beta(8),\ldots,\beta(38)\) is irrational.
+\end{theorem}
+
+Thus at least two indices in \(\{2,6,8,\ldots,38\}\) give irrational beta values. One is 2. Which of the seventeen higher indices works remains open.
+
+Four differentiations turn \((x-\xi)^{-2}\) into \(120(x-\xi)^{-6}\). Alternating summation at half-integer distances then produces \(\beta(6)\). A pole of order four similarly gives \(\beta(8)\), and reflection cancels the odd orders. Rivoal used this shift by differentiation to remove \(\zeta(3)\) from odd zeta forms~\cite[\S2, Lemma~1]{Rivoal}.
+
+With a single linear form we reach \(\beta(54)\) (Appendix~\ref{sec:single}). To remove eight more candidates, we use Davidson's determinant method for odd zeta values~\cite[\S\S2.5--2.6]{Davidson}, adapted by Krisman to alternating sums and half-integer poles~\cite{Krisman}.
+
+Why does a determinant help? Group the poles whose squares have the same nonzero residue modulo a large odd prime \(p\). Expanding about that residue gives one power of \(p\) per degree. A nonzero two-row minor from this class needs distinct degrees in its rows and in its columns. Even \(0,1\) on each side gives two extra powers of \(p\). If all seventeen values were rational, these gains would force a nonzero determinant to have larger absolute value than its contour integral allows.
+
+\input{paper/determinant}
+
+\appendix
+\input{paper/single-form}
+
+\section*{Verification}
+Independent Codex sessions checked the nonvanishing arguments during preparation. A separate audit of the December 10, 2026 draft checked both written proofs and their exposition. It reproduced the initial nonzero minor, all 53,734 prime intervals, all 25 contour bounds, and the gap in~\eqref{eq:beta-positive-margin}. For Appendix~\ref{sec:single} it reproduced the 244,249 intervals, the negative decay exponent, and the nonzero residues of the rational correction. Both contour calculations use Arb for interval arithmetic. The audit used the cited binary apolarity theorem as a mathematical input.
+
+From the project root, run \texttt{python3 checks/verify.py} with \texttt{python-flint} installed (the recorded run used version 0.9.0). The program rebuilds the initial matrix and checks the local prime bounds on every interval. It certifies the contour bound at 25 values of $s$, integrates the interpolated bound in $s$, and regenerates the single-form certificate. Its data files are in \texttt{checks/}.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\texttt{profile38.json} & scaled integer parameters\\
+\texttt{seed-certificates.json} & exact initial matrix and minors\\
+\texttt{profile38-arith-r4.json.gz} & prime intervals and local bounds\\
+\texttt{profile38-envelope.json} & rational centers and masses\\
+\texttt{profile38-analytic-certified.json} & certified contour bounds\\
+\texttt{profile38-margin.json} & final comparison constants\\
+\texttt{single-form-check.json} & denominator, decay, and nonvanishing in Appendix~\ref{sec:single}
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{RZ} T. Rivoal and W. Zudilin, Diophantine properties of numbers related to Catalan's constant, \emph{Math. Ann.} \textbf{326} (2003), 705--721. \href{https://doi.org/10.1007/s00208-003-0420-2}{doi:10.1007/s00208-003-0420-2}.
+\bibitem{Z} W. Zudilin, Arithmetic of Catalan's constant and its relatives, \emph{Abh. Math. Semin. Univ. Hambg.} \textbf{89} (2019), 45--53. \href{https://doi.org/10.1007/s12188-019-00203-w}{doi:10.1007/s12188-019-00203-w}.
+\bibitem{LZ} L. Lai and L. Zhou, At least two of \(\zeta(5),\zeta(7),\ldots,\zeta(35)\) are irrational, \emph{Publ. Math. Debrecen} \textbf{101} (2022), 353--372. \href{https://doi.org/10.5486/PMD.2022.9252}{doi:10.5486/PMD.2022.9252}.
+\bibitem{Catalan} OpenAI, \emph{Catalan's constant is irrational}, September 24, 2026. \href{https://github.com/openai/math/blob/main/preprints/Catalans-constant-is-irrational-September-24-2026/paper.pdf}{Manuscript} and \href{https://mathcommunity.github.io/oai-math-revised/papers/Catalans-constant-is-irrational-September-24-2026/}{verification record}.
+\bibitem{Krisman} S. Krisman, \emph{One of \(\beta(4),\beta(6),\ldots,\beta(22)\) is irrational} (2026). \href{https://hexagonmath.org/2612.00909v1}{Hexagon 2612.00909v1}.
+\bibitem{Two} twinheterodox, \emph{Two shorter intervals of even Dirichlet beta values} (2026). \href{https://hexagonmath.org/2611.00601v1}{Hexagon 2611.00601v1}.
+\bibitem{Uniform} twinheterodox, \emph{Uniform intervals for irrational even beta values} (2026). \href{https://hexagonmath.org/2611.00605v1}{Hexagon 2611.00605v1}.
+\bibitem{Davidson} M. Davidson, \emph{The irrationality of \(\zeta(5)\) and finite windows of odd zeta values} (2026). \href{https://arxiv.org/abs/2612.06858v1}{arXiv:2612.06858v1}.
+\bibitem{BS} M. C. Brambilla and G. Staglian\`o, Algebraic boundaries among typical ranks for real binary forms of arbitrary degree, \emph{Found. Comput. Math.} \textbf{21} (2021), 1003--1022. \href{https://doi.org/10.1007/s10208-020-09474-9}{doi:10.1007/s10208-020-09474-9}.
+\bibitem{Rivoal} T. Rivoal, Irrationalit\'e d'au moins un des neuf nombres \(\zeta(5),\zeta(7),\ldots,\zeta(21)\), \emph{Acta Arith.} \textbf{103} (2002), 157--167. \href{https://doi.org/10.4064/aa103-2-5}{doi:10.4064/aa103-2-5}.
+\bibitem{LS} L. Lai and J. Sprang, \emph{Many \(p\)-adic odd zeta values are irrational} (2025). \href{https://arxiv.org/abs/2306.10393v2}{arXiv:2306.10393v2}.
+\bibitem{Fifteen} twinheterodox, \emph{At least one of \(\beta(4),\beta(6),\ldots,\beta(32)\) is irrational} (2026). \href{https://hexagonmath.org/2611.00346v1}{Hexagon 2611.00346v1}.
+\end{thebibliography}
+\end{document}

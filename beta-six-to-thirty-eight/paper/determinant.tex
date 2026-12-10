@@ -1,0 +1,988 @@
+\section{A determinant involving only the values starting at six}
+\label{sec:beta-determinant}
+
+The proof compares two estimates for the same nonzero determinant.  If all
+seventeen values in Theorem~\ref{thm:main} were rational, estimates for its
+prime denominators would prevent it from being too small.  A contour
+integral gives a smaller upper bound.  Nonvanishing is essential: estimates
+of either kind alone would say nothing about a zero determinant.
+The proof uses partial fractions, finite-dimensional linear algebra,
+prime valuations and contour integration.  We state the one imported
+Hankel extension result in the form needed below.
+
+We adapt the alternating Pearson--Hankel construction of
+Krisman~\cite[Sections~2--5]{Krisman}, which in turn adapts Davidson's
+determinant method~\cite[Section~2.5]{Davidson}.  Our changes are a fourth
+derivative, integer zeros of order five, and a new parameter certificate.
+Differentiating four times shifts a pole of order $l$ to a beta value of
+order $l+4$. Reflection leaves only even $l$, so pole orders from $2$ to
+$34$ give the endpoints $\beta(6)$ and $\beta(38)$.
+Zeros of order five make the same derivative vanish
+at every integer needed in the denominator argument.  Their cost at the
+prime $2$ will be kept explicitly.
+
+\subsection{Parameters and the linear functional}
+
+Throughout the proof $n$ is a positive integer.  Put
+\begin{equation}
+ M=b=1000n,\qquad q=34,\qquad h=4,\qquad t=5,\qquad
+ a_i=A_i n.                                                  \label{eq:beta-scale}
+\end{equation}
+The $a_i$ set the widths of the $34$ blocks of half-integer poles.
+We choose these widths and the matrix size $N'=(47/10)M$ to make the
+arithmetic lower bound exceed the contour upper bound. We take
+\begin{equation}
+\begin{split}
+ (A_i)_{i=1}^{34}={}&(557^{[7]},556^{[7]},555^{[2]},554,550,545,538,531,\\
+                  &\quad524,518,512,508,504,499,495,489,481,472,462,453,443).
+\end{split}                                                  \label{eq:beta-profile}
+\end{equation}
+Here a superscript in square brackets denotes repetition, not a power.
+In particular $\sum_i A_i=17979$.  We shall use
+\begin{equation}
+ \omega=\sum_i a_i-5b=12979n,\qquad
+ C=\frac{47}{10},\qquad N'=CM=4700n,\qquad K=N'-10.
+ \label{eq:beta-sizes}
+\end{equation}
+The role of $N'$ is the size of an available moment matrix; $K$ is the
+size of a minor that the nonvanishing argument will guarantee.
+
+Define the polynomials and rational weight
+\begin{align}
+ D_b(x)&=\prod_{j=-b}^{b}(x+j),&
+ D_a^{\flat}(x)&=\prod_{j=0}^{a-1}\bigl(x^2-(j+\tfrac12)^2\bigr),\nonumber\\
+ \mathcal N&=\frac{\prod_{i=1}^{34}(2a_i)!}{((2b+1)!)^5},&
+ w(x)&=\mathcal N\frac{D_b(x)^5}{\prod_{i=1}^{34}D_{a_i}^{\flat}(x)}.
+ \label{eq:beta-weight}
+\end{align}
+Thus $w$ is odd, its poles are half-integers, and its integer zeros have
+order five.  For a polynomial $P\in\mathbb C[Y]$ in the range
+$\deg P\leq 2N'-2$, set
+\begin{equation}
+ R_P(x)=w(x)P(x^2),\qquad
+ \mathcal L(P)=\sum_{m>b}(-1)^m[u^4]R_P(m+u).
+ \label{eq:beta-functional}
+\end{equation}
+The notation $[u^4]$ means the coefficient of $u^4$, or the fourth
+derivative divided by $4!$.  The degree at infinity satisfies
+\begin{equation}
+ \deg R_P\leq 5-2\omega+4N'-4=1-7158n.
+ \label{eq:beta-range}
+\end{equation}
+Consequently the partial fractions and all differentiated sums used
+below converge absolutely.
+
+Let $\theta_{x_0,l}(P)$ be the coefficient of $(x-x_0)^{-l}$ in the
+Laurent expansion of $R_P$ at a pole $x_0=c+\tfrac12$.  Orders $l>34$
+give zero coefficients.  Define
+\begin{align}
+ c_s(P)&=2^s\binom{s-1}{4}
+       \sum_{x_0=c+1/2}(-1)^{c+1}\theta_{x_0,s-4}(P),
+                   &&s=6,8,\ldots,38,                        \label{eq:beta-coefficients}\\
+ r(P)&=-\sum_{x_0=c+1/2}\sum_{l=1}^{34}\binom{l+3}{4}
+    \theta_{x_0,l}(P)
+    \sum_{c<m\leq b}\frac{(-1)^m}{(m-x_0)^{l+4}}.             \label{eq:beta-rational-part}
+\end{align}
+All pole sums are finite.  These formulas also define $r$ and $c_s$
+outside the convergent range, although the identity with $\mathcal L$
+below is asserted only in that range.
+
+\begin{lemma}
+For $\deg P\leq2N'-2$,
+\begin{equation}
+ \mathcal L(P)=r(P)+\sum_{s=6,8,\ldots,38}c_s(P)\beta(s).
+ \label{eq:beta-linear-form}
+\end{equation}
+For rational $P$ all its coefficients on the right are rational.
+Moreover, for every integer $m$ with $|m|\leq b$,
+\begin{equation}
+ \sum_{x_0,l}\binom{l+3}{4}\theta_{x_0,l}(P)
+                  (m-x_0)^{-l-4}=0.
+ \label{eq:beta-zero-identity}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The fourth Taylor coefficient of $(m+u-x_0)^{-l}$ is
+$\binom{l+3}{4}(m-x_0)^{-l-4}$.  For $s=l+4$ its alternating tail is
+\[
+ \sum_{m>b}\frac{(-1)^m}{(m-c-1/2)^s}
+ =(-1)^{c+1}2^s\beta(s)
+       -\sum_{c<m\leq b}\frac{(-1)^m}{(m-c-1/2)^s}.
+\]
+Since $R_P$ is odd,
+$\theta_{-x_0,l}=(-1)^{l+1}\theta_{x_0,l}$; the character sign also
+changes at the opposite pole.  The coefficient of $\beta(l+4)$ therefore
+vanishes for odd $l$.  For example, $l=1$ would produce $\beta(5)$ but
+cancels, while $l=2$ produces $\beta(6)$.  This proves
+\eqref{eq:beta-linear-form}.  Finally $R_P$ has a zero of order at least
+five at each $|m|\leq b$, so its fourth Taylor coefficient there is zero.
+This is \eqref{eq:beta-zero-identity}.
+\end{proof}
+
+Use the half-integer binomial basis
+\begin{equation}
+ \widehat E_j(Y)=\frac{\prod_{v=0}^{j-1}(Y-(v+\tfrac12)^2)}{(2j)!},
+ \qquad
+ \mathcal H=\bigl(\mathcal L(\widehat E_i\widehat E_j)\bigr)_{0\leq i,j<N'}.
+ \label{eq:beta-matrix}
+\end{equation}
+The empty product is one.  Its factorial denominator will be compensated
+by the consecutive factors in the prime estimates.  The next section
+proves that $\mathcal H$ has a nonzero $K\times K$ minor.  The prime and
+contour estimates will hold uniformly for every such minor.
+
+\section{Why the moment matrix has rank at least \texorpdfstring{$N'-10$}{N'-10}}
+\label{sec:beta-nonvanishing}
+
+We prove the rank bound even if arbitrary complex numbers replace the
+seventeen beta values in $\mathcal H$. If its rank were at most $N'-11$,
+its first twenty moments would agree with those of a functional supported
+at finitely many points and satisfying a discrete integration identity.
+We show that the first twenty moments of every such functional lie in the
+span of the seventeen beta-coefficient vectors, whereas the rational
+term $r$ supplies an eighteenth independent vector.
+
+\subsection{The alternating Pearson identity}
+
+For this subsection use $z=2x$ and $X=z^2=4Y$.  Define
+\begin{equation}
+ B(z)=z(z+1)(z+2b+2)^5\prod_{i=1}^{34}(z-2a_i+1),\qquad
+ (\mathcal Dp)(z^2)=
+ \frac{B(z)p((z+1)^2)-B(-z)p((z-1)^2)}{z}.
+ \label{eq:beta-pearson}
+\end{equation}
+The quotient is even in $z$, so it is a polynomial in $X$.  Since
+$\deg B=41$, we have
+\begin{equation}
+ \mathcal D(X^j)=2X^{j+d}+\text{terms of lower degree},\qquad d=20.
+ \label{eq:beta-degree-shift}
+\end{equation}
+For $T(x)=w(x)B(-2x)p((2x-1)^2)/(2x)$, direct comparison of the factors
+in $w(x+1)/w(x)$ gives
+\begin{equation}
+ w(x)(\mathcal Dp)(4x^2)=-T(x+1)-T(x).
+ \label{eq:beta-pearson-telescope}
+\end{equation}
+This is the alternating version of Davidson's Pearson identity; the
+sum on the right, rather than a difference, is the adaptation in
+\cite[Lemma~3.1]{Krisman}.
+
+\begin{lemma}
+Each $c_s$ annihilates $Y\mapsto(\mathcal Dp)(4Y)$.  Whenever that
+polynomial is in the range of \eqref{eq:beta-functional}, so do
+$\mathcal L$ and $r$.
+\end{lemma}
+\begin{proof}
+Translation by one changes the sign in the Laurent character sum
+\eqref{eq:beta-coefficients}, so the two terms in
+\eqref{eq:beta-pearson-telescope} cancel there.  This argument uses only
+finitely many Laurent coefficients.  In the convergent alternating sum,
+\eqref{eq:beta-pearson-telescope} telescopes to
+$(-1)^b[u^4]T(b+1+u)$.  The factor $(z+2b+2)^5$ gives $T$ a zero of
+order five at $b+1$.  The endpoint term is thus zero, proving the
+assertion for $\mathcal L$, and then for $r$ by
+\eqref{eq:beta-linear-form}.
+\end{proof}
+
+\subsection{The finite solutions have dimension at most seventeen}
+
+A linear functional $U$ on $\mathbb C[z]$ is called finite if some
+nonzero polynomial $g$ satisfies $U(gf)=0$ for every polynomial $f$.
+Equivalently, $U$ is a finite sum of evaluations and derivatives at
+finitely many points.  We call it a finite Pearson solution if also
+\begin{equation}
+ U(f(-z))=-U(f(z)),\qquad U\bigl(B(z)p((z+1)^2)\bigr)=0
+ \quad(f\in\mathbb C[z],\ p\in\mathbb C[X]).
+ \label{eq:beta-finite-pearson}
+\end{equation}
+Oddness gives $U(P(z^2))=0$.  To retain the odd moments, associate to
+$U$ the functional on $\mathbb C[X]$ given by $P\mapsto U(zP(z^2))$.
+Its value at $X^j$ is $U(z^{2j+1})$.
+
+\begin{lemma}\label{lem:beta-finite-dimension}
+The finite Pearson solutions form a vector space of dimension at most
+$17$.  Each functional $X^j\mapsto c_s((4Y)^j)$ is induced by a finite
+Pearson solution.
+\end{lemma}
+\begin{proof}
+We give the finite-jet argument of \cite[Proposition~3.2]{Krisman},
+checking the changed multiplicity at the negative even root.
+Write the part of $U$ at a point $s$ as $f\mapsto\lambda_s(f(s+u))$,
+where $\lambda_s$ kills a sufficiently high power of $u$.
+The two conditions in \eqref{eq:beta-finite-pearson} say that $U$ is
+odd under $z\mapsto-z$ and $BU$ is odd under $z\mapsto-2-z$.
+Locally they give
+\begin{equation}
+ \lambda_{-s}(g(-u))=-\lambda_s(g(u)),\qquad
+ \lambda_{s+2}\bigl(B(-2-s-u)g(u)\bigr)
+       =\lambda_s\bigl(B(s+u)g(u)\bigr).
+ \label{eq:beta-jet-transport}
+\end{equation}
+Consequently each finite support chain has step two, its top is a root
+of $B$, and the negative of its bottom is a root of $B$.
+The even roots are $0,-2b-2$, so the only possible even chain is
+$\{0\}$.  The simple root at zero leaves only an evaluation there,
+which oddness kills.  In particular increasing the multiplicity at
+$-2b-2$ from three to five creates no new chain.
+
+Every odd chain passes through $1$ or $-1$.  For odd $s\geq1$,
+$B(-2-s)\ne0$, so \eqref{eq:beta-jet-transport} and reflection determine
+all jets from $\lambda_1$.  Continuing past the last positive root
+shows that $\lambda_1$ kills $u^{34}$: the product of the factors
+$B(s+u)$ along the positive odd positions has exactly one zero for each
+of the $34$ pole blocks.  Finally the reflection about $-1$ fixes that
+point.  Since $B(-1-u)=uW(u)$ with $W(0)\ne0$, the functional
+$\Psi(g)=\lambda_1(B(-1-u)g(u))$ is odd.  It is determined by its
+values on $u,u^3,\ldots,u^{31}$, at most $16$ numbers.  Multiplication
+by $uW(u)$ determines $\lambda_1$ on $u\mathbb C[u]$; its value on $1$
+adds at most one parameter.  This proves the dimension bound.
+
+For the second assertion define $U_s(f)=c_s(P_f)$, where
+$P_f(z^2/4)=(f(z)-f(-z))/(2z)$.  It is odd and finite because the
+Laurent coefficients depend on finitely many pole jets.  For
+$f=B(z)p((z+1)^2)$ one has $P_f(Y)=\tfrac12(\mathcal Dp)(4Y)$, so
+the preceding lemma proves its Pearson condition.  For $f=zP(z^2)$ we
+have $P_f(Y)=P(4Y)$, so $U_s$ induces $P\mapsto c_s(P(4Y))$.
+\end{proof}
+
+\subsection{An exact seed, and transport to all our parameters}
+
+For a functional $L$ write its initial vector as
+$(L((4Y)^j))_{0\leq j<20}$.  We claim that the eighteen vectors belonging
+to $r,c_6,c_8,\ldots,c_{38}$ are independent.  The following computation
+and transport argument establish this without knowing any beta value.
+
+At $b=a_1=\cdots=a_{34}=1$, a common nonzero factor in the weight may
+be discarded, leaving $w(x)=W(2x)$ with
+\[
+ W(z)=\frac{z^5(z^2-4)^5}{(z^2-1)^{34}}.
+\]
+For column $j$, multiply by $z^{2j}$.  Its Laurent coefficient of order
+$l$ at $z=1$ is
+\begin{equation}
+ \theta_l=[v^{34-l}]
+ \frac{(1+v)^{5+2j}(v-1)^5(v+3)^5}{(v+2)^{34}}.
+ \label{eq:beta-seed-expansion}
+\end{equation}
+The rational row and the row corresponding to even $l$ are respectively
+\begin{equation}
+ 16\sum_{l=1}^{34}(-1)^l\binom{l+3}{4}\theta_l,
+ \qquad -32\binom{l+3}{4}\theta_l.                            \label{eq:beta-seed-rows}
+\end{equation}
+For clarity, the unsimplified rational row is
+\[
+ 16\sum_{l=1}^{34}\binom{l+3}{4}\theta_l
+       \left(1+(-1)^l-\frac{(-1)^l}{3^{l+4}}\right).
+\]
+Subtracting the zero identity at $x=1$ gives
+\eqref{eq:beta-seed-rows}.  This provides a second way to check the
+finite correction, which must not be omitted when testing independence.
+All entries are rational with denominators powers of two.  The determinant
+of the first eighteen columns is $91480286$ modulo $1000000007$ and
+$876815219$ modulo $1000000009$.  Either nonzero residue proves rank
+eighteen over $\mathbb Q$.  The exact matrix and this calculation are
+provided in \texttt{checks/seed-certificates.json} and
+\texttt{checks/check\_seed.py}; paths in this section start at the
+paper project's root directory.
+
+To transport independence, note that each row kills $\mathcal D1$,
+whose degree is $20$.  Its moment of degree $20$ is therefore determined
+by its first twenty moments.  Multiplying the weight by $x^2-y_0$
+acts, up to a common nonzero scalar, by multiplication by $X-4y_0$
+on $\mathbb C[X]/(\mathcal D1)$.  This map is invertible precisely
+when $(\mathcal D1)(4y_0)\ne0$.  This is Davidson's endpoint transport,
+in the form used in \cite[Lemma~3.4]{Krisman}.
+
+Increasing $a_i$ from $a-1$ to $a\geq2$ is checked with the larger
+pole block: at $z=2a-1$, $B(z)=0$ but $B(-z)\ne0$.  The latter fact
+uses $a\geq2$ and $a\leq b$; the possibly vanishing factors are
+$2-2a$, $2b+3-2a$ and $2-2a-2a_j$, all nonzero.  The map is therefore
+invertible in either direction.
+
+Increasing $b$ to $b+1$ requires five multiplications by
+$x^2-(b+1)^2$.  At the intermediate weight with $j$ such factors,
+$0\leq j\leq5$, replace $(z+2b+2)^5$ in $B$ by
+\[
+ (z+2b+2)^{5-j}(z+2b+4)^j.
+\]
+For $j<5$ its value at $-2b-2$ is zero and its value at $2b+2$ is
+nonzero.  All five transport maps are invertible.  The boundary term
+at $b+1$ still vanishes to order five: $j$ orders come from the weight
+and $5-j$ from the Pearson factor.  After the fifth step the summand at
+$b+1$ vanishes, so the lower limit in the alternating sum may advance.
+
+Starting from the seed, alternate one $b$-step and the $34$ $a$-steps
+to reach $(1000n;1000n,\ldots,1000n)$, then lower the $a_i$ to $A_i n$.
+The moment range needs checking along this path.  At the first $b$-step
+the intermediate weights have degree $5-58+2j$; after multiplying by
+$X^{20}$ their degrees are $-13+2j\leq-3$.  Later uniform stages have
+more decay.  On the final lowering path $\omega\geq12979n$, which is
+also sufficient.  Thus every transport used above is within the
+convergent range, and the eighteen initial vectors remain independent.
+
+By Lemma~\ref{lem:beta-finite-dimension}, the initial vectors of the
+functionals induced by finite Pearson solutions form a space of
+dimension at most $17$.  The seventeen independent vectors for
+$c_6,\ldots,c_{38}$ belong to this space, so they form a basis.  In particular
+\begin{equation}
+ r+\sum_s\gamma_s c_s\quad\hbox{has its initial vector outside that span}
+ \qquad(\gamma_s\in\mathbb C).
+ \label{eq:beta-outside-span}
+\end{equation}
+
+\subsection{From a rank defect to an impossible finite solution}
+
+We use the following precise form of the truncated Hankel extension
+lemma~\cite[Lemma~2.9]{Davidson}; its apolar-ideal input is the binary
+complete-intersection theorem in \cite[Proposition~1.7]{BS}.
+
+\begin{lemma}[Truncated Hankel extension]\label{lem:beta-extension}
+Let $\ell$ be a nonzero functional on $\mathbb C[X]_{\leq2m}$ whose
+Hankel matrix $(\ell(X^{i+j}))_{0\leq i,j\leq m}$ has rank
+$\rho\leq m$.  There are a nonzero polynomial $p$ of degree
+$s\leq\rho$ and a functional $\widetilde\ell$ on $\mathbb C[X]$
+such that $\widetilde\ell(pf)=0$ for all $f$, and
+$\widetilde\ell=\ell$ through degree $2m-\rho+s$.
+\end{lemma}
+
+In the apolar proof, the first homogeneous generator has degree $\rho$;
+dehomogenizing it gives $p$, with possible degree drop to $s$ and exactly
+the stated range of agreement.  The pure powers excluded from the
+nontrivial complete-intersection statement have elementary extensions:
+evaluation at a finite point satisfies a degree-one recurrence; a pure
+power at infinity has only its last moment nonzero and agrees with the
+zero extension through degree $2m-1$.  The latter is the case $s=0$.
+
+\begin{proposition}\label{prop:beta-nonzero-minor}
+For every $n\geq1$, the matrix $\mathcal H$ has rank at least $K=N'-10$.
+The same assertion holds when the seventeen beta values in its entries
+are replaced by arbitrary complex numbers.
+\end{proposition}
+
+\begin{proof}
+Put $m=N'-1$ and let
+$\ell(X^j)=(r+\sum_s\gamma_s c_s)((4Y)^j)$ through degree $2m$.
+It kills $\mathcal D(X^k)$ whenever $k+20\leq2m$.
+Suppose its Hankel rank were $\rho\leq m-10$.  Apply
+Lemma~\ref{lem:beta-extension}.  Its agreement range contains the first
+twenty moments, so $s=0$ would contradict
+\eqref{eq:beta-outside-span}; hence $s>0$.
+
+Define $U(f)=\widetilde\ell(P)$ by
+$P(z^2)=(f(z)-f(-z))/(2z)$.  This odd functional is killed by $p(z^2)$
+and factors through the $2s$-dimensional algebra
+$\mathbb C[z]/(p(z^2))$.  For $0\leq k<2s$,
+\[
+ k+20\leq2s-1+20\leq2m-\rho+s,
+ \qquad\text{since }\rho+s\leq2m-20.
+\]
+Thus $U(B(z)(z+1)^{2k})=\tfrac12\ell(\mathcal D X^k)=0$.
+Cayley--Hamilton for multiplication by $(z+1)^2$ in that finite algebra
+extends the vanishing to every $k$.  This finite Pearson solution induces
+$\widetilde\ell$, whose initial vector is excluded by
+\eqref{eq:beta-outside-span}.  This contradiction gives rank
+at least $m+1-10=K$.  Changing from $(4Y)^j$ to $\widehat E_j$ is an
+invertible triangular basis change and preserves rank.
+\end{proof}
+
+Choose a nonzero minor
+\begin{equation}
+ \Delta_n=\det\bigl(\mathcal L(\widehat E_i\widehat E_j)\bigr)_{i\in I,j\in J},
+ \qquad |I|=|J|=K.
+ \label{eq:beta-chosen-minor}
+\end{equation}
+The sets $I,J$ may depend on $n$.  The following estimates hold for
+all choices of them, so no compatibility between different $n$ is needed.
+
+\section{The arithmetic lower bound}
+\label{sec:beta-arithmetic}
+
+Assume now that $\beta(6),\beta(8),\ldots,\beta(38)$ are rational, and
+choose a fixed positive integer $Q$ clearing their denominators.  Then
+$\Delta_n\in\mathbb Q\setminus\{0\}$.  Write $v_p$ for the valuation
+with $v_p(p)=1$.  The identity to which our estimates will apply is
+\begin{equation}
+ \log|\Delta_n|=\sum_p v_p(\Delta_n)\log p.
+ \label{eq:beta-product-formula}
+\end{equation}
+The factorials in \eqref{eq:beta-weight} compensate most pole
+denominators.  For the large odd primes we can do better than bounding
+individual entries: distinct row and column degrees supply extra
+divisibility in each minor.  Small primes and $2$ require separate
+estimates.  This organization and the local dual bound below follow
+\cite[Section~4]{Krisman}, with the derivative losses checked here.
+
+\subsection{Large odd primes: grouping poles by their squared residue}
+
+Put $\varepsilon=1/500$ and $X_n=10M$.  Take an odd prime
+$p>\varepsilon M$, with $n$ large enough that $p^2>X_n$ and $p\nmid Q$.
+A nonzero class is a pair $\rho=\{r,-r\}$ in $\mathbb F_p$.
+Choose one of its residues $r$ and set
+\begin{align}
+ Z_\rho&=\#\{m\in\mathbb Z:|m|\leq b,\ m\equiv r\pmod p\},\nonumber\\
+ \Pi_\rho&=\sum_{i=1}^{34}
+   \#\{x_0\in\tfrac12+\mathbb Z:|x_0|<a_i,\ x_0\equiv r\pmod p\},\nonumber\\
+ \nu_p&=v_p(\mathcal N)
+       =\sum_i\left\lfloor\frac{2a_i}{p}\right\rfloor
+            -5\left\lfloor\frac{2b+1}{p}\right\rfloor,
+ &\lambda_\rho&=\nu_p+5Z_\rho-\Pi_\rho.                    \label{eq:beta-class-data}
+\end{align}
+The choices $r$ and $-r$ give the same numbers.  A node means a distinct
+pole $x_0\equiv r$, representing the pair $\pm x_0$ and hence the one
+squared node $x_0^2$.  A class is good if it has at most one node and bad
+otherwise.  The residue zero is treated separately.
+
+Put $\vartheta_{x_0,l}=\binom{l+3}{4}\theta_{x_0,l}$ and let
+$\gamma_s=\beta(s)$ for the even orders under consideration, with
+$\gamma_s=0$ for odd $s$.  Equations~\eqref{eq:beta-coefficients} and
+\eqref{eq:beta-rational-part} write the functional as
+\begin{equation}
+ \mathcal L(P)=\sum_{x_0,l}\vartheta_{x_0,l}(P)W^0_{x_0,l},\qquad
+ W^0_{x_0,l}=(-1)^{c+1}2^{l+4}\gamma_{l+4}
+       -\sum_{c<m\leq b}(-1)^m(m-x_0)^{-l-4}.
+ \label{eq:beta-tail-weights}
+\end{equation}
+The only singular terms at $p$ in a finite tail have $m\equiv x_0$.
+If $x_0$ is the sole node in its class, the zero identity
+\eqref{eq:beta-zero-identity} replaces the entire contribution of that
+pole at $m$ by contributions from all other poles.  Their denominators
+are units: no other pole is congruent to $m$, and the opposite residue
+is distinct because $p$ is odd and $r\ne0$.  Repeating this replacement
+gives weights, independent of $P$, with
+\begin{equation}
+ \mathcal L(P)=\sum_{x_0,l}\vartheta_{x_0,l}(P)W_{x_0,l},\qquad
+ v_p(W_{x_0,l})\geq
+ \begin{cases}0,&\text{in a good class},\\-(l+4),&\text{in any class}.
+ \end{cases}
+ \label{eq:beta-swap}
+\end{equation}
+This is the swap rule of \cite[Lemma~4.2]{Krisman}.  The order-five
+integer zeros are exactly what permits it for a fourth derivative.
+
+Choose a half-integer $c_\rho\equiv r\pmod p$.  In the chart
+$x=c_\rho+pu$, the class zeros contribute $5Z_\rho$ powers of $p$
+and the class poles cost $\Pi_\rho$ powers.  All distinct scaled
+differences are units, since their unscaled integer representatives
+are smaller than $p^2$.  Moreover
+$(x^2-c_\rho^2)^k=p^k u^k(2c_\rho+pu)^k$.  Extracting a Laurent
+coefficient of order $l$ restores $l$ powers of $p$.  Hence
+\begin{equation}
+ v_p\!\left(\vartheta_{x_0,l}((Y-c_\rho^2)^k)\right)
+        \geq\lambda_\rho+l+k.                              \label{eq:beta-jet-valuation}
+\end{equation}
+In a good class there is also the flat bound $\nu_p$ for every
+$p$-integral polynomial $P$: after removing the pole at $x_0$, all
+remaining pole differences are units.  The binomial multiplier in
+$\vartheta$ is integral and causes no further loss.
+
+Let $E_i=(2i)!\widehat E_i$, which is monic and $p$-integral.  Write
+$\Phi_\rho$ for the contribution of class $\rho$ after the swaps.
+It depends only on the jets at its squared nodes, so its moment matrix
+has rank at most $\Pi_\rho$. Expand each $E_i$ in powers of $Y-c_\rho^2$.
+The change of basis is integral at $p$. By Cauchy--Binet, each
+$m\times m$ minor is an integral combination of minors in which the
+row degrees $k$ are distinct and the column degrees $k'$ are distinct.
+By \eqref{eq:beta-swap} and \eqref{eq:beta-jet-valuation}, the entry of
+degrees $k,k'$ has valuation at least $\lambda_\rho+1+k+k'$ in a good
+class and $\lambda_\rho-4+k+k'$ in a bad class.
+
+For two rows the least possible row degrees are $0,1$, and the same
+holds for the columns. Each determinant term therefore gains at least
+$(0+1)+(0+1)=2$ powers of $p$ beyond the common entry bounds.
+For $m$ rows the gain is at least $2\sum_{k=0}^{m-1}k=m(m-1)$.
+Combining this with the flat bound in a good class, we find that every
+$m\times m$ minor of $(\Phi_\rho(E_iE_j))$ has valuation at least
+\begin{equation}
+ g_\rho(m)=
+ \begin{cases}
+ \max\{m^2+\lambda_\rho m,\nu_p m\},&\rho\text{ good},\\
+ m^2+(\lambda_\rho-5)m,&\rho\text{ bad},
+ \end{cases}
+ \qquad 0\leq m\leq\Pi_\rho.                               \label{eq:beta-class-cost}
+\end{equation}
+In the bad class the coefficient $-5$ combines the loss of four powers
+per entry from the fourth derivative with the linear term in $m(m-1)$.
+
+For an arbitrary integer price $T$ define
+\[
+ H_\rho(T)=\max_{0\leq m\leq\Pi_\rho}\{Tm-g_\rho(m)\}.
+\]
+Expanding a determinant over the contributions of its classes and then
+using Laplace expansion gives
+\begin{equation}
+ v_p(\Delta_n)\geq TK-\sum_{\rho\ne0}H_\rho(T)
+       -\sum_{i\in I}v_p((2i)!)-\sum_{j\in J}v_p((2j)!)-O(1).
+ \label{eq:beta-dual-local}
+\end{equation}
+Here each term in the expansion allocates a minor size $m_\rho$ to
+a class; its cost is at least $Tm_\rho-H_\rho(T)$.  The class of
+residue zero has capacity $O(q/\varepsilon)$ and a bounded negative
+local cost, which accounts for the $O(1)$.  The constant is uniform
+on each of the fixed prime intervals used below.  No optimality of
+the price $T$ is assumed.
+
+\subsection{The small odd primes and the prime two}
+
+\begin{lemma}\label{lem:beta-small-primes}
+For an odd prime $p$, let $L=\lfloor\log_p(10M)\rfloor$.  Every
+entry of $\mathcal H$ has valuation at least $-38L-v_p(Q)$.
+Consequently the primes $2<p\leq\varepsilon M$ contribute at least
+\begin{equation}
+ -38C\varepsilon M^2-o(M^2)=-0.3572M^2-o(M^2)
+ \label{eq:beta-small-charge}
+\end{equation}
+to the right side of \eqref{eq:beta-product-formula}.
+\end{lemma}
+\begin{proof}
+Expand at a pole $x_0$ using $x=x_0+p^L u$.  Count a central zero
+difference at level $L$, and truncate every other valuation at $L$.
+For integer zeros use the integral representative $2(x_0-m)$;
+for half-integer poles and binomial-basis roots the ordinary differences
+are already integers.  Their absolute values are bounded respectively
+by $3.114M$, $1.114M$ and $5.257M$, all below $10M$.
+
+At every level $p^k$, a block of consecutive factors from the integer
+zeros contributes at least the valuation of $(2b+1)!$.  Each pole
+block costs at most $v_p((2a_i)!)+L$, one extra factor at each level.
+The $2j$ consecutive half-integer factors in $(2j)!\widehat E_j(x^2)$
+contribute at least $v_p((2j)!)$, compensating its denominator.
+The normalization \eqref{eq:beta-weight} therefore leaves a lower
+bound $-34L$ for every Laurent coefficient in the scaled chart.
+Returning to a coefficient of order $l$ adds $lL$, and its finite
+tail in \eqref{eq:beta-tail-weights} costs at most $(l+4)L+v_p(Q)$.
+This proves the entry bound, as in \cite[Lemma~4.8]{Krisman}.
+
+Expanding the determinant multiplies that loss by $K$.  The prime
+number theorem gives
+$\sum_{p\leq\varepsilon M}\lfloor\log_p(10M)\rfloor\log p
+=\varepsilon M+o(M)$; powers of exponent at least two contribute
+only $o(M)$.  The fixed common denominator costs at most $K\log Q$,
+which is $O(M)$.  This proves \eqref{eq:beta-small-charge}.
+\end{proof}
+
+\begin{lemma}\label{lem:beta-two}
+The contribution of the prime $2$ satisfies
+\begin{equation}
+ v_2(\Delta_n)\log2\geq-94\log2\,M^2-o(M^2).
+ \label{eq:beta-two-charge}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $L=\lceil\log_2(10M)\rceil$ and expand at
+$x_0=c+\tfrac12$ with $x=x_0+2^L u$.  The binomial basis needs
+care even if $x_0$ is one of its zeros.  Vandermonde's identity gives
+\begin{equation}
+ \widehat E_j((x_0+v)^2)=\binom{c+j+v}{2j}
+ =\sum_{l=0}^{2j}\binom{c+j}{2j-l}\binom vl.
+ \label{eq:beta-binomial-chart}
+\end{equation}
+The first factor is integral for every integer $c$, including negative
+$c$.  For $l\geq1$ use
+$\binom vl=(-1)^{l-1}(v/l)\prod_{1\leq r<l}(1-v/r)$.
+Its coefficient of $v^k$, $k\geq1$, has valuation at least
+$-k\lfloor\log_2(2j)\rfloor$.  Substituting $v=2^L u$ makes the
+whole series integral; $j=0$ is simply the unit polynomial.
+
+Each integer-zero factor has valuation $-1$ at the half-integer pole,
+giving $-5(2b+1)$ in total.  In a block of $2a_i$ consecutive pole
+differences, the truncated valuation sum is at most
+$v_2((2a_i)!)+L$.  This includes the central pole when present.
+After removing their constant powers of two all reciprocal series
+are integral in the chosen chart.  The factorial normalization
+cancels the pole factorials and costs at most a further $5(2b+1)$.
+Thus every scaled Laurent coefficient has valuation at least
+\[
+ -5(4b+2)-34L.
+\]
+Extracting the coefficient of order $l$ restores $lL$ powers.
+The finite-tail denominators in \eqref{eq:beta-tail-weights} are
+half-integers, whose reciprocals are $2$-integral; the beta terms
+cost only the fixed $v_2(Q)$.  Therefore each entry is bounded below
+by $-5(4b+2)-34L-v_2(Q)$.  Multiplying by $K$ gives
+$v_2(\Delta_n)\geq-20bK-O(M\log M)$.  Since $b=M$ and
+$K/M\longrightarrow C=4.7$, this is \eqref{eq:beta-two-charge}.
+\end{proof}
+
+\subsection{From the local bounds to an exact finite certificate}
+
+We explain how the prime intervals in the supplied certificate prove a
+limiting bound for all $n$, rather than testing finitely many $n$.
+For $x=p/M$ and $v=r/M\in(0,x/2)$, write $\alpha_i=A_i/1000$.
+Apart from primes dividing $2M+1$, the data in
+\eqref{eq:beta-class-data} have the exact descriptions
+\begin{align}
+ Z_\rho&=\left\lfloor\frac{1+v}{x}\right\rfloor
+           +\left\lfloor\frac{1-v}{x}\right\rfloor+1,\nonumber\\
+ \nu_p&=\sum_i\left\lfloor\frac{2\alpha_i}{x}\right\rfloor
+               -5\left\lfloor\frac2x\right\rfloor,\nonumber\\
+ \Pi_\rho&=\sum_i\#\left\{k\in\mathbb Z:
+             \left|\frac v x+\frac12+k\right|<\frac{\alpha_i}{x}\right\}.
+ \label{eq:beta-residue-floors}
+\end{align}
+The node count is the count from the largest block alone.
+For $j_0=\lfloor2C/x\rfloor$, the two factorial sums in
+\eqref{eq:beta-dual-local} are at most $M\phi(x)+O(1)$, where
+\begin{equation}
+ \phi(x)=2Cj_0-\frac{xj_0(j_0+1)}2.
+ \label{eq:beta-factorial-price}
+\end{equation}
+This decreasing function comes from summing
+$2\sum_{j<N'}\lfloor2j/p\rfloor$.
+
+Partition $(\varepsilon,2C]$ into fixed rational intervals
+$(x_-,x_+]$ and partition $[0,x_+/2]$ into residue boxes.  On each
+rectangle, extrema of the fractional endpoints in
+\eqref{eq:beta-residue-floors} occur at corners.  Their floors give
+lower bounds for $Z_\rho,\nu_p,\lambda_\rho$ and upper bounds for
+the capacity and number of nodes.  A box is declared good only when
+its upper node count is at most one.  Strict endpoints are retained:
+for integers $a$ and $b>0$, an integer strictly below $a/b$ is at most
+$\lfloor(a-1)/b\rfloor$.  The one-unit corrections in the checker
+implement this strict inequality; they do not approximate $1/M$.
+
+These bounds give an upper bound $h_{\rm box}$ for $H_\rho(T)$.
+A residue box of width $\ell$ contains at most $M\ell+1$ residues.
+For any stored integer price $T$, \eqref{eq:beta-dual-local} therefore
+gives, uniformly for primes in the cell,
+\begin{equation}
+ v_p(\Delta_n)\geq M L_{\rm cell}-O(1),\qquad
+ L_{\rm cell}=TC-\sum_{\rm boxes}\ell h_{\rm box}-\phi(x_-).
+ \label{eq:beta-cell-bound}
+\end{equation}
+The number of intervals and boxes is fixed as $n$ varies.  The errors
+from their edges, the zero class and $CM-K=10$ sum to $O(M)$ after
+weighting by $\log p$.  A prime dividing $2M+1$ can lower $\nu_p$
+by five; the exceptional contribution is $O(M\log M)$.  Primes above
+$2CM$ have good classes and no factorial loss, and contribute at
+worst a lower-order term; no primes above $10M$, other than divisors
+of the fixed $Q$, occur in the denominators.
+
+Applying the prime number theorem on each of the finitely many cells
+now proves
+\begin{equation}
+ \liminf_{n\to\infty}\frac1{M^2}
+       \sum_{\varepsilon M<p}v_p(\Delta_n)\log p
+ \geq\sum_{\rm cells}(x_+-x_-)L_{\rm cell}.
+ \label{eq:beta-prime-cell-sum}
+\end{equation}
+Here and below a prime sum in this subsection is over odd primes.
+The exact certificate in \texttt{checks/profile38-arith-r4.json.gz}
+has $53\,734$ cells covering $(1/500,47/5]$, using $4\,013\,424$
+residue boxes.  Replaying the integer arithmetic gives
+\begin{equation}
+ \sum_{\rm cells}(x_+-x_-)L_{\rm cell}
+       \geq-\frac{153156332850211}{10^{12}}.
+ \label{eq:beta-main-odd-certificate}
+\end{equation}
+The checker recomputes every bound from the profile and saved price;
+the search that chose the prices has no role in its validity.
+
+Combining \eqref{eq:beta-small-charge},
+\eqref{eq:beta-prime-cell-sum} and
+\eqref{eq:beta-main-odd-certificate} gives the following arithmetic
+bound for the already chosen nonzero minor.
+\begin{proposition}\label{prop:beta-arithmetic}
+Under the rationality assumption,
+\begin{equation}
+ \liminf_{n\to\infty}\frac{\log|\Delta_n|}{M^2}
+ \geq P_{\rm odd}-94\log2,\qquad
+ P_{\rm odd}=-\frac{153513532850211}{10^{12}}.
+ \label{eq:beta-arithmetic-final}
+\end{equation}
+\end{proposition}
+
+\section{The contour gives a smaller upper bound}
+\label{sec:beta-analytic}
+
+The arithmetic estimate used the half-integer binomial basis because its
+consecutive factors control prime denominators.  For an upper bound we
+want a different basis, with roots placed near the part of a contour
+where the rational weight is largest.  A change of basis connects these
+two estimates.  It is inexpensive here because our minor omits only ten
+rows and ten columns of the full matrix.
+
+We follow the contour and root-distribution argument of
+\cite[Proposition~5.1]{Krisman}, adapted from
+\cite[Section~2.6]{Davidson}.  The fourth derivative changes the order of
+the poles of the integration kernel, but not its exponential decay.
+We give the estimates, including the basis change, to specify precisely
+what the analytic certificate has to establish.
+
+\subsection{The contour and an envelope inequality}
+
+Let $\Gamma$ consist of the two rays
+\[
+ x=b+\tfrac12+M(6\pm i)y,\qquad y\geq0,
+\]
+oriented to enclose the integers $m>b$, and put
+\[
+ \Theta(x)=\frac1{4!}\frac{d^4}{dx^4}\frac{\pi}{\sin\pi x}.
+\]
+Its principal part at $m\in\mathbb Z$ is
+$(-1)^m(x-m)^{-5}$.  All poles of $R_P$ lie to the left of $\Gamma$.
+The residue theorem therefore gives
+\begin{equation}
+ \mathcal L(P)=\frac1{2\pi i}\int_\Gamma R_P(x)\Theta(x)\,dx.
+ \label{eq:beta-contour}
+\end{equation}
+For completeness, close the rays along vertical lines at half-integer
+abscissae tending to infinity.  The kernel is bounded on those lines
+and decays exponentially away from the real axis; the degree bound
+\eqref{eq:beta-range} makes the added integrals tend to zero.
+On either ray,
+\begin{equation}
+ |\Theta(x)|\leq c_0 e^{-\pi My}.
+ \label{eq:beta-kernel-bound}
+\end{equation}
+Indeed the rays stay at distance at least $1/(2\sqrt{37})$ from the
+integers, and the differentiated cosecant has this exponential bound
+away from its poles.  The fixed constant $c_0$ has no effect on an
+exponent divided by $M^2$.
+
+Use the following functions of the scaled contour parameter:
+\begin{align}
+ \zeta_y&=1+(6+i)y,& Z_y&=\zeta_y^2,& f(u)&=u(\log u-1),\nonumber\\
+ S&=\sum_{i=1}^{34}f(2\alpha_i)-5f(2),&&&\nonumber\\[-6pt]
+ G(y)&=S+5\int_{-1}^{1}\log|\zeta_y+x|\,dx
+          -\sum_{i=1}^{34}\int_{-\alpha_i}^{\alpha_i}
+                                     \log|\zeta_y+x|\,dx.
+ \label{eq:beta-potential}
+\end{align}
+Stirling's formula and comparison of the consecutive logarithmic factors
+with their integrals imply, uniformly along the rays,
+\begin{equation}
+ \log|w(x)|\leq M G(y)+O\bigl(\log M+\log(1+y)\bigr).
+ \label{eq:beta-weight-estimate}
+\end{equation}
+Here the terms proportional to $M\log M$ from $\mathcal N$ and the
+products cancel.  The endpoint singularity at $y=0,x=-1$ in the first
+integral costs $O(\log M)$.  The denominator factors are uniformly
+separated from the contour, since $1-\max_i\alpha_i=0.443$.
+
+Fix $\delta=1/50$ and finitely many centers $\xi_\ell\in\mathbb C$.
+For each center define the clipped logarithmic function
+\begin{equation}
+ \mathcal K_\ell(Z)=\log\max\{|Z-\xi_\ell|,\delta\}
+                  +\log\max\{|Z-\overline{\xi_\ell}|,\delta\}.
+ \label{eq:beta-clipped-potential}
+\end{equation}
+The positive radius avoids singularities when a contour point approaches
+a center.  For a basis polynomial of degree $j$, write $s=j/M$.
+In the scaled variable $Y/M^2$, the fraction $w_\ell(s)$ of its roots is
+split equally, up to rounding, between the circles of radius $\delta$
+centered at $\xi_\ell$ and its conjugate.
+
+\begin{proposition}\label{prop:beta-contour-bound}
+Suppose that $w_\ell(s)\geq0$ and $\sum_\ell w_\ell(s)=1$ for
+$0\leq s\leq C$, and that a continuous function $V$ satisfies
+\begin{equation}
+ G(y)-\pi y+s\sum_\ell w_\ell(s)\mathcal K_\ell(Z_y)\leq V(s)
+       \qquad(0\leq s\leq C,\ y\geq0).
+ \label{eq:beta-envelope}
+\end{equation}
+Then every $K\times K$ minor $\Delta_n$ of $\mathcal H$ satisfies,
+uniformly in its row and column sets,
+\begin{equation}
+ \log|\Delta_n|\leq M^2 A(V)+o(M^2),\qquad
+ A(V)=\int_0^C V(s)\,ds-2C^2\log(2C)+3C^2.
+ \label{eq:beta-analytic-bound}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $0\leq j<N'$ put $m_\ell=\lfloor j w_\ell(s)/2\rfloor$ and
+$f_j=j-2\sum_\ell m_\ell$.  The nonnegative integer $f_j$ is bounded
+by twice the fixed number of centers.  Set
+\begin{align}
+ \widetilde E_j(Y)={}&\frac{(Y-M^2)^{f_j}}{(2j)!}
+ \prod_{\ell:m_\ell>0}
+       \bigl((Y-M^2\xi_\ell)^{m_\ell}-(M^2\delta)^{m_\ell}\bigr)
+       \nonumber\\[-2pt]
+ &\hspace{35mm}\cdot
+       \bigl((Y-M^2\overline{\xi_\ell})^{m_\ell}
+                                     -(M^2\delta)^{m_\ell}\bigr).
+ \label{eq:beta-root-basis}
+\end{align}
+An index with $m_\ell=0$ is omitted, so no factor $1-1$ occurs.
+This polynomial has degree $j$ and leading coefficient $1/(2j)!$.
+The inequality $|u^m-v^m|\leq2\max\{|u|,|v|\}^m$ gives on $\Gamma$
+\begin{equation}
+ \log|\widetilde E_j(x^2)|
+ \leq 2j\log M-\log(2j)!+\sum_\ell m_\ell\mathcal K_\ell(Z_y)
+                 +O\bigl(1+y+\log(2+y)\bigr).
+ \label{eq:beta-basis-estimate}
+\end{equation}
+The displacement $x^2/M^2-Z_y=O((1+y)/M)$ costs $O(1+y)$, since
+the clipped logarithms have a fixed Lipschitz bound.  The bounded
+number of remaining factors and rounding of the $m_\ell$ contribute
+only $O(1+\log(2+y))$.
+
+Write $d\nu=(2\pi i)^{-1}w(x)\Theta(x)\,dx$ and
+$u_j^2=\int_\Gamma|\widetilde E_j(x^2)|^2|d\nu|$.
+Cauchy--Schwarz gives
+\[
+ |\mathcal L(\widetilde E_i\widetilde E_j)|\leq u_i u_j.
+\]
+Consequently a $K\times K$ minor in this basis is at most
+$K!\prod_{i\in I}u_i\prod_{j\in J}u_j$ in absolute value.
+Equations \eqref{eq:beta-kernel-bound},
+\eqref{eq:beta-weight-estimate} and
+\eqref{eq:beta-basis-estimate} bound the integrand of $u_j^2$ by
+\[
+ \frac{M^{4j}}{((2j)!)^2}
+ \exp\left(M\left[G(y)-\pi y+s\sum_\ell
+                 w_\ell(s)\mathcal K_\ell(Z_y)\right]
+                        +O(1+y+\log M)\right).
+\]
+The bracket is bounded by $V(s)$.  It also has a uniformly decreasing
+linear tail: as $y\to\infty$ it is
+\[
+ S-(2\omega/M-4s)\log|\zeta_y|-\pi y+O(1),
+ \qquad 2\omega/M-4C=7.158>0.
+\]
+Thus the unbounded $y$ interval contributes only a polynomial factor
+in $M$, even after the error $O(y)$ is included.  We obtain
+\begin{equation}
+ \log u_j^2\leq 4j\log M-2\log(2j)!+M V(j/M)+O(\log M).
+ \label{eq:beta-norm-estimate}
+\end{equation}
+Summing over $j<N'$ and applying Stirling's formula gives
+\[
+ M^2\left(\int_0^C V(s)\,ds+
+                     \int_0^C(4s-4s\log(2s))\,ds\right)+o(M^2)
+       =M^2A(V)+o(M^2).
+\]
+Each omitted summand has size $O(M\log M)$, and only ten indices
+are omitted from each of $I$ and $J$.  Together with
+$\log K!=O(M\log M)$, this proves the required estimate for the
+root basis.
+
+It remains to return to the arithmetic basis.  Both
+$E_j=(2j)!\widehat E_j$ and $e_j=(2j)!\widetilde E_j$ are monic.
+After scaling $Y=M^2Z$, all their roots lie in a fixed disc.
+Their unitriangular change-of-basis matrix $U$, defined by
+$E_i=\sum_{j\leq i}U_{ij}e_j$, and its inverse satisfy
+\[
+ |U_{ij}|,\ |(U^{-1})_{ij}|
+              \leq\exp\bigl(O((i-j)\log M)\bigr)\quad(i>j).
+\]
+One can see this by bounding elementary symmetric functions of the
+roots and solving the triangular system degree by degree.  The same
+bound persists under inversion because there are at most
+$(N'+1)^{i-j}$ descending index paths.
+Jacobi's complementary-minor identity expresses any $K\times K$
+minor of $U$ as a signed $10\times10$ minor of $U^{-1}$.
+Its absolute value is therefore at most $\exp(O(M\log M))$.
+Cauchy--Binet now expresses a minor in the $\widehat E_j$ basis as
+a sum of minors in the $\widetilde E_j$ basis with these coefficients.
+The factorial ratios cancel except for ten omitted factors on each
+side, so they too cost at most $\exp(O(M\log M))$.
+There are $\binom{N'}{10}^2$ terms.  All changes are $o(M^2)$ in
+the logarithm, proving \eqref{eq:beta-analytic-bound}.
+\end{proof}
+
+\subsection{Checking the envelope on the whole contour}
+
+The file \texttt{checks/profile38-envelope.json} supplies twenty rational
+centers and twenty-four rows of nonnegative masses with denominator
+$10^8$, each summing to one.  Use row $k$ at $s_k=kC/24$ for
+$1\leq k\leq24$ and repeat the first row at $s_0=0$.
+Between knots interpolate the products $s w_\ell(s)$ linearly.
+These products are nonnegative and sum to $s$; for $s>0$ division by
+$s$ therefore gives admissible weights.  The left side of
+\eqref{eq:beta-envelope} is affine between consecutive knots under
+this interpolation.  It suffices to find a rigorous upper bound $V_k$
+at each of the twenty-five knots and interpolate those bounds linearly.
+
+Here is the interval computation that produces $V_k$.
+For $a<1$ the logarithmic integral in \eqref{eq:beta-potential} is
+evaluated using
+\[
+ \int_{-a}^{a}\log|\zeta_y+x|\,dx
+ =\operatorname{Re}\bigl((\zeta_y+a)\log(\zeta_y+a)
+                  -(\zeta_y-a)\log(\zeta_y-a)\bigr)-2a.
+\]
+The same formula holds at $a=1$ by continuity.  To enclose its endpoint
+at $y=0$, use
+\[
+ \operatorname{Re}\bigl((6+i)y\log((6+i)y)\bigr)
+       =6y\log y+y\operatorname{Re}\bigl((6+i)\log(6+i)\bigr),
+ \qquad 0\log0=0.
+\]
+On a real interval, $y\log y$ is enclosed by its endpoint values,
+including its minimum $-1/e$ whenever the interval may contain $1/e$.
+The complex logarithms elsewhere stay in the right half-plane.
+
+The program \texttt{checks/certify\_analytic.py} covers $[0,8]$ by
+rational intervals and evaluates the entire expression on each interval
+with outward-rounded Arb arithmetic at 120-bit precision.
+Adaptive bisection uses a tolerance $1/1000$ to decide where to refine.
+Sampled midpoint values only guide this refinement; none is accepted
+as an upper bound.  The finite-contour bound is the exact rational
+maximum of the upper endpoints for all retained intervals, which still
+cover $[0,8]$.
+
+For the unbounded remainder put $r_y=|\zeta_y|$,
+$a_* =557/1000$ and
+\[
+ R=\max\bigl(1,\max_\ell
+          (|\operatorname{Re}\xi_\ell|+|\operatorname{Im}\xi_\ell|+\delta)\bigr).
+\]
+The inequalities $r_y-|x|\leq|\zeta_y+x|\leq r_y+|x|$ and
+$\mathcal K_\ell(Z_y)\leq4\log r_y+2R/r_y^2$ show that the
+left side of \eqref{eq:beta-envelope}, for $y\geq8$, is at most
+\begin{equation}
+ S-(2\omega/M-4s)\log r_y+
+ \frac{10}{r_y}+\frac{2a_*\sum_i\alpha_i}{r_y-a_*}
+                  +\frac{2sR}{r_y^2}-\pi y.
+ \label{eq:beta-tail-bound}
+\end{equation}
+Every positive error term decreases with $y$, while $r_y$ increases
+and $2\omega/M-4s>0$.  Hence its value at $8$, with the additional
+decay $-\pi(y-8)$, bounds the whole tail.
+Take $V_k$ to be the larger of the finite-contour and tail bounds.
+
+The rational outputs in
+\texttt{checks/profile38-analytic-certified.json} establish
+\begin{equation}
+ A(V)\leq A_*:=-\frac{41836778158405175143574699}
+                         {188894659314785808547840}
+             =-221.4820594196142\ldots.
+ \label{eq:beta-certified-analytic}
+\end{equation}
+Here $\int_0^C V$ is the exact trapezoid sum of the rational $V_k$;
+the remaining expression $-2C^2\log(2C)+3C^2$ is bounded by the
+same outward arithmetic.  Neither the numerical search for the centers
+and masses nor the proposed heights stored with them is used as a proof
+of this inequality.
+
+\section{The bounds contradict rationality}
+\label{sec:beta-contradiction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose that all seventeen stated beta values are rational, and fix a
+common denominator $Q$.  For every $n$, the nonvanishing argument gives
+a nonzero rational $K\times K$ minor $\Delta_n$.  The arithmetic bound
+and the contour bound apply uniformly, so that
+\[
+ \underbrace{P_{\rm odd}-94\log2}_{\approx\, -218.66937}
+ \leq\liminf_{n\to\infty}\frac{\log|\Delta_n|}{M^2}
+ \leq\limsup_{n\to\infty}\frac{\log|\Delta_n|}{M^2}
+ \leq \underbrace{A_*}_{\approx\, -221.48206}.
+\]
+The lower bound exceeds the upper bound. In fact,
+\begin{equation}
+ P_{\rm odd}-94\log2-A_*>2.8126915>0.
+ \label{eq:beta-positive-margin}
+\end{equation}
+This last comparison needs only rational arithmetic: use
+\[
+ \log2=2\sum_{k=0}^{23}\frac{3^{-2k-1}}{2k+1}+\mathcal R,
+ \qquad
+ 0<\mathcal R\leq\frac{2\,3^{-49}}{49(1-1/9)}.
+\]
+The strict inequality contradicts the displayed bounds and proves
+Theorem~\ref{thm:main}.
+\end{proof}
+

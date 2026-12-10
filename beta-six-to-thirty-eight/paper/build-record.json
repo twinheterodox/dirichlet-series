@@ -1,0 +1,15 @@
+{
+  "source": "paper/beta-six-to-thirty-eight.tex",
+  "source_sha256": "5b49ab0b00b961b199dc9732a05c1a1efa069bcfc5303f7a753fb51004d65a0f",
+  "tex_inputs_sha256": {
+    "paper/beta-six-to-thirty-eight.tex": "5b49ab0b00b961b199dc9732a05c1a1efa069bcfc5303f7a753fb51004d65a0f",
+    "paper/determinant.tex": "7e7d637cbadc36c3cce328f01d05160acbb52b9e2727c903c8beda3fd0791956",
+    "paper/single-form.tex": "9217532f20321ead3be95e3356cfc0e964e2d5681d31d2c8499b03d66a6206c6"
+  },
+  "pdf": "output/pdf/beta-six-to-thirty-eight.pdf",
+  "pdf_sha256": "589dd79b731e5e704ecbe5e0ac17a4920d21b10c4e89fa1835f28136172598f8",
+  "pages": 18,
+  "latex_engine": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "unresolved_references": false,
+  "overfull_boxes": false
+}

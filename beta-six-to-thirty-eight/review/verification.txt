@@ -1,0 +1,50 @@
+Verification and reading scope, December 10, 2026
+
+Independent mathematical readings checked why fourth derivatives remove
+the first two even beta values, how the seed extends to all parameter
+scales, the finite-functional rank bound, the prime-by-prime inequalities
+and the transfer of the contour bound to a nonzero minor. The written
+Pearson and contour arguments in Krisman's paper and the cited truncated
+Hankel and apolarity results are the mathematical starting points.
+
+An independent finite-field reconstruction gives residues 27283966,
+91480286 and 876815219, respectively, for the first 18 columns of the seed
+matrix modulo 998244353, 1000000007 and 1000000009. The complete arithmetic
+certificate and the 25-knot Arb contour certificate were replayed using
+the supplied programs. Independent code sampled 45,276 allowable local
+counts and certified a final margin greater than 2.8126915.
+
+The additional single-form proof received a separate reading of the
+large-prime boundary cases, the isolated pole swap, the phase estimate
+and the dilation at n = 156p. A separate construction of the rational
+correction gave 4163 modulo 10007 and 1736 modulo 10009. The complete
+244,249-cell calculation reproduced the cleared exponent below −0.0525.
+
+For exposition the introduction, the determinant proof and the appendix
+were read in the assembled manuscript. The numerical results are
+certificates for the finite components of the written proof.
+
+A subsequent independent audit of the December 10 draft read both
+proofs and reproduced the determinant, all 53,734 prime intervals, all
+25 contour bounds and the gap 2.812691596768… on the M² scale. For the
+single-form proof it reproduced the 244,249 intervals, the negative
+decay exponent and the nonzero residues. The auditor used the same Arb
+interval arithmetic library in a separate contour calculation and
+accepted the cited binary apolarity theorem as an external result.
+
+The revision distinguishes the denominator exponent B_a from the
+actual pole order. At the center they are 51 and 50, respectively.
+The independent seed calculation checks that the coefficient of order
+51 vanishes and the coefficient of order 50 is nonzero modulo 10007,
+10009 and 65537. The introduction and §4.1 now explain the extra two
+powers of p in the two-row case before the general degree count.
+Sections 2, 3 and 6 clarify the parameter choices, the rank argument
+and the incompatible bounds. Reproduction instructions are collected
+in Verification.
+
+A final exposition audit covered all 18 pages of the revised draft and
+compared the Verification section with the analytic checker. The ensuing
+revision distinguishes the induced odd-moment functional from the
+restriction of U to even polynomials. It also states the rank bound in
+the section heading and explains the scaled degree before Proposition 10.
+The numerical rerun described above belongs to the mathematical audit.
