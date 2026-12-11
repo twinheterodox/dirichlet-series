@@ -115,10 +115,22 @@ Mistiaen's explanation of the conductor restriction suggested the
 evaluation-point question addressed here.
 
 This research note was prepared with OpenAI Codex, using Astra-6-Max for
-the exposition revisions. An independent proof audit by a second model,
+the exposition revisions.
+
+\section*{Verification}
+
+An independent proof audit by a second model,
 reported on 3 November 2026, found no substantive mathematical gap in the
 19-page revision. The audit checked the denominator and rank arguments,
 the application of Fischler's multiplicity estimate and the final bound;
 the supplied and additional computational checks were reported to pass.
 The audit used the cited results and was not formal verification.
+
+\section*{Lean}
+
+Theorem~\ref{thm:main} has been formalized in Lean~4.36.0 with Mathlib.
+The \href{https://github.com/twinheterodox/dirichlet-series/blob/baff58e0d2a8b2afff6901cf280bb9865feb407b/even-beta-independence/lean/README.md}{Lean supplement} contains the theorem statement,
+proof source and build instructions. An
+\href{https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48645711530}{independent Comparator run} checked the proof against the
+theorem statement.
 

@@ -5,7 +5,7 @@
     "paper/even-beta-independence.tex": "31a2b42b0c6f85697bfb406827bc75dd82b0cf101ddcd20ff004da5793af1e94",
     "paper/references.tex": "064835e6e9b46cc24f3becca960429e386f8f137450a07f65ae17d7a8671c6e1",
     "paper/sections/arithmetic.tex": "53e52301a1768e979d65129aa7409eb67f955c596c9d290085d1c84e4a3d5a59",
-    "paper/sections/conclusion.tex": "52d52cf1c8045c80a1b9e60b17cbb18d1d5b82dcddbf98442dd863d486feb767",
+    "paper/sections/conclusion.tex": "1f9c7d63fed3192864eb088c5ef50e595dc2c3d56ec2be9b309d669b9bb84634",
     "paper/sections/estimates.tex": "67d7479478cd4a0789905ccfdc2d4f370d2625345f8cb54826580c812d810502",
     "paper/sections/forms.tex": "806e7736b0f2f537f7b481565281a5302f90297eb9c3fa2ba90a5bfc6353de8c",
     "paper/sections/inputs.tex": "d8abe487d24b24f825c602c16eb2a7aeceff0b90e3ea56371bc17f6213dc17eb",
@@ -13,7 +13,7 @@
     "paper/sections/rank.tex": "60dd66ec8ef51cb54b69b0421143430e40b13edcac228617ab2fea60d79fc793"
   },
   "pdf": "output/pdf/even-beta-independence.pdf",
-  "pdf_sha256": "83fff93aebeff3b79fb2f316df94518321a7b7dab815c7ab37d8ebf0b5cc5fe8",
+  "pdf_sha256": "fede1738cd942470872ba8a7c5bc6a38b3e1c4420a46af60d8f587b07b8d9351",
   "unresolved_references": false,
   "overfull_boxes": false,
   "underfull_warnings": [],
