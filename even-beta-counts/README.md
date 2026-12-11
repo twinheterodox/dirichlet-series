@@ -40,6 +40,14 @@ and Fermat's congruences, the prime number theorem, and elementary
 totient identities. Its literature references supply context and
 attribution; no proposition from those papers is a proof input.
 
+## Lean verification
+
+The [pinned Lean supplement](https://github.com/twinheterodox/dirichlet-series/blob/be51ddb75d99acdc4d4b1d45a73b886e799fe0d8/even-beta-counts/lean/README.md)
+proves Theorems 1.1 and 1.2, including the nine sharper cutoffs, and the
+unrounded bound for even $s \ge 42170$. The [four statements](lean/Challenge.lean)
+and their [proofs](lean/Solution.lean) use Lean and Mathlib 4.36.0.
+Comparator checked the solution with Lean, Con-Ron and NanoDa.
+
 ## Proof and exposition
 
 The introduction explains how fixed integer weights on B sequences
