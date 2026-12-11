@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EvenBetaCounts.even_beta_irrational_count",
+    "EvenBetaCounts.even_beta_family_count",
+    "EvenBetaCounts.even_beta_sharper_counts",
+    "EvenBetaCounts.even_beta_unrounded_count"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

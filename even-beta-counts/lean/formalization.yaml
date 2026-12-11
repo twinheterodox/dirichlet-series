@@ -1,0 +1,89 @@
+version: "v0.4"
+
+project:
+  name: Explicit lower bounds for the number of irrational even beta values
+  description: >-
+    For every even s at least 160, at least floor(π sqrt(2/135) sqrt(s / log s))
+    of the even Dirichlet beta values through s are irrational. The proof also
+    gives the unrounded estimate from 42170, a uniform endpoint for each
+    positive count and nine sharper endpoints.
+  authors: [twinheterodox]
+  license: Apache-2.0
+  responsible_maintainers: [twinheterodox]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11J72", "11M06"]
+
+sources:
+  - title: Explicit lower bounds for the number of irrational even beta values
+    authors: [twinheterodox]
+    id: "https://hexagonmath.org/2611.00139v1"
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+
+status:
+  scope: >-
+    Theorems 1.1 and 1.2, including all nine sharper endpoints, and the
+    unrounded bound of Section 9. Lean checks the construction, estimates,
+    nonvanishing, cancellation and numerical comparisons. The only proof
+    placeholders are in the Challenge statement file.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.2-sol]
+      framework: OpenAI Responses API
+      tool_setup: Chained responses with local Lean compiler feedback.
+    - method: agent
+      models: []
+      framework: OpenAI Codex
+      tool_setup: Local proof development and verification with Lean, Mathlib and Comparator.
+  spend_usd: not tracked
+
+fidelity:
+  divergences: >-
+    The proof evaluates midpoint integrals by partial fractions and finite
+    symmetric intervals. For nonvanishing it takes the starting index one
+    and primes congruent to one modulo four times B factorial. This suffices
+    for an unbounded sequence and keeps the fraction classes fixed. The
+    dilation congruence uses a common unit without computing its residue.
+    The more general dilation proposition and the historical comparison
+    in Appendix B are outside the four targets.
+
+review:
+  status: self-assessed
+  notes: >-
+    Lean 4.36.0 with Mathlib 4.36.0 checked the four statements and their
+    axiom dependencies. The statement and solution modules share the same
+    definitions of the series, count and bounds. Local Comparator accepted
+    all four comparisons with the Lean, Con-Ron and NanoDa kernels.
+
+alignment:
+  namespace: EvenBetaCounts
+  statements:
+    - source: Theorem 1.1
+      lean: EvenBetaCounts.even_beta_irrational_count
+      module: Solution
+      status: proved
+    - source: Theorem 1.2, uniform endpoint
+      lean: EvenBetaCounts.even_beta_family_count
+      module: Solution
+      status: proved
+    - source: Theorem 1.2, sharper cutoffs
+      lean: EvenBetaCounts.even_beta_sharper_counts
+      module: Solution
+      status: proved
+    - source: Section 9, unrounded lower bound
+      lean: EvenBetaCounts.even_beta_unrounded_count
+      module: Solution
+      status: proved
+
+acknowledgements: Prepared with Codex using Lean and Mathlib.

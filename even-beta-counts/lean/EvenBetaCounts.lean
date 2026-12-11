@@ -1,0 +1,36 @@
+module
+
+public import EvenBetaCounts.Basic
+public import EvenBetaCounts.BetaExpansion
+public import EvenBetaCounts.BlockCoefficients
+public import EvenBetaCounts.Cancellation
+public import EvenBetaCounts.ClearingDecay
+public import EvenBetaCounts.ConstructForms
+public import EvenBetaCounts.Construction
+public import EvenBetaCounts.Contradiction
+public import EvenBetaCounts.CriterionReduction
+public import EvenBetaCounts.DilationUnits
+public import EvenBetaCounts.EndpointReduction
+public import EvenBetaCounts.Endpoints
+public import EvenBetaCounts.FiniteChecks
+public import EvenBetaCounts.Gram
+public import EvenBetaCounts.GramRows
+public import EvenBetaCounts.GroupedIntegrality
+public import EvenBetaCounts.LargeEndpoints
+public import EvenBetaCounts.LocalCoefficients
+public import EvenBetaCounts.LocalReduction
+public import EvenBetaCounts.LogCertificates
+public import EvenBetaCounts.MidpointIntegral
+public import EvenBetaCounts.MidpointKernels
+public import EvenBetaCounts.ParameterBounds
+public import EvenBetaCounts.PartialFractions
+public import EvenBetaCounts.PositiveRoots
+public import EvenBetaCounts.PrimeSeparation
+public import EvenBetaCounts.Profile
+public import EvenBetaCounts.Proof
+public import EvenBetaCounts.ProfileRate
+public import EvenBetaCounts.Progression
+public import EvenBetaCounts.Reduction
+public import EvenBetaCounts.Reflection
+public import EvenBetaCounts.SharpParameters
+public import EvenBetaCounts.TotientEstimate
