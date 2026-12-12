@@ -75,13 +75,18 @@ From `shifted-even-beta/lean` run
 lake exe cache get
 lake --wfail build Solution
 lake build Challenge
-lake comparator
+targets=$(python3 -c 'import json; print(*json.load(open("comparator.json"))["theorem_names"])')
+lake env leanexport Challenge -- $targets > .lake/challenge.ndjson
+lake env leanexport Solution -- $targets > .lake/solution.ndjson
+lake comparator --challenge-from-export .lake/challenge.ndjson \
+  --solution-from-export .lake/solution.ndjson
 ```
 
 [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json)
-pin Lean and Mathlib 4.36.0. Lake copies the shared package into
-`.lake/packages` for the Comparator sandbox. After editing the shared
-library, run `lake update beta-common` to refresh that copy.
+pin Lean and Mathlib 4.36.0. Lake builds the shared package directly from
+the same checkout. The standalone Comparator sandbox cannot see sibling
+directories, so the commands export both modules from that checkout first.
+Regenerate both exports after any source change.
 
 Only the four statements in the Challenge use proof placeholders.
 The Solution and its imports have complete proofs. [comparator.json](comparator.json)
