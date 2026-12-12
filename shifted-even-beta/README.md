@@ -1,6 +1,6 @@
 # Irrational even beta values in shifted intervals
 
-Version 2, 6 November 2026
+[Hexagon 2611.00160v2](https://hexagonmath.org/2611.00160v2) · 6 November 2026 · [PDF](output/pdf/shifted-even-beta.pdf) · [Lean proofs](https://github.com/twinheterodox/dirichlet-series/blob/a590186021359869b6ea950a1da017ab0b7fcd98/shifted-even-beta/lean/README.md)
 
 For every positive odd m, this paper proves that at least one of
 
@@ -66,6 +66,13 @@ Stirling's formula, the prime number theorem, Wilson's and Fermat's
 theorems, the residue theorem, Cauchy's estimate and elementary linear
 algebra and real calculus. The cited papers provide context and method
 attribution; no proposition from them is imported into the proof.
+
+## Lean
+
+The [Lean supplement](https://github.com/twinheterodox/dirichlet-series/blob/a590186021359869b6ea950a1da017ab0b7fcd98/shifted-even-beta/lean/README.md) verifies Theorems 1.1 and 1.2,
+the bound $s(m)<18.58m$ of Proposition B.1 and all 21 individual
+intervals. It includes the statements, proofs and commands to
+reproduce the comparison with Lean 4.36.0 and Mathlib.
 
 ## Reproduce from this directory
 

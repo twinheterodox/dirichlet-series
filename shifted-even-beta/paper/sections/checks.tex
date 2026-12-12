@@ -87,3 +87,14 @@ the supplied programs.
 The audit concerns the underlying proof and its certificates.
 The subsequent typeset exposition, including the worked example,
 was checked separately. The audit was not formal verification.
+
+\section*{Lean}
+
+Lean~4.36.0 with Mathlib verifies Theorems~\ref{thm:one}
+and~\ref{thm:intervals}, the sharper bound in
+Proposition~\ref{prop:one-sharp} and all 21 individual interval
+bounds. The \href{https://github.com/twinheterodox/dirichlet-series/blob/a590186021359869b6ea950a1da017ab0b7fcd98/shifted-even-beta/lean/README.md}{Lean supplement} contains the statements,
+proofs and build instructions. For nonvanishing, the formal proof
+uses primes $p\equiv1\pmod{4(2B-1)!}$. There are arbitrarily large
+such primes, and they preserve every reduced grid class and the
+alternating signs.

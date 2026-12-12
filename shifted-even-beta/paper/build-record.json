@@ -4,7 +4,7 @@
   "source_files": {
     "paper/references.tex": "f0f3327d1053c45e2be3a1bbff5a23f0a519a7637769ad9bc027c760375c9cde",
     "paper/sections/arithmetic.tex": "78af9b7805ac9292d4a08065a1171a8b2f89445e29f8250e6c866e5e1f2dd2fe",
-    "paper/sections/checks.tex": "a16a548224bbd1c70856c43872de81ed3d36a77145bb72c624c3c5928c5b6f7a",
+    "paper/sections/checks.tex": "495acb73dba6cd565138e5f663d476d19077e69b88ea4219b7b134e723d363b8",
     "paper/sections/construction.tex": "ffeeb15dd029eab4a674a4c6126c7380f2541064489e2bfeb4565dacfc6e02bd",
     "paper/sections/contradiction.tex": "2162e0ba6f2c85496d7fe13dc1a6d58548d2ef8f6f7deb1c272edc1ae66d1ed4",
     "paper/sections/decay.tex": "4e03981d38afcad6a30dccef404a676a8d661cdf566fdd142a40123559ae4476",
@@ -16,10 +16,10 @@
     "paper/shifted-even-beta.tex": "107f25106696b0b7a76685f0ef99940d82b0b564f8f450f52e74f085c5de75f7"
   },
   "pdf": "output/pdf/shifted-even-beta.pdf",
-  "pdf_sha256": "acb04d7ea754bb108db03c06d40cc73e790596daf453abd5f57498e524538f36",
+  "pdf_sha256": "e1d11ee358d599ba883f7529c32e81ebf7953854bdce9b0cfd15af672cb9a4d8",
   "unresolved_references": false,
   "overfull_boxes": false,
   "underfull_warnings": [],
   "independent_audit_record": "review/independent-audit-2026-11-06.json",
-  "review_scope": "Compilation only. The independent audit reported on 6 November 2026 applies to the plain-text proof identified in the audit record. The v2 LaTeX assembly and visual review are recorded separately. No formal verification is claimed."
+  "review_scope": "Compilation only. The independent audit reported on 6 November 2026 applies to the plain-text proof identified in the audit record. The v2 LaTeX assembly and visual review are recorded separately. The Lean section links the separate formal proofs of the interval bounds."
 }

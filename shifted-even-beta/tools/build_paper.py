@@ -39,7 +39,7 @@ record = {
     "unresolved_references": False, "overfull_boxes": False,
     "underfull_warnings": [line for line in log.splitlines() if "Underfull" in line],
     "independent_audit_record": "review/independent-audit-2026-11-06.json",
-    "review_scope": "Compilation only. The independent audit reported on 6 November 2026 applies to the plain-text proof identified in the audit record. The v2 LaTeX assembly and visual review are recorded separately. No formal verification is claimed.",
+    "review_scope": "Compilation only. The independent audit reported on 6 November 2026 applies to the plain-text proof identified in the audit record. The v2 LaTeX assembly and visual review are recorded separately. The Lean section links the separate formal proofs of the interval bounds.",
 }
 (ROOT / "paper/build-record.json").write_text(json.dumps(record, indent=2)+"\n")
 print(json.dumps({"pages": pages, "pdf": record["pdf"],
