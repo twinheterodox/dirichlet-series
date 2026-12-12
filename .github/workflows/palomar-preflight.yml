@@ -1,0 +1,22 @@
+name: Palomar preflight for fifteen beta values
+
+on:
+  push:
+    branches: [palomar-preflight-fifmd-e35f4b5]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/dirichlet-series
+      commit: e35f4b596bd2cbba023a3daa67de425d55af6dba
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: fifmde35f4b5
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"fifteen-beta-values/lean","comparator_config_path":"fifteen-beta-values/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
