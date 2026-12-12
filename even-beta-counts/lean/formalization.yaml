@@ -62,8 +62,8 @@ review:
   status: self-assessed
   notes: >-
     Lean 4.36.0 with Mathlib 4.36.0 checked the four statements and their
-    axiom dependencies. The statement and solution modules share the same
-    definitions of the series, count and bounds. Local Comparator accepted
+    axiom dependencies. The self-contained Challenge repeats the definitions of
+    the series, count and bounds using only Mathlib imports. Local Comparator accepted
     all four comparisons with the Lean, Con-Ron and NanoDa kernels.
 
 alignment:
