@@ -1,0 +1,22 @@
+name: Palomar preflight for growing period dirichlet values
+
+on:
+  push:
+    branches: [palomar-preflight-growp-22aa5db]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/dirichlet-series
+      commit: 22aa5dbb1d94bd6b348f1f6ad28fe59b00f87b75
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: growp22aa5db
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"growing-period-dirichlet-values/lean","comparator_config_path":"growing-period-dirichlet-values/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
