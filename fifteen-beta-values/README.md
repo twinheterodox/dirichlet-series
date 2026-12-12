@@ -19,7 +19,7 @@ by prime dilation. Appendix A supplies the small-prime estimates.
 
 ## Lean
 
-Lean 4.36.0 with Mathlib verifies Theorem 1.1. The proof checks nonvanishing modulo 61 after rescaling and uses a sufficient arithmetic bound of 8.39. The [pinned Lean supplement](https://github.com/twinheterodox/dirichlet-series/blob/f0fc8f2b47b77811e438c159af2512d352bbc050/fifteen-beta-values/lean/README.md) includes the statements, proofs and build instructions.
+Lean 4.36.0 with Mathlib verifies Theorem 1.1. The proof checks nonvanishing modulo 61 after rescaling and uses a sufficient arithmetic bound of 8.39. The [pinned Lean supplement](https://github.com/twinheterodox/dirichlet-series/blob/e35f4b596bd2cbba023a3daa67de425d55af6dba/fifteen-beta-values/lean/README.md) includes the statements, proofs and build instructions.
 
 ## Build
 
