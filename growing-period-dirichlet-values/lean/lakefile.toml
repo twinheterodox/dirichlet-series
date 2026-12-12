@@ -1,0 +1,23 @@
+name = "growing-period-dirichlet-values"
+version = "0.1.0"
+defaultTargets = ["GrowingPeriod"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "periodic-dirichlet-values"
+path = "../../periodic-dirichlet-values/lean"
+
+[[lean_lib]]
+name = "GrowingPeriod"
+
+[[lean_lib]]
+name = "GrowingPeriodChallenge"
+roots = ["GrowingPeriodChallenge"]
+
+[[lean_lib]]
+name = "GrowingPeriodSolution"
+roots = ["GrowingPeriodSolution"]

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "GrowingPeriodChallenge",
+  "solution_module": "GrowingPeriodSolution",
+  "theorem_names": [
+    "GrowingPeriod.irrational_count",
+    "GrowingPeriod.universal_count",
+    "GrowingPeriod.sparse_five"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
