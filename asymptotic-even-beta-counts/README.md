@@ -23,6 +23,13 @@ denominator divisible by four contribute. Restricting the numerator to
 those fractions preserves the zeros used for cancellation and divides the
 leading arithmetic cost by three.
 
+## Lean formalization
+
+The [pinned Lean 4 proof](https://github.com/twinheterodox/dirichlet-series/blob/051f0e3885a25eb5450a625cda930b1ee7f1222b/asymptotic-even-beta-counts/lean/README.md) establishes Theorem 1.1 with the stated
+constant for all sufficiently large even cutoffs. It uses periodic finite
+grids and a real recurrence. The [independent statement](lean/AsymptoticBetaChallenge.lean)
+and [reproduction instructions](lean/README.md) accompany the proof.
+
 ## Reproduction
 
 Run these commands from the asymptotic-even-beta-counts directory.
