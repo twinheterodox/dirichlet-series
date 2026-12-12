@@ -1,0 +1,22 @@
+name: Palomar preflight for powered beta kernels
+
+on:
+  push:
+    branches: [palomar-preflight-power-a4c8391]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/dirichlet-series
+      commit: a4c83914d801c6696178809f596d3c3563ab8dd8
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: powera4c8391
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"powered-beta-kernels/lean","comparator_config_path":"powered-beta-kernels/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
