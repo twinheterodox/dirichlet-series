@@ -1,0 +1,14 @@
+{
+  "challenge_module": "BetaIntervalsChallenge",
+  "solution_module": "BetaIntervalsSolution",
+  "theorem_names": [
+    "BetaIntervals.six_to_sixty_six",
+    "BetaIntervals.eight_to_ninety_eight"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
