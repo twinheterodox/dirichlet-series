@@ -1,4 +1,8 @@
-import ShiftedEvenBeta
+module
+
+public import ShiftedEvenBeta
+
+@[expose] public section
 
 namespace ShiftedEvenBeta
 
