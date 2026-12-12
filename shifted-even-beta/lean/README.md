@@ -73,20 +73,15 @@ From `shifted-even-beta/lean` run
 
 ```sh
 lake exe cache get
-lake --wfail build Solution
-lake build Challenge
-targets=$(python3 -c 'import json; print(*json.load(open("comparator.json"))["theorem_names"])')
-lake env leanexport Challenge -- $targets > .lake/challenge.ndjson
-lake env leanexport Solution -- $targets > .lake/solution.ndjson
-lake comparator --challenge-from-export .lake/challenge.ndjson \
-  --solution-from-export .lake/solution.ndjson
+sh compare.sh
 ```
 
 [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json)
 pin Lean and Mathlib 4.36.0. Lake builds the shared package directly from
 the same checkout. The standalone Comparator sandbox cannot see sibling
-directories, so the commands export both modules from that checkout first.
-Regenerate both exports after any source change.
+directories, so [compare.sh](compare.sh) builds the Solution with warnings treated as
+errors and exports both modules from that checkout. The script includes
+the pinned toolchain’s primitive declarations in each fresh export.
 
 Only the four statements in the Challenge use proof placeholders.
 The Solution and its imports have complete proofs. [comparator.json](comparator.json)
