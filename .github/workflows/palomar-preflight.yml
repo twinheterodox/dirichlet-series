@@ -1,0 +1,22 @@
+name: Palomar preflight for asymptotic even beta counts
+
+on:
+  push:
+    branches: [palomar-preflight-asymp-051f0e3]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/dirichlet-series
+      commit: 051f0e3885a25eb5450a625cda930b1ee7f1222b
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: asymp051f0e3
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"asymptotic-even-beta-counts/lean","comparator_config_path":"asymptotic-even-beta-counts/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
