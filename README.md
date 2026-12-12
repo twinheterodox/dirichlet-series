@@ -6,7 +6,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Dirichlet series with periodic coefficients
 
-- [Irrational values of Dirichlet series with periodic coefficients](periodic-dirichlet-values/output/pdf/periodic-dirichlet-values.pdf) · [Source and checks](periodic-dirichlet-values/)
+- [Irrational values of Dirichlet series with periodic coefficients](periodic-dirichlet-values/output/pdf/periodic-dirichlet-values.pdf) · [Source and checks](periodic-dirichlet-values/) · [Lean proof of Theorem 1.1](https://github.com/twinheterodox/dirichlet-series/blob/9d933676fda4f05258a588df817699d38eb13f75/periodic-dirichlet-values/lean/README.md)
 - [Irrational values of Dirichlet series with growing period](growing-period-dirichlet-values/output/pdf/growing-period-dirichlet-values.pdf) · [Source and checks](growing-period-dirichlet-values/)
 
 ## Irrationality and linear independence of Dirichlet beta values

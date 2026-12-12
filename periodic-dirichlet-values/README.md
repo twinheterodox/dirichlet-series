@@ -6,6 +6,10 @@ For each nonzero rational-valued periodic function, the paper counts the even an
 
 The main theorem is on page 1. The worked example modulo five on page 5 shows how two grid weights can cancel one exponent while still forcing a nonzero determinant. [LaTeX source](paper/periodic-dirichlet-values.tex) · [Mathematical references](sources/README.md) · [Audit and review scope](review/verification.txt)
 
+## Lean
+
+The [Lean 4 formalization](https://github.com/twinheterodox/dirichlet-series/blob/9d933676fda4f05258a588df817699d38eb13f75/periodic-dirichlet-values/lean/README.md) proves all of Theorem 1.1, including the stronger constant for unit support. The proof bounds the number of zero exponents across both parities together. [Statements](lean/PeriodicDirichletChallenge.lean) · [Verification instructions](lean/README.md#verification)
+
 ## Reproduce the paper and checks
 
 From this paper’s directory, run the following with Python 3.9 or later and pdfLaTeX. The last check also requires SymPy and mpmath.
