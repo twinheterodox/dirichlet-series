@@ -1,0 +1,22 @@
+name: Palomar preflight for uniform even beta intervals
+
+on:
+  push:
+    branches: [palomar-preflight-unifm-684d3f6]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/dirichlet-series
+      commit: 684d3f6e018bdbece40ccedd2068d80166596ad8
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: unifm684d3f6
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"uniform-even-beta-intervals/lean","comparator_config_path":"uniform-even-beta-intervals/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
