@@ -1,0 +1,72 @@
+version: "v0.4"
+
+project:
+  name: At least one of β(4), β(6), …, β(32) is irrational
+  description: >-
+    At least one even Dirichlet beta value β(2j) with 2 ≤ j ≤ 16
+    is irrational.
+  authors: [twinheterodox]
+  license: Apache-2.0
+  responsible_maintainers: [twinheterodox]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11J72", "11M06"]
+
+sources:
+  - title: At least one of β(4), β(6), …, β(32) is irrational
+    authors: [twinheterodox]
+    id: "https://hexagonmath.org/2611.00346v1"
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+
+status:
+  scope: >-
+    Theorem 1.1, including the denominator refinement for isolated
+    classes, the decay estimates and nonvanishing.
+    The Challenge contains statement templates with proof placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: OpenAI Codex
+      tool_setup: >-
+        Local proof development with Lean, Mathlib and Comparator.
+        Python supplied certificate data checked by Lean.
+  spend_usd: not tracked
+
+fidelity:
+  divergences: >-
+    The odd-coordinate construction uses divided derivatives and primes
+    congruent to 1 modulo 4. The seed calculation uses the prime 61.
+    A rational upper sum on 1196 open intervals and a separate tail bound
+    give the sufficient arithmetic constant 8.39. This does not assert
+    the sharper numerical value in the manuscript.
+
+review:
+  status: self-assessed
+  notes: >-
+    Lean and Mathlib are pinned to 4.36.0. The Challenge states the
+    results independently of the proof library.
+
+alignment:
+  namespace: FifteenBeta
+  statements:
+    - source: Theorem 1.1
+      lean: FifteenBeta.four_to_thirty_two
+      module: FifteenBetaSolution
+      status: proved
+
+acknowledgements: >-
+  Prepared with Codex using Lean and Mathlib.
+  The sibling krisman-beta project and the adapted estimates here derive
+  from Shawn Krisman's Apache-2.0 sources at
+  https://github.com/telaviv/beta-irrationality/tree/f8df497467901e09fa497553f00d8ffa4480a46d.

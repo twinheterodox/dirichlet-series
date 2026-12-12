@@ -1,0 +1,13 @@
+{
+  "challenge_module": "FifteenBetaChallenge",
+  "solution_module": "FifteenBetaSolution",
+  "theorem_names": [
+    "FifteenBeta.four_to_thirty_two"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
