@@ -6,6 +6,10 @@ How many even or odd integers give irrational values of a Dirichlet series when 
 
 For the real and imaginary parts of the quartic character modulo five, Corollary 6.1 improves the previous lower-bound coefficient at even exponents by a factor of $2/\sqrt{3}$. The preceding article treats periodic coefficients at a fixed period. [Fixed-period paper on Hexagon](https://hexagonmath.org/2611.00615v1)
 
+## Lean formalization
+
+The [pinned Lean project](https://github.com/twinheterodox/dirichlet-series/blob/22aa5dbb1d94bd6b348f1f6ad28fe59b00f87b75/growing-period-dirichlet-values/lean/README.md) proves both bounds in Theorem 1.1, equation (1.3) and Corollary 6.1. The [statements](lean/GrowingPeriodChallenge.lean) use one threshold across all the periods in the theorem. See the [verification instructions](lean/README.md#verification) to check them locally.
+
 ## Reproduce the paper and its checks
 
 From this paper’s directory, use Python 3.9 or later and a TeX Live installation with pdfLaTeX. Both checkers use the Python standard library.
