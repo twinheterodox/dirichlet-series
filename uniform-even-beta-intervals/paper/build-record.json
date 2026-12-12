@@ -1,8 +1,8 @@
 {
   "source": "paper/uniform-even-beta-intervals.tex",
-  "source_sha256": "f131daa53b63bf6d78d1198792e66dad91a75bfa99c93e665bbb70ac255baf78",
+  "source_sha256": "627c718c1342f4a4a238c0bf1acede665c19afe017890c35a763f45189ee05ae",
   "pdf": "output/pdf/uniform-even-beta-intervals.pdf",
-  "pdf_sha256": "3ff9bad56ec71789718fe332963adbdc73d87669c32a698ab0f90a4e37e2ca9a",
+  "pdf_sha256": "d3e87790506629ffc9fbb7fdaf5f24982229d08010e8498469d0180b519e236b",
   "pages": 10,
   "latex_engine": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "unresolved_references": false,

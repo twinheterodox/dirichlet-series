@@ -17,6 +17,14 @@ families of seeds. A congruence at prime exponents, explicit estimates
 for primes, and two exact finite covers give the numerical endpoints.
 Individual nonvanishing at every original exponent remains open.
 
+## Lean formalization
+
+The [pinned Lean 4 proof](https://github.com/twinheterodox/dirichlet-series/blob/684d3f6e018bdbece40ccedd2068d80166596ad8/uniform-even-beta-intervals/lean/README.md) covers Theorems 1.1 and 1.2.
+A residue calculation modulo 67 supplies intervals at all powers of
+67. The proof uses two finite covers to obtain the stated bounds.
+See the [independent statements](lean/UniformBetaChallenge.lean) and
+[reproduction instructions](lean/README.md).
+
 ## Reproduction
 
 Run these commands from the uniform-even-beta-intervals directory.
