@@ -1,0 +1,67 @@
+version: "v0.4"
+
+project:
+  name: An asymptotic lower bound for the number of irrational even beta values
+  description: >-
+    For sufficiently large even s the number of irrational even Dirichlet
+    beta values through β(s) is at least (2√(κ/3) − ε)√(s log log s / log s)
+    for every fixed ε > 0, with κ = ζ(2)ζ(3)/ζ(6).
+  authors: [twinheterodox]
+  license: Apache-2.0
+  responsible_maintainers: [twinheterodox]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11J72", "11M06"]
+
+sources:
+  - title: An asymptotic lower bound for the number of irrational even beta values
+    authors: [twinheterodox]
+    id: "https://hexagonmath.org/2611.00600v1"
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+
+status:
+  scope: >-
+    Theorem 1.1 with an existential cutoff. The Challenge contains one
+    statement template with a proof placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: OpenAI Codex
+      tool_setup: >-
+        Local proof development with Lean, Mathlib and Comparator.
+        Shared arithmetic lemmas are in the sibling beta-common project.
+  spend_usd: not tracked
+
+fidelity:
+  divergences: >-
+    Periodic finite grids of denominators and an Euler product recover
+    the constant directly. Nonvanishing uses real transforms and a
+    recurrence in place of meromorphic continuation.
+
+review:
+  status: self-assessed
+  notes: >-
+    Lean and Mathlib are pinned to 4.36.0. The Challenge states the
+    result independently of the proof library.
+
+alignment:
+  namespace: AsymptoticBeta
+  statements:
+    - source: Theorem 1.1
+      lean: AsymptoticBeta.irrational_count
+      module: AsymptoticBetaSolution
+      status: proved
+
+acknowledgements: >-
+  Prepared with Codex using Lean and Mathlib.

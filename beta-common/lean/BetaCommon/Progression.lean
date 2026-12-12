@@ -93,11 +93,12 @@ private theorem factorization_sum_levels (p : ℕ) (hp : p.Prime) (n : ℕ) (v :
 /-- The extra powers for the primes dividing `d`. -/
 def classBonus (L d : ℕ) : ℕ := ∏ p ∈ d.primeFactors, p ^ ((L+(p-2))/(p-1))
 
-/-- Divisibility for an individual term of a translated progression block. -/
-theorem factorial_pow_dvd_progression_term {d n L : ℕ} (hd : 0 < d)
+/-- A multiplier only needs to cover the factorial at primes dividing the step. -/
+theorem factorial_pow_dvd_of_multiplier {d n L B : ℕ} (hd : 0 < d) (hb : 0 < B)
+    (h : ∀ p ∈ d.primeFactors, L * n.factorial.factorization p ≤ B.factorization p)
     (v : ℤ) (s : Finset ℕ) :
     ((n.factorial ^ L : ℕ) : ℤ) ∣
-      ((classBonus L d ^ n * Nat.lcmUpto n ^ s.card : ℕ) : ℤ) *
+      ((B * Nat.lcmUpto n ^ s.card : ℕ) : ℤ) *
         ∏ j ∈ range (L*n) \ s, ((d : ℤ)*j+v) := by
   classical
   by_cases hz : ∃ j ∈ range (L*n) \ s, (d : ℤ)*j+v = 0
@@ -105,50 +106,67 @@ theorem factorial_pow_dvd_progression_term {d n L : ℕ} (hd : 0 < d)
     rw [prod_eq_zero hj hz, mul_zero]
     exact dvd_zero _
   push Not at hz
-  let C := classBonus L d
   let P := ∏ j ∈ range (L*n) \ s, ((d : ℤ)*j+v).natAbs
-  have hC : 0 < C := prod_pos fun p hp ↦ pow_pos (Nat.mem_primeFactors.mp hp).1.pos _
   have hP : P ≠ 0 := prod_ne_zero_iff.mpr (fun j hj h ↦ hz j hj (Int.natAbs_eq_zero.mp h))
   rw [Int.natCast_dvd, Int.natAbs_mul, Int.natAbs_natCast, Int.natAbs_prod]
-  change n.factorial ^ L ∣ C ^ n * Nat.lcmUpto n ^ s.card * P
+  change n.factorial ^ L ∣ B * Nat.lcmUpto n ^ s.card * P
   apply (Nat.factorization_le_iff_dvd (pow_ne_zero _ (Nat.factorial_ne_zero n))
-    (mul_ne_zero (mul_ne_zero (pow_ne_zero _ hC.ne') (pow_ne_zero _ (Nat.lcmUpto_ne_zero n))) hP)).mp
+    (mul_ne_zero (mul_ne_zero hb.ne' (pow_ne_zero _ (Nat.lcmUpto_ne_zero n))) hP)).mp
   apply Finsupp.le_def.mpr
   intro p
   by_cases hp : p.Prime
-  · rw [Nat.factorization_mul (mul_ne_zero (pow_ne_zero _ hC.ne') (pow_ne_zero _ (Nat.lcmUpto_ne_zero n))) hP,
-      Nat.factorization_mul (pow_ne_zero _ hC.ne') (pow_ne_zero _ (Nat.lcmUpto_ne_zero n))]
+  · rw [Nat.factorization_mul (mul_ne_zero hb.ne' (pow_ne_zero _ (Nat.lcmUpto_ne_zero n))) hP,
+      Nat.factorization_mul hb.ne' (pow_ne_zero _ (Nat.lcmUpto_ne_zero n))]
     simp only [Finsupp.add_apply, Nat.factorization_pow, Finsupp.smul_apply, Nat.nsmul_eq_mul,
       Nat.factorization_lcmUpto _ hp]
     by_cases hpd : p ∣ d
     · have hm : p ∈ d.primeFactors := Nat.mem_primeFactors.mpr ⟨hp,hpd,hd.ne'⟩
-      have hle : (L+(p-2))/(p-1) ≤ C.factorization p := by
-        unfold C classBonus
-        rw [Nat.factorization_prod_apply (fun i hi ↦ pow_ne_zero _ (Nat.mem_primeFactors.mp hi).1.ne_zero)]
-        exact (Nat.factorization_pow_self hp).symm.trans_le
-          (single_le_sum (f := fun i ↦ (i ^ ((L+(i-2))/(i-1))).factorization p) (fun _ _ ↦ Nat.zero_le _) hm)
-      have hp1 : 0 < p-1 := by have := hp.two_le; omega
-      have hL' : L ≤ ((L+(p-2))/(p-1)) * (p-1) := by
-        have hu := Nat.lt_div_mul_add (a := L+(p-2)) hp1
-        have := hp.two_le
-        omega
-      have hh : L * n.factorial.factorization p ≤ n * C.factorization p := by
-        apply Nat.le_of_mul_le_mul_right (c := p-1) _ hp1
-        calc
-          L * n.factorial.factorization p * (p-1) ≤ L * n := by
-            rw [Nat.mul_assoc]
-            apply Nat.mul_le_mul_left
-            exact (Nat.mul_le_mul_right _ (Nat.factorization_factorial_le_div_pred hp n)).trans
-              (Nat.div_mul_le_self _ _)
-          _ ≤ (n * C.factorization p) * (p-1) := by
-            rw [Nat.mul_comm L n, Nat.mul_assoc]
-            apply Nat.mul_le_mul_left
-            exact hL'.trans (Nat.mul_le_mul_right _ hle)
+      have hh := h p hm
       omega
     · have hh := factorization_sum_levels p hp n v d L (hp.coprime_iff_not_dvd.mpr hpd).symm s hz
       change L * n.factorial.factorization p ≤ P.factorization p + s.card * Nat.log p n at hh
       omega
   · rw [Nat.factorization_eq_zero_of_not_prime _ hp]
     exact Nat.zero_le _
+
+theorem classBonus_factorization {d n L p : ℕ} (hm : p ∈ d.primeFactors) :
+    L * n.factorial.factorization p ≤ (classBonus L d ^ n).factorization p := by
+  let C := classBonus L d
+  have hp := (Nat.mem_primeFactors.mp hm).1
+  rw [Nat.factorization_pow, Finsupp.smul_apply, Nat.nsmul_eq_mul]
+  have hle : (L+(p-2))/(p-1) ≤ C.factorization p := by
+    unfold C classBonus
+    rw [Nat.factorization_prod_apply (fun i hi ↦ pow_ne_zero _ (Nat.mem_primeFactors.mp hi).1.ne_zero)]
+    exact (Nat.factorization_pow_self hp).symm.trans_le
+      (single_le_sum (f := fun i ↦ (i ^ ((L+(i-2))/(i-1))).factorization p) (fun _ _ ↦ Nat.zero_le _) hm)
+  have hp1 : 0 < p-1 := by have := hp.two_le; omega
+  have hL' : L ≤ ((L+(p-2))/(p-1)) * (p-1) := by
+    have hu := Nat.lt_div_mul_add (a := L+(p-2)) hp1
+    have := hp.two_le
+    omega
+  have hh : L * n.factorial.factorization p ≤ n * C.factorization p := by
+    apply Nat.le_of_mul_le_mul_right (c := p-1) _ hp1
+    calc
+      L * n.factorial.factorization p * (p-1) ≤ L * n := by
+        rw [Nat.mul_assoc]
+        apply Nat.mul_le_mul_left
+        exact (Nat.mul_le_mul_right _ (Nat.factorization_factorial_le_div_pred hp n)).trans
+          (Nat.div_mul_le_self _ _)
+      _ ≤ (n * C.factorization p) * (p-1) := by
+        rw [Nat.mul_comm L n, Nat.mul_assoc]
+        apply Nat.mul_le_mul_left
+        exact hL'.trans (Nat.mul_le_mul_right _ hle)
+  exact hh
+
+/-- Divisibility for an individual term of a translated progression block. -/
+theorem factorial_pow_dvd_progression_term {d n L : ℕ} (hd : 0 < d)
+    (v : ℤ) (s : Finset ℕ) :
+    ((n.factorial ^ L : ℕ) : ℤ) ∣
+      ((classBonus L d ^ n * Nat.lcmUpto n ^ s.card : ℕ) : ℤ) *
+        ∏ j ∈ range (L*n) \ s, ((d : ℤ)*j+v) := by
+  let C := classBonus L d
+  have hC : 0 < C := prod_pos fun p hp ↦ pow_pos (Nat.mem_primeFactors.mp hp).1.pos _
+  apply factorial_pow_dvd_of_multiplier hd (pow_pos hC _)
+  exact fun p hm ↦ classBonus_factorization hm
 
 end BetaCommon

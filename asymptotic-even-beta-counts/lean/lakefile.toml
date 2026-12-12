@@ -1,0 +1,23 @@
+name = "asymptotic-even-beta-counts"
+version = "0.1.0"
+defaultTargets = ["AsymptoticBeta"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "beta-common"
+path = "../../beta-common/lean"
+
+[[lean_lib]]
+name = "AsymptoticBeta"
+
+[[lean_lib]]
+name = "AsymptoticBetaChallenge"
+roots = ["AsymptoticBetaChallenge"]
+
+[[lean_lib]]
+name = "AsymptoticBetaSolution"
+roots = ["AsymptoticBetaSolution"]

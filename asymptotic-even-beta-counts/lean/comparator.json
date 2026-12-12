@@ -1,0 +1,13 @@
+{
+  "challenge_module": "AsymptoticBetaChallenge",
+  "solution_module": "AsymptoticBetaSolution",
+  "theorem_names": [
+    "AsymptoticBeta.irrational_count"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
