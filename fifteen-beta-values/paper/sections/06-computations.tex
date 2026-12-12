@@ -53,3 +53,14 @@ coefficients at both primes. The audit accepts the stated classical inputs,
 including Stirling's formula and the prime number theorem; it is not
 formal verification. The accompanying audit record identifies the
 reviewed version and the verification scope.
+
+\section*{Lean}
+
+Lean~4.36.0 with Mathlib verifies Theorem~\ref{thm:main}.
+The formal proof uses divided derivatives, proves seed
+nonvanishing modulo $61$ after rescaling, and carries out
+the dilation for primes $p\equiv1\pmod4$. A rational
+upper sum on $1196$ intervals up to $144$, together with
+a tail estimate, gives the sufficient arithmetic bound
+$8.39$. The \href{https://github.com/twinheterodox/dirichlet-series/blob/f0fc8f2b47b77811e438c159af2512d352bbc050/fifteen-beta-values/lean/README.md}{Lean supplement}
+contains the statement, proof and build instructions.

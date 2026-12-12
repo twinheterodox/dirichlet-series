@@ -17,6 +17,10 @@ N=96. It includes an isolated-pole example, the exact arithmetic and
 phase bounds, and a nonzero seed transferred to infinitely many indices
 by prime dilation. Appendix A supplies the small-prime estimates.
 
+## Lean
+
+Lean 4.36.0 with Mathlib verifies Theorem 1.1. The proof checks nonvanishing modulo 61 after rescaling and uses a sufficient arithmetic bound of 8.39. The [pinned Lean supplement](https://github.com/twinheterodox/dirichlet-series/blob/f0fc8f2b47b77811e438c159af2512d352bbc050/fifteen-beta-values/lean/README.md) includes the statements, proofs and build instructions.
+
 ## Build
 
 From the repository root, with LaTeX and Poppler installed:

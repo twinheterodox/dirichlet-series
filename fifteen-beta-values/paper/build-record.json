@@ -1,6 +1,6 @@
 {
   "status": "compiled; correctness and visual reviews recorded separately",
-  "pages": 15,
+  "pages": 16,
   "source_files": {
     "paper/fifteen-beta-values.tex": "162fde556d4604e59e94e13c4eea9b9f90425bc7ec69336d47f899d736dd623a",
     "paper/sections/01-introduction.tex": "5bfcb21791f78a203ebfbe7f803cc63fe181c67ac4aa7a099310781829310787",
@@ -8,12 +8,12 @@
     "paper/sections/03-denominators.tex": "730c3d998bd222640cb36833f4317450968e111948721e4cb660080df22baa2d",
     "paper/sections/04-decay.tex": "9877b49278179a5dd1b8a3c86f6bf8a80d34ebcf0389a199afb3b9753770328b",
     "paper/sections/05-nonvanishing.tex": "31ed9e7c58a8bbf00259091a2db2ebc154883f9863432f30d6d7cacbb9588da0",
-    "paper/sections/06-computations.tex": "1e43177e18560e42048fd65dbfbaf476200285ede68ca47a5291f6ae8ebcee79",
+    "paper/sections/06-computations.tex": "d06bba0ff8b2cf0a611ad9b45d26441bfd21a05976bc8f203783395b5d5f4e9f",
     "paper/sections/appendix-small-primes.tex": "012a705fcb691af93abf7f29f275e9db53a16ea4c992d97b84fefb6b1c4dc745",
     "paper/sections/references.tex": "e5bb088b96416c80c681ba69b90fb61dca5cb9584673ed734621d3558baef04a"
   },
   "pdf": "output/pdf/fifteen-beta-values.pdf",
-  "pdf_sha256": "4038861ef66bf8c29d20e876ebd366f3e53b9378f4d15c268580f7f4d710740d",
+  "pdf_sha256": "226f9371f1f2b5db38fe06e07dc9900665c8edf4fb7fe529114f3856defae657",
   "unresolved_references": false,
   "overfull_boxes": false,
   "underfull_warnings": [],
