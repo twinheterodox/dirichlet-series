@@ -1,0 +1,24 @@
+name = "shifted-even-beta"
+version = "0.1.0"
+defaultTargets = ["ShiftedEvenBeta"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "beta-common"
+path = "../../beta-common/lean"
+copy = true
+
+[[lean_lib]]
+name = "ShiftedEvenBeta"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

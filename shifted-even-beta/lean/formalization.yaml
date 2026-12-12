@@ -1,0 +1,93 @@
+version: "v0.4"
+
+project:
+  name: Irrational even beta values in shifted intervals
+  description: >-
+    For every positive odd m, at least one even Dirichlet beta value from
+    m + 1 through 19m − 1 is irrational. For every positive integer B,
+    at least B values are irrational through C_B m − 1, where
+    D_B is the sum of Euler's totient over odd d from 1 to 2B − 1
+    and C_B = 1 + 2 ceil(D_B (9 + (40/9) log(2B − 1))).
+  authors: [twinheterodox]
+  license: Apache-2.0
+  responsible_maintainers: [twinheterodox]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11J72", "11M06", "11J13"]
+
+sources:
+  - title: Irrational even beta values in shifted intervals
+    authors: [twinheterodox]
+    id: "https://hexagonmath.org/2611.00160v2"
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+
+status:
+  scope: >-
+    Theorems 1.1 and 1.2, Proposition B.1 with its strict bound
+    s(m) < 18.58m, and the 21 individual shifted intervals in the
+    supplementary certificates. The count uses the half-indices j
+    satisfying m < 2j ≤ s. Lean checks the construction, decay,
+    integrality, nonvanishing, cancellation and numerical comparisons.
+    The Challenge contains four statement placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: OpenAI Codex
+      tool_setup: >-
+        Local proof development with the Lean compiler, Mathlib and Comparator.
+        Shared lemmas adapted from the earlier even beta count formalization.
+  spend_usd: not tracked
+
+fidelity:
+  divergences: >-
+    The construction specializes to r = 2. It evaluates the midpoint integral
+    by partial fractions on symmetric intervals and bounds Taylor coefficients
+    by formal power series estimates. For nonvanishing, primes congruent
+    to one modulo 4(2B − 1)! suffice. The dilation argument uses a common
+    unit without evaluating its residue. The general formula for all
+    sufficiently large primes and the optimization comparisons with other
+    values of r are outside the four targets. The individual tests use
+    rational trial points increased by 10^(-8). Lean proves bounds on
+    logarithms with directed rounding. All 21 endpoint triples are unchanged.
+
+review:
+  status: self-assessed
+  notes: >-
+    Lean 4.36.0 and Mathlib 4.36.0 checked the four statements and their
+    axiom dependencies. The self-contained Challenge defines the series,
+    index set, count, endpoints and constants using only Mathlib imports.
+    Local Comparator accepted all four comparisons with the Lean, Con-Ron
+    and NanoDa kernels.
+
+alignment:
+  namespace: ShiftedEvenBeta
+  statements:
+    - source: Theorem 1.1
+      lean: ShiftedEvenBeta.one_irrational
+      module: Solution
+      status: proved
+    - source: Theorem 1.2
+      lean: ShiftedEvenBeta.interval_count
+      module: Solution
+      status: proved
+    - source: Proposition B.1
+      lean: ShiftedEvenBeta.sharp_one
+      module: Solution
+      status: proved
+    - source: Individual endpoints and the supplementary table of 21 certificates
+      lean: ShiftedEvenBeta.individual_counts
+      module: Solution
+      status: proved
+
+acknowledgements: Prepared with Codex using Lean and Mathlib.
