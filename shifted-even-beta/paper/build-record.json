@@ -4,7 +4,7 @@
   "source_files": {
     "paper/references.tex": "f0f3327d1053c45e2be3a1bbff5a23f0a519a7637769ad9bc027c760375c9cde",
     "paper/sections/arithmetic.tex": "78af9b7805ac9292d4a08065a1171a8b2f89445e29f8250e6c866e5e1f2dd2fe",
-    "paper/sections/checks.tex": "da2ef0b738bfdb127283b35dd7717b46d7cb85ad7ba1f713c6c5fc5eded5ada0",
+    "paper/sections/checks.tex": "f45ba5462408a20659828888d113702e0f58abd0ee2ab456811d0e8a665309f2",
     "paper/sections/construction.tex": "ffeeb15dd029eab4a674a4c6126c7380f2541064489e2bfeb4565dacfc6e02bd",
     "paper/sections/contradiction.tex": "2162e0ba6f2c85496d7fe13dc1a6d58548d2ef8f6f7deb1c272edc1ae66d1ed4",
     "paper/sections/decay.tex": "4e03981d38afcad6a30dccef404a676a8d661cdf566fdd142a40123559ae4476",
@@ -16,7 +16,7 @@
     "paper/shifted-even-beta.tex": "107f25106696b0b7a76685f0ef99940d82b0b564f8f450f52e74f085c5de75f7"
   },
   "pdf": "output/pdf/shifted-even-beta.pdf",
-  "pdf_sha256": "2e40ab039908cfa8a37eaa0df077f634f7a80d36218781390410c26b161454d8",
+  "pdf_sha256": "fabf0633cf5582622732d55e9d8f485d17544f6ab44effe03dc417fbefe709ff",
   "unresolved_references": false,
   "overfull_boxes": false,
   "underfull_warnings": [],

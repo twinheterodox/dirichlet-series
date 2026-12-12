@@ -1,6 +1,6 @@
 # Irrational even beta values in shifted intervals
 
-[Hexagon 2611.00160v2](https://hexagonmath.org/2611.00160v2) · 6 November 2026 · [PDF](output/pdf/shifted-even-beta.pdf) · [Lean proofs](https://github.com/twinheterodox/dirichlet-series/blob/ef204b6385b266c9220cb26a1834525b8daebabd/shifted-even-beta/lean/README.md)
+[Hexagon 2611.00160v2](https://hexagonmath.org/2611.00160v2) · 6 November 2026 · [PDF](output/pdf/shifted-even-beta.pdf) · [Lean proofs](https://github.com/twinheterodox/dirichlet-series/blob/28628040f708591984469fdaaa0364a4a3d4e4bc/shifted-even-beta/lean/README.md)
 
 For every positive odd m, this paper proves that at least one of
 
@@ -69,7 +69,7 @@ attribution; no proposition from them is imported into the proof.
 
 ## Lean
 
-The [Lean supplement](https://github.com/twinheterodox/dirichlet-series/blob/ef204b6385b266c9220cb26a1834525b8daebabd/shifted-even-beta/lean/README.md) verifies Theorems 1.1 and 1.2,
+The [Lean supplement](https://github.com/twinheterodox/dirichlet-series/blob/28628040f708591984469fdaaa0364a4a3d4e4bc/shifted-even-beta/lean/README.md) verifies Theorems 1.1 and 1.2,
 the bound $s(m)<18.58m$ of Proposition B.1 and all 21 individual
 intervals. It includes the statements, proofs and commands to
 reproduce the comparison with Lean 4.36.0 and Mathlib.
