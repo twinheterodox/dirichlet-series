@@ -2,10 +2,10 @@
   "status": "compiled; visual and mathematical reviews recorded separately",
   "pages": 13,
   "source_files": {
-    "paper/powered-beta-kernels.tex": "a0b5a04ba719b4b1b4dce69321ec70f5c1210ee2eee7e35c87dd59b1553a4580"
+    "paper/powered-beta-kernels.tex": "0930b0dc42332176e4bdedfdce54b5644b3263dc53655efc7e83e22c5d87f523"
   },
   "pdf": "output/pdf/powered-beta-kernels.pdf",
-  "pdf_sha256": "ff5b8c0acf40d2289d02f568ab70af58d900d88022ee08add17e6ad0f0027960",
+  "pdf_sha256": "5928c7ab277f0141e78d12549cd99fde52123da364f4ce5931e3b83d680b8d26",
   "unresolved_references": false,
   "overfull_boxes": false,
   "underfull_warnings": [],

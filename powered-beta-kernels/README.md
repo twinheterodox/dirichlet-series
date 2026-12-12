@@ -26,6 +26,10 @@ the assumption that all values in the chosen interval are rational.
 This directory is the canonical working version. The original research
 workspace is retained privately as a historical record.
 
+## Lean
+
+Lean 4.36.0 with Mathlib verifies both assertions of Theorem 1, the general criterion in Corollary 7 and the nonzero seeds for powers 1, 2 and 3. The proof uses a sufficient arithmetic bound of 15.89. The [pinned Lean supplement](https://github.com/twinheterodox/dirichlet-series/blob/a4c83914d801c6696178809f596d3c3563ab8dd8/powered-beta-kernels/lean/README.md) includes the statements, proofs and build instructions.
+
 ## Build from this directory
 
 ```sh
