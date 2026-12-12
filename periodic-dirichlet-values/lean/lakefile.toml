@@ -1,0 +1,23 @@
+name = "periodic-dirichlet-values"
+version = "0.1.0"
+defaultTargets = ["PeriodicDirichlet"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "asymptotic-even-beta-counts"
+path = "../../asymptotic-even-beta-counts/lean"
+
+[[lean_lib]]
+name = "PeriodicDirichlet"
+
+[[lean_lib]]
+name = "PeriodicDirichletChallenge"
+roots = ["PeriodicDirichletChallenge"]
+
+[[lean_lib]]
+name = "PeriodicDirichletSolution"
+roots = ["PeriodicDirichletSolution"]

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "PeriodicDirichletChallenge",
+  "solution_module": "PeriodicDirichletSolution",
+  "theorem_names": [
+    "PeriodicDirichlet.irrational_count",
+    "PeriodicDirichlet.few_zeros",
+    "PeriodicDirichlet.independent"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
