@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PoweredBeta.six_to_seventy_four",
+    "PoweredBeta.eight_to_one_hundred_ten",
+    "PoweredBeta.power_criterion",
+    "PoweredBeta.seed_cases"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

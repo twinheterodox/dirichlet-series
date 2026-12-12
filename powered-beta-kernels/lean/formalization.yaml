@@ -1,0 +1,93 @@
+version: "v0.4"
+
+project:
+  name: Irrational even beta values from powered hypergeometric kernels
+  description: >-
+    At least one of β(6), β(8), …, β(74) is irrational, and at least
+    one of β(8), β(10), …, β(110) is irrational. For each positive
+    integer q with nonzero trimmed seed, at least one β(2j) with
+    q + 1 ≤ j ≤ ⌊37q/2⌋ is irrational.
+  authors: [twinheterodox]
+  license: Apache-2.0
+  responsible_maintainers: [twinheterodox]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11J72", "11M06"]
+
+sources:
+  - title: Irrational even beta values from powered hypergeometric kernels
+    authors: [twinheterodox]
+    id: "https://hexagonmath.org/2611.00336v1"
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+
+status:
+  scope: >-
+    The two assertions of Theorem 1, the general power criterion of
+    Corollary 7 and the nonzero seeds at q = 1, 2, 3. The construction
+    includes the arithmetic multiplier, real decay and prime dilation.
+    The four proof placeholders in Challenge are statement templates.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: OpenAI Codex
+      tool_setup: >-
+        Local proof development with Lean, Mathlib and Comparator. Python
+        supplied candidate Taylor coefficients and interval data. Lean verifies the lists
+        by truncated multiplication and kernel reduction.
+  spend_usd: not tracked
+
+fidelity:
+  divergences: >-
+    The odd-coordinate forms use derivatives divided by (2q)!.
+    The proof takes primes congruent to 1 modulo 4 and uses a common
+    unit in the dilation. Proposition 6 in its full signed form is
+    outside the targets. The seed calculation reduces the negative
+    divided constant multiplied by 269^(46q) modulo 269. The three
+    residues are 1, 262 and 52. The tests with 10007 and 10009 in the
+    paper are independent of these calculations. The proof uses a port
+    of the arithmetic and real estimates from Krisman's Lean project.
+    Upper sums on 3098 open intervals up to 320 and a separate tail
+    bound give the sufficient arithmetic constant 15.89.
+
+review:
+  status: self-assessed
+  notes: >-
+    The self-contained Challenge defines the beta series, the target
+    indices, a polynomial partial fraction identity and the seed
+    condition. Lean and Mathlib are pinned to 4.36.0.
+
+alignment:
+  namespace: PoweredBeta
+  statements:
+    - source: Theorem 1, first assertion
+      lean: PoweredBeta.six_to_seventy_four
+      module: Solution
+      status: proved
+    - source: Theorem 1, second assertion
+      lean: PoweredBeta.eight_to_one_hundred_ten
+      module: Solution
+      status: proved
+    - source: Corollary 7
+      lean: PoweredBeta.power_criterion
+      module: Solution
+      status: proved
+    - source: Section 5, nonvanishing for powers 1, 2 and 3
+      lean: PoweredBeta.seed_cases
+      module: Solution
+      status: proved
+
+acknowledgements: >-
+  Prepared with Codex using Lean and Mathlib. The sibling krisman-beta
+  package adapts Shawn Krisman's Apache-2.0 Lean sources from
+  https://github.com/telaviv/beta-irrationality/tree/f8df497467901e09fa497553f00d8ffa4480a46d.
