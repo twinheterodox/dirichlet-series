@@ -1,0 +1,22 @@
+name: Palomar preflight for periodic dirichlet values
+
+on:
+  push:
+    branches: [palomar-preflight-perio-9d93367]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/dirichlet-series
+      commit: 9d933676fda4f05258a588df817699d38eb13f75
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: perio9d93367
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"periodic-dirichlet-values/lean","comparator_config_path":"periodic-dirichlet-values/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
