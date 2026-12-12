@@ -15,6 +15,13 @@ proved upper endpoints for the same starting indices were 74 and 110.
 The proof combines the isolated-pole denominator estimates with the
 powered kernel, and proves nonvanishing for the two powers used here.
 
+## Lean formalization
+
+The [pinned Lean 4 proof](https://github.com/twinheterodox/dirichlet-series/blob/4be687d13a8691fddce0f788772a0de5ee5ddb81/beta-intervals/lean/README.md) establishes both parts of Theorem 1.
+The nonvanishing calculation uses the prime 67 for both powers.
+See the [independent statements](lean/BetaIntervalsChallenge.lean) and
+[reproduction instructions](lean/README.md).
+
 ## Reproduction
 
 Run these commands from the beta-intervals directory.
