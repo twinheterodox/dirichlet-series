@@ -1,0 +1,39 @@
+name = "uniform-even-beta-intervals"
+version = "0.1.0"
+defaultTargets = ["UniformBeta"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "beta-common"
+path = "../../beta-common/lean"
+
+[[require]]
+name = "krisman-beta"
+path = "../../krisman-beta/lean"
+
+[[require]]
+name = "powered-beta-kernels"
+path = "../../powered-beta-kernels/lean"
+
+[[require]]
+name = "fifteen-beta-values"
+path = "../../fifteen-beta-values/lean"
+
+[[require]]
+name = "beta-intervals"
+path = "../../beta-intervals/lean"
+
+[[lean_lib]]
+name = "UniformBeta"
+
+[[lean_lib]]
+name = "UniformBetaChallenge"
+roots = ["UniformBetaChallenge"]
+
+[[lean_lib]]
+name = "UniformBetaSolution"
+roots = ["UniformBetaSolution"]

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "UniformBetaChallenge",
+  "solution_module": "UniformBetaSolution",
+  "theorem_names": [
+    "UniformBeta.all_intervals",
+    "UniformBeta.asymptotic_interval",
+    "UniformBeta.effective_interval"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

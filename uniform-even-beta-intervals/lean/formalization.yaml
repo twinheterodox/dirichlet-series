@@ -1,0 +1,127 @@
+version: v0.4
+project:
+  name: Uniform intervals for irrational even beta values
+  description: The even beta values from index 2q+2 through 2 floor(33q/2) include an
+    irrational number for every positive q. The asymptotic slope can be reduced to 299/20,
+    with an effective version at slope 15.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+  - 11M06
+sources:
+- title: Uniform intervals for irrational even beta values
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.00605v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: One of β(4), β(6), …, β(36) is irrational
+  authors:
+  - Shawn Krisman
+  id: https://hexagonmath.org/2610.00285v2
+  type: paper
+  relationship: background
+  note: Supplies the hypergeometric kernel and quantitative estimates.
+- title: Irrational even beta values in shifted intervals
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.00160v2
+  type: paper
+  relationship: background
+  note: Introduces the prime dilation strategy for shifted intervals.
+- title: Irrational even beta values from powered hypergeometric kernels
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.00336v1
+  type: paper
+  relationship: background
+  note: Powered kernels supply the general criterion.
+- title: At least one of β(4), β(6), …, β(32) is irrational
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.00346v1
+  type: paper
+  relationship: background
+  note: The seed calculation uses the finite polynomial reduction.
+- title: Two shorter intervals of even Dirichlet beta values
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.00601v1
+  type: paper
+  relationship: background
+  note: The initial cases reuse the two shorter intervals.
+related_formalizations:
+- id: https://github.com/telaviv/beta-irrationality/tree/f8df497467901e09fa497553f00d8ffa4480a46d
+  relationship: adapts
+  note: The local Lean port reuses denominator and decay estimates for the powered kernel.
+- id: https://github.com/twinheterodox/dirichlet-series/tree/036702c1ac076c8bccebab8ba2bdd75f1306d9ba/powered-beta-kernels/lean
+  relationship: builds-on
+  note: Uses the powered kernel estimates.
+- id: https://github.com/twinheterodox/dirichlet-series/tree/e35f4b596bd2cbba023a3daa67de425d55af6dba/fifteen-beta-values/lean
+  relationship: builds-on
+  note: Uses the seed reduction and polynomial identities.
+- id: https://github.com/twinheterodox/dirichlet-series/tree/4be687d13a8691fddce0f788772a0de5ee5ddb81/beta-intervals/lean
+  relationship: builds-on
+  note: Reuses the certified short intervals.
+status:
+  scope: Theorems 1.1 and 1.2, including the explicit threshold. The Challenge contains
+    three statement templates with placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Developed the mathematical argument and drafted the paper under human
+      direction. See the original provenance statement at https://hexagonmath.org/2611.00605v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Local proof development with Lean, Mathlib and Comparator. Python supplied
+      certificate data checked by Lean.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second
+    covers the subsequent Lean formalization.
+fidelity:
+  divergences: The proof uses a single prime, 67, and a power series identity that preserves
+    the seed residue under dilation. Finite covers replace the prime interval argument.
+    The arithmetic estimate uses the sufficient upper bound 8.18. The separate results
+    about gaps between successful powers are outside the scope of the formalization.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: UniformBeta
+  statements:
+  - source: Theorem 1.1
+    lean: UniformBeta.all_intervals
+    module: UniformBetaSolution
+    status: proved
+  - source: Theorem 1.2, asymptotic bound
+    lean: UniformBeta.asymptotic_interval
+    module: UniformBetaSolution
+    status: proved
+  - source: Theorem 1.2, effective bound
+    lean: UniformBeta.effective_interval
+    module: UniformBetaSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib. The sibling krisman-beta
+  project and the fifteen-value estimates derive from Shawn Krisman's Apache-2.0 sources
+  at https://github.com/telaviv/beta-irrationality/tree/f8df497467901e09fa497553f00d8ffa4480a46d.
