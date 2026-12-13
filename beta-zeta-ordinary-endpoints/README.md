@@ -19,6 +19,12 @@ At index $k$ we need just $k$ paths. At index two, combining a clockwise quarter
 
 An independent AI reviewer checked the mathematics and exposition of the December 13 draft using $k+1$ paths and found no gap assuming the cited theorems. The shorter interpolation and Theorem 5 came after that review. The [published Lean Comparator statements](https://github.com/openai/math/blob/main/lean/docs/382.md#scope) cover the approximation theorem. The general period orbit bound used for Theorem 1 lies outside their scope.
 
+## Lean
+
+[Hexagon 2612.01661v1](https://hexagonmath.org/2612.01661v1) · [Pinned Lean proof](https://github.com/twinheterodox/dirichlet-series/blob/650f263067db404c08e2db32cda9afde1951de12/beta-zeta-ordinary-endpoints/lean/README.md) · [Statements](lean/OrdinaryChallenge.lean)
+
+Lean checks the deductions in Theorems 1, 4 and 5 under the hypotheses listed in the [proof guide](lean/README.md). It proves the winding identities, the word calculation, the exclusion of rational Tate multiples and membership in the field of curve periods. The proof for Catalan's constant uses only its irrationality and the curve-period approximation theorem.
+
 ## Reproduction
 
 From this directory, with Python 3, pdfLaTeX, `pdfinfo` and mpmath installed, run
