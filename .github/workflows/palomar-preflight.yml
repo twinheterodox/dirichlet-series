@@ -1,0 +1,22 @@
+name: Palomar preflight for beta zeta ordinary endpoints
+
+on:
+  push:
+    branches: [palomar-preflight-ord46-650f263]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/dirichlet-series
+      commit: 650f263067db404c08e2db32cda9afde1951de12
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: ord46650f263
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"beta-zeta-ordinary-endpoints/lean","comparator_config_path":"beta-zeta-ordinary-endpoints/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
