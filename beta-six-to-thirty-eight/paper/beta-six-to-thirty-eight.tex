@@ -68,6 +68,17 @@ From the project root, run \texttt{python3 checks/verify.py} with \texttt{python
 \end{tabular}
 \end{center}
 
+\section*{Lean}
+The \href{https://github.com/twinheterodox/dirichlet-series/blob/436d89afb79443ab3d6d9af693c3fb646a178fda/beta-six-to-thirty-eight/lean/README.md}{Lean~4 formalization} proves Theorem~\ref{thm:main}
+from the alternating series for the Dirichlet beta function.
+It adapts Krisman's Lean proof for the interval from 4 to 22~\cite{Krisman}
+to the fourth derivative and the profile used here.
+Lean checks the initial rank by exact matrix multiplication.
+It uses different subdivisions for the prime and contour estimates,
+which still give a strict gap. The conclusion of Proposition~\ref{prop:single}
+also follows in Lean by inclusion of intervals. The separate construction
+of the single linear form is outside the formalization.
+
 \begin{thebibliography}{99}\small\raggedright
 \bibitem{RZ} T. Rivoal and W. Zudilin, Diophantine properties of numbers related to Catalan's constant, \emph{Math. Ann.} \textbf{326} (2003), 705--721. \href{https://doi.org/10.1007/s00208-003-0420-2}{doi:10.1007/s00208-003-0420-2}.
 \bibitem{Z} W. Zudilin, Arithmetic of Catalan's constant and its relatives, \emph{Abh. Math. Semin. Univ. Hambg.} \textbf{89} (2019), 45--53. \href{https://doi.org/10.1007/s12188-019-00203-w}{doi:10.1007/s12188-019-00203-w}.
