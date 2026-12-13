@@ -1,0 +1,23 @@
+{
+  "challenge_module": "OrdinaryChallenge",
+  "solution_module": "OrdinarySolution",
+  "theorem_names": [
+    "Ordinary.winding",
+    "Ordinary.minimal",
+    "Ordinary.extension",
+    "Ordinary.parity",
+    "Ordinary.nonsplit",
+    "Ordinary.fields_eq",
+    "Ordinary.independent",
+    "Ordinary.entry_period",
+    "Ordinary.catalan",
+    "Ordinary.rational",
+    "Ordinary.ratio"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

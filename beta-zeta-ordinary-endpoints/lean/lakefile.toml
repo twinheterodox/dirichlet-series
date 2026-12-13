@@ -1,0 +1,24 @@
+name = "beta-zeta-ordinary-endpoints"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Ordinary"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[lean_lib]]
+name = "Ordinary"
+
+[[lean_lib]]
+name = "OrdinarySolution"
+
+[[lean_lib]]
+name = "OrdinaryChallenge"

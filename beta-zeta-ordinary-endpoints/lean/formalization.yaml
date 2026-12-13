@@ -1,0 +1,196 @@
+version: v0.4
+project:
+  name: Even Dirichlet beta values and odd zeta values from paths between −1 and i
+  description: Conditional algebraic independence of pi, log 2, even Dirichlet beta values and
+    odd zeta values via iterated integrals, with sharp irrationality exponents under the cited
+    hypotheses.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J85
+  - 11J82
+  - 11M06
+sources:
+- title: Even Dirichlet beta values and odd zeta values from paths between −1 and i
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.01661v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Groupes fondamentaux motiviques de Tate mixte
+  authors:
+  - P. Deligne
+  - A. B. Goncharov
+  id: https://arxiv.org/abs/math/0302267v2
+  type: paper
+  relationship: background
+  note: Sections 3–5 give the path and inertia formulas used for the coefficient calculation
+    and external realization assumptions.
+- title: Le groupe fondamental unipotent motivique de Gm − μN, pour N = 2, 3, 4, 6 ou 8
+  authors:
+  - P. Deligne
+  id: https://doi.org/10.1007/s10240-010-0027-6
+  type: paper
+  relationship: background
+  note: Background for the comparison at level four.
+- title: Grothendieck’s (1966) period conjecture holds for mixed Tate motives over every number
+    field
+  authors:
+  - D. Goel
+  id: https://github.com/david44hello/paper_grothendieck-period-conjecture-mixed-tate-motives
+  type: paper
+  relationship: background
+  note: Proposition 3.1 and Lemmas 3.2 and 4.3 underpin the assumed realization and transfer
+    statements.
+- title: Catalan’s constant and its cousins are transcendental
+  authors:
+  - D. Goel
+  id: https://github.com/david44hello/paper_catalans-constant-and-its-cousins-are-transcendental
+  type: paper
+  relationship: background
+  note: Theorem 1.1 contains the independence result. The proof here uses the ordinary endpoints
+    of the Hexagon paper.
+- title: The spectral sequence relating algebraic K-theory to motivic cohomology
+  authors:
+  - E. M. Friedlander
+  - A. Suslin
+  id: https://www.numdam.org/item/ASENS_2002_4_35_6_773_0/
+  type: paper
+  relationship: background
+  note: Background for the higher-weight transfer hypothesis.
+- title: On motivic cohomology with Z/l-coefficients
+  authors:
+  - V. Voevodsky
+  id: https://arxiv.org/abs/0805.4430
+  type: paper
+  relationship: background
+  note: Background for integral comparison.
+- title: Algebraic independence of odd zeta values
+  authors:
+  - OpenAI
+  id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026
+  type: paper
+  relationship: background
+  note: Comparison on diagrams and integral extension classes.
+- title: Monodromy and algebraic relations among periods
+  authors:
+  - OpenAI
+  id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026
+  type: paper
+  relationship: background
+  note: Theorem 7.3 specialized to a triangular image with a vector kernel and a one-dimensional
+    torus. Used as a hypothesis.
+- title: Catalan’s constant is irrational
+  authors:
+  - OpenAI
+  id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Catalans-constant-is-irrational-September-24-2026
+  type: paper
+  relationship: background
+  note: Theorem 1.1 is the irrationality assumption for the Catalan target.
+- title: Sharp approximation of real curve periods
+  authors:
+  - OpenAI
+  id: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/CurvePeriodApproximation.lean
+  type: paper
+  relationship: background
+  note: Source of the definition of the field of curve periods and the exponent hypothesis.
+status:
+  scope: Theorems 1, 4 and 5 conditional on the specified inputs, the ratio G/zeta(3), and seven
+    unconditional results on the winding average, node bound, coefficient quotient, parity,
+    rational Tate multiples, field equality and curve-period membership.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Codex participated in the original mathematical work and manuscript preparation.
+      See https://hexagonmath.org/2612.01661v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Codex developed the Lean proof locally with Mathlib and the pinned Comparator
+      layout. The external inputs are theorem hypotheses.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: For index k = n + 1 the proof uses smooth representatives with the specified
+    windings, checked directly. Lemma 3 is verified at the level of projected word coefficients.
+    SectionThree assumes compatible arithmetic blocks, the splitting implications of Kummer
+    comparison and injectivity, and the orbit bound in terms of the vector kernel. Lean proves
+    full rank and independence. Approximation and irrationality of beta(2) are separate hypotheses.
+    Only the Challenge has placeholders.
+review:
+  status: self-assessed
+  notes: The separate Challenge imports only Mathlib. The local audit compares the expanded
+    definitions and theorem signatures and checks the axioms used by all eleven proofs.
+alignment:
+  namespace: Ordinary
+  statements:
+  - source: Lemma 2, winding interpolation
+    lean: Ordinary.winding
+    module: OrdinarySolution
+    status: proved
+  - source: Section 2, minimal number of nodes
+    lean: Ordinary.minimal
+    module: OrdinarySolution
+    status: proved
+  - source: Lemma 3, coefficient calculation
+    lean: Ordinary.extension
+    module: OrdinarySolution
+    status: proved
+  - source: Section 5, parity formula
+    lean: Ordinary.parity
+    module: OrdinarySolution
+    status: proved
+  - source: Section 5, rational Tate obstruction
+    lean: Ordinary.nonsplit
+    module: OrdinarySolution
+    status: proved
+  - source: Theorem 1, comparison field identity
+    lean: Ordinary.fields_eq
+    module: OrdinarySolution
+    status: proved
+  - source: Theorem 1 under SectionThree
+    lean: Ordinary.independent
+    module: OrdinarySolution
+    status: proved
+  - source: Section 6, every entry is a curve period
+    lean: Ordinary.entry_period
+    module: OrdinarySolution
+    status: proved
+  - source: Theorem 4 under irrationality and approximation
+    lean: Ordinary.catalan
+    module: OrdinarySolution
+    status: proved
+  - source: Theorem 5 under SectionThree and approximation
+    lean: Ordinary.rational
+    module: OrdinarySolution
+    status: proved
+  - source: Section 6, G divided by zeta(3) under the inputs of Theorem 5
+    lean: Ordinary.ratio
+    module: OrdinarySolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
+related_formalizations:
+- id: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/CurvePeriodApproximation.lean
+  relationship: builds-on
+  note: Adapted the curve-period field, iterated integrals and approximation statement to this
+    namespace and toolchain. The approximation theorem is an explicit hypothesis. No external
+    proof is imported.
