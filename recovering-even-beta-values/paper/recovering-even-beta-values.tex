@@ -1,0 +1,603 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,needspace}
+\usepackage[letterpaper,hmargin=1in,top=.84in,bottom=.82in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{174E83}
+\usepackage[colorlinks,allcolors=linkblue,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={Krisman's kernel and its square recover every even Dirichlet beta value},pdfauthor={twinheterodox}}
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Kappas}{\mathcal K}
+\DeclareMathOperator{\Res}{Res}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{\LARGE\bfseries Krisman's kernel and its square recover\\
+every even Dirichlet beta value}
+\author{twinheterodox\\[-1pt]\small Prepared with Codex}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Krisman used the second derivative of his kernel to eliminate Catalan's
+constant \(\beta(2)\) and prove that at least one of the next seventeen
+even Dirichlet beta values is irrational~\cite{Krisman}. We later used the
+fourth derivative of its square to eliminate \(\beta(4)\) as well~\cite{Powered}.
+Goel has since proved that every positive even beta value is
+transcendental~\cite{Goel}. Can we recover \(\beta(4)\) or Catalan's constant
+from the alternating sums if we start at the original derivative orders
+and increase them in steps of two? For the fixed kernel \(R_{480}\) and
+its square, we prove that these sums recover \(\beta(4),\beta(6),\ldots\)
+by rational arithmetic. Using Goel's theorem,
+we show that Catalan's constant remains transcendental over their field.
+Adding the undifferentiated sum of either function recovers it.
+\end{abstract}
+
+\section{Why revisit the irrationality proofs?}
+
+Our original aim was to prove that \(\beta(4)\) is irrational, where
+\(\beta(s)=1-3^{-s}+5^{-s}-\cdots\) is Dirichlet's beta function.
+Krisman~\cite[Theorem~1.1]{Krisman} proved that at least one of
+\(\beta(4),\beta(6),\ldots,\beta(36)\) is irrational. We used the
+square of his kernel to prove the same for
+\(\beta(6),\beta(8),\ldots,\beta(74)\)~\cite[Theorem~1]{Powered}.
+Goel's recent preprint~\cite[Theorem~1.1]{Goel} proves that all positive
+even beta values are algebraically independent. Each is therefore
+transcendental, settling the original question.
+
+Krisman deliberately removed Catalan's constant \(G=\beta(2)\) by summing
+the second derivative of his rational function \(R_n\) with alternating
+signs~\cite[\S\S1.2, 2]{Krisman}. Summing the fourth derivative of \(R_n^2\)
+removed \(\beta(4)\) as well~\cite[\S2]{Powered}. What did those two
+differentiations discard? At \(n=480\), take those and all higher even
+derivatives. We prove that their sums recover every positive even beta value
+except \(G\). By Goel's theorem, \(G\) is transcendental over their field.
+Adding the undifferentiated sum of either function recovers it by rational
+arithmetic (Corollary~\ref{cor:orders}).
+
+For a rational function \(F\) tending to zero at infinity with no pole at a
+nonnegative integer, write \(J_k(F)=\sum_{m\ge0}(-1)^mF^{(k)}(m)\)
+for the alternating sum of its \(k\)-th derivative, with \(F^{(0)}=F\).
+Pairing consecutive terms proves convergence at \(k=0\). All the kernel
+sums below converge absolutely. If we start both lists at order zero, the
+first 34 sums from \(R_{480}\) and the first 16 from its square already
+recover \(\beta(2),\beta(4),\ldots,\beta(100)\).
+
+Take \(n\) to be a positive multiple of \(480=\operatorname{lcm}(6,160)\)
+so the endpoint scales below are integers. Put
+\(\Kappas=\{1,\ldots,8\}\cup\{10,12,\ldots,46\}\).
+The poles are negative half-integers of order at most 35. The denominator
+exponents \(B_{n,a}\) and Krisman's kernel in the
+normalization of~\cite[\S2]{Powered} are
+\begin{equation}\label{eq:kernel}
+ \begin{aligned}
+ B_{n,a}&=8+\#\{\kappa\in\Kappas:\kappa n/160\le\min(a,n-a)\},
+ \qquad 0\le a\le n,\\[3pt]
+ R_n(t)&=(2t+n+1)
+       \frac{\prod_{\ell=-13n/6-1}^{7n/6}(t-\ell)^3}
+            {\prod_{a=0}^{n}(t+a+1/2)^{B_{n,a}}}.
+ \end{aligned}
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Take \(n=480\), or \(n=480p\) for any sufficiently large prime \(p\).
+For every integer \(h\ge0\), the 50 sums
+\[
+ \begin{array}{ll}
+ J_{2h}(R_n),\ J_{2h+2}(R_n),\ \ldots,\ J_{2h+66}(R_n), &\quad (34\text{ sums}),\\
+ J_{2h}(R_n^2),\ J_{2h+2}(R_n^2),\ \ldots,\ J_{2h+30}(R_n^2), &\quad (16\text{ sums})
+ \end{array}
+\]
+are an invertible rational affine transformation of
+\(\beta(2h+2),\beta(2h+4),\ldots,\beta(2h+100)\).
+\end{theorem}
+
+In particular, Catalan's constant is a rational linear combination of 1
+and the 50 sums at \(h=0\). Equation~\eqref{eq:catalan} gives the inverse for \(G\).
+
+Rivoal and Zudilin~\cite[\S\S2--3, Lemma~2]{RZ} used hypergeometric series to construct
+linear forms in even beta values. The differentiation in Krisman's
+construction adapts Rivoal's method for eliminating early odd zeta
+values~\cite[\S2, Lemma~1]{Rivoal}. Our arithmetic
+supplement~\cite[Theorem~8.1 and \S8.2]{Arithmetic} proved invertibility
+for a choice of sixteen polynomial multipliers, recovering
+\(1,\beta(2),\beta(4),\ldots,\beta(30)\). Here the two functions are fixed.
+What if we discard the square altogether? Using Goel's theorem, we show
+that the first sixteen even beta values remain algebraically independent
+over the field of all even derivative sums of \(R_n\) alone. Adding the
+first sixteen sums from the square recovers all sixteen missing values
+(Corollary~\ref{cor:one}).
+
+\section{What an even derivative does to the coefficients}\label{sec:coeffs}
+
+The elementary function \(g(t)=(t+1/2)^{-2}\) gives \(J_0(g)=4G\).
+Its successive even derivatives already give one beta value each. Define
+\begin{equation}\label{eq:V}
+ V_h=J_{2h}(g)=2^{2h+2}(2h+1)!\,\beta(2h+2).
+\end{equation}
+Other half-integer poles mix these values. For example, \(g(t+1)\) contributes
+\(4-4G\) at order zero, because shifting the sum by one discards its first
+term and changes its sign. We use this observation to express every kernel
+in~\eqref{eq:kernel} as derivatives of \(g\), up to a term whose alternating
+sum is rational.
+
+Write \(D=d/dt\). If a rational function \(H\) tends to zero at infinity and
+has only negative half-integer poles, then
+\begin{equation}\label{eq:tel}
+ J_k\bigl(H(t)+H(t+1)\bigr)=H^{(k)}(0).
+\end{equation}
+Indeed, consecutive terms cancel and the final term tends to zero. Write the
+partial fractions of a proper \(F\in\Q(t)\) with such poles as
+\[
+ F(t)=\sum_{a\ge0,\,i\ge1}\frac{c_{a,i}}{(t+a+1/2)^i},
+ \qquad C_i(F)=\sum_{a\ge0}(-1)^a c_{a,i}.
+\]
+Both sums are finite. Terms from poles an integer apart acquire opposite
+signs at each unit shift, which accounts for the sign in \(C_i(F)\).
+
+\begin{lemma}\label{lem:normal}
+Suppose \(C_i(F)=0\) for odd \(i\), and put
+\begin{equation}\label{eq:poly}
+ P_F(X)=\sum_{j\ge1}\frac{C_{2j}(F)}{(2j-1)!}\,X^{j-1}.
+\end{equation}
+There is a proper \(H_F\in\Q(t)\) with only negative half-integer poles such that
+\[
+ F(t)=P_F(D^2)g(t)+H_F(t)+H_F(t+1).
+\]
+Consequently, if \(P_F(X)=\sum_j b_jX^j\), then
+\begin{equation}\label{eq:row}
+ J_{2h}(F)-H_F^{(2h)}(0)=\sum_j b_j V_{h+j}\qquad(h\ge0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since \(D^{2j-2}g=(2j-1)!(t+1/2)^{-2j}\), subtracting \(P_F(D^2)g\)
+leaves a function with every signed coefficient zero. At a fixed order \(i\)
+let \(e_a\) be its coefficient at the pole \(-a-1/2\). Starting with
+\(u_{-1}=0\), set \(u_a=e_a-u_{a-1}\). Beyond the final pole we have
+\(u_a=(-1)^a\sum_b(-1)^be_b=0\). The fractions with coefficients \(u_a\)
+thus form a finite sum, and adding its unit translate gives the
+coefficients \(u_a+u_{a-1}=e_a\). Summing over \(i\) constructs \(H_F\).
+Equations~\eqref{eq:tel} and~\eqref{eq:V} give~\eqref{eq:row}.
+\end{proof}
+
+Thus the coefficients of a kernel form one polynomial. Increasing the derivative
+order by two multiplies it by \(X\) when all rows are read
+against \(V_0,V_1,\ldots\). To see what is needed for recovery, imagine two
+rows giving \(V_0+V_1\) and \(V_0+2V_1\). Twice the first row minus the second
+gives \(V_0\). The same combination of the shifted rows gives any \(V_h\).
+For longer rows, the corresponding calculation is B\'ezout's identity.
+
+\begin{lemma}\label{lem:inverse}
+Let \(F_1,F_2\) satisfy Lemma~\ref{lem:normal}, with coefficient polynomials
+\(P,Q\) of positive degrees \(d,e\), respectively. If \(P,Q\) are coprime,
+the \(e\) consecutive even derivative sums of \(F_1\) and the \(d\) of \(F_2\)
+starting at order \(2h\) give an invertible rational affine transformation
+of \(V_h,\ldots,V_{h+d+e-1}\).
+\end{lemma}
+
+\begin{proof}
+After subtracting the rational terms in~\eqref{eq:row}, the rows are the
+coefficient vectors of
+\begin{equation}\label{eq:syl}
+ P,XP,\ldots,X^{e-1}P,\qquad Q,XQ,\ldots,X^{d-1}Q .
+\end{equation}
+A relation would give \(UP+WQ=0\) with \(\deg U<e\) and \(\deg W<d\).
+Since \(Q\mid UP\) and \(P,Q\) are coprime, \(Q\mid U\). Thus \(U=W=0\).
+The \(d+e\) rows form a basis of the polynomials of degree less than \(d+e\).
+\end{proof}
+
+In particular there are computable \(U=\sum u_jX^j,\ W=\sum w_jX^j\)
+in those degree ranges with \(UP+WQ=1\). Put \(F_1=R_n,\ F_2=R_n^2\).
+As soon as we prove coprimality, the promised formula for Catalan's constant is
+\begin{equation}\label{eq:catalan}
+ 4G=\sum_{j=0}^{33}u_j\bigl(J_{2j}(F_1)-H_{F_1}^{(2j)}(0)\bigr)
+    +\sum_{j=0}^{15}w_j\bigl(J_{2j}(F_2)-H_{F_2}^{(2j)}(0)\bigr).
+\end{equation}
+The recurrence in Lemma~\ref{lem:normal} and the polynomial Euclidean algorithm
+specify all its rational constants.
+
+\section{A certificate for the kernel and its powers}\label{sec:cert}
+
+To see the symmetry \(R_n(-n-1-t)=R_n(t)\) in~\eqref{eq:kernel},
+observe that reflection permutes the integer zeros and pairs the factors at \(a\) and \(n-a\).
+Their orders agree, and the factor \(2t+n+1\) supplies the remaining sign.
+It follows that the partial fractions of \(R_n^q\) satisfy
+\(c_{n-a,i}=(-1)^ic_{a,i}\). Since \(n\) is even, the signed sum \(C_i\)
+vanishes at every odd order, including at the central pole. Thus
+Lemma~\ref{lem:normal} applies. The largest possible even order is
+\(2\lfloor35q/2\rfloor\), giving degree bounds \(16,34,51\) for \(q=1,2,3\).
+Each polynomial in~\eqref{eq:syl} contributes as many rows as the degree
+of its partner. If the first two degrees are indeed 16 and 34, this explains
+the 34 kernel sums and 16 square sums in Theorem~\ref{thm:main}.
+We check the cube as well to obtain two further recovery formulas.
+
+It is convenient to do the arithmetic at integer poles. Put \(x=2t+n+1\)
+and
+\begin{equation}\label{eq:x}
+ F_n(x)=
+ \frac{x\displaystyle\prod_{\substack{|z|\le 10n/3+1\\ z\ {\rm odd}}}(x-z)^3}
+      {\displaystyle\prod_{a=0}^n(x-n+2a)^{B_{n,a}}}.
+\end{equation}
+Changing variables in~\eqref{eq:kernel} gives \(R_n(t)=u_nF_n(2t+n+1)\)
+with \(u_n=2^{179n/10+29}\). Let \(P^x_{q,n}\) be given by~\eqref{eq:poly}
+using the coefficients of \((x-n+2a)^{-i}\) in \(F_n^q\), with the same
+sign \((-1)^a\). Since \(x-n+2a=2(t+a+1/2)\), we have
+\begin{equation}\label{eq:scale}
+ P_{R_n^q}(X)=\tfrac14 u_n^q P^x_{q,n}(X/4).
+\end{equation}
+The change of variable and the scalar preserve degrees and coprimality.
+
+\subsection{Two finite calculations at \texorpdfstring{\(n=480\)}{n = 480}}\label{sec:two}
+
+Write \(N=480\). The odd zeros of \(F_N\) extend to \(\pm1601\).
+The proof for \(n=Np\) will use the function obtained by removing
+the two outermost triple zeros,
+\[
+ \widetilde F(x)=F_N(x)\big/\bigl((x-1601)^3(x+1601)^3\bigr).
+\]
+Its odd zeros extend to \(\pm1599\). We call this smaller function the seed.
+For either function form the three coefficient polynomials in the \(x\)
+coordinate. The resultant \(\Res(P,Q)\) is the determinant of the Sylvester
+matrix of \(P,Q\), formed from their shifted coefficient rows as in~\eqref{eq:syl}.
+It is nonzero precisely when the two polynomials are coprime. We use the
+usual convention with descending coefficients and the largest shift first.
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Function & Prime & \(P_1(0)\) & \(P_2(0)\) & \(\Res(P_1,P_2)\) & \(\Res(P_1,P_3)\) & \(\Res(P_2,P_3)\)\\
+\midrule
+\(F_N\)             &10007& 351&2099&4016&5228&4022\\
+\(\widetilde F\)    &10007&1642&7637&7808&4627&5019\\
+\(F_N\)             &10009&2112&1542& 248& 454&9231\\
+\(\widetilde F\)    &10009& 367&2563&4002&8794&7130\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here \(P_q\) refers to the \(q\)-th power of the function in its row.
+The three degrees are \(16,34,51\) in every row. The distinct integer
+poles survive reduction at each test prime, and all factorials in
+\eqref{eq:poly} are units there. Thus each modular polynomial is the
+reduction of the rational one. The nonzero leading coefficients certify
+the three degrees over \(\Q\), and the nonzero resultants certify pairwise
+coprimality over \(\Q\). The two nonzero constant terms will tell us what
+an undifferentiated sum contributes (Corollary~\ref{cor:orders}).
+Equation~\eqref{eq:scale} carries all three conclusions back to \(R_{480}\)
+and its powers. Section~\ref{sec:verification} gives the verification code.
+
+\subsection{Why the seed works at every sufficiently large prime}\label{sec:lift}
+
+When \(n=Np\), a direct calculation has \(480p+1\) poles. Call \(a\) the
+address of the pole \(Np-2a\). As in the earlier prime-dilation
+argument~\cite[Lemmas~4 and~5]{Powered}, each of the 35 denominator blocks
+has one more address divisible by \(p\) than it has in any other residue
+class. The numerator factor \(x\) costs one of those 35 powers of \(p\).
+The remaining advantage of at least 34 powers will let us discard every
+other class when we reduce the coefficient polynomial modulo \(p\).
+
+Use an odd prime \(p>2081\). In \(F_{Np}(pu)\), the denominator factors
+divisible by \(p\) correspond to \(a=pb\), with \(0\le b\le N\),
+and their orders are \(B_{N,b}\). Summing the block lengths gives
+\(8(481)+\sum_{\kappa\in\Kappas}(481-6\kappa)=13427\). The odd numerator
+roots divisible by \(p\) are \(pv\) with \(v\) odd and
+\(|pv|\le1600p+1\). Dividing by \(p\) leaves \(|v|\le1599\).
+There are 1600 such roots, each triple. Counting also the numerator
+factor \(pu\) gives the exponent \(1+3\cdot1600-13427=-8626\).
+After extracting this power, every other factor reduces to a nonzero
+constant. Hence, for some \(\lambda_p\in\F_p^\times\),
+\[
+ p^{8626}F_{Np}(pu)\equiv\lambda_p\widetilde F(u)\pmod p.
+\]
+After removing the pole at \(u=N-2b\), all remaining denominators have
+unit constant term there. The other seed pole differences have absolute
+value at most \(960<p\). We may therefore reduce each coefficient in the
+Laurent expansion. In the \(q\)-th power, a term \(c_{pb,i}(x-Np+2pb)^{-i}\)
+is multiplied by \(p^{8626q-i}\). The resulting coefficient reduces to
+\(\lambda_p^q\widetilde c_{b,i}\), where tildes denote seed coefficients.
+
+For an address \(a\) with \(p\nmid a\), write \(\xi=Np-2a\) and substitute
+\(x=\xi+pz\). Each denominator block has endpoints at multiples of \(p\)
+in the address variable. A block of width \(wp\) therefore contains \(w\)
+addresses in each nonzero residue class. Adding the widths with their
+multiplicities gives \(13392=13427-35\) denominator factors congruent to
+\(x-\xi\) modulo \(p\). Among the odd integers from \(-1600p+1\) to
+\(1600p-1\), every residue occurs 1600 times. Thus at least 4800 numerator
+factors also supply \(p\). After removing the pole at \(z=0\), the remaining
+denominators are units there, since a nonzero pole difference divisible by
+\(p\) has absolute value at most \(960p<p^2\). It follows that
+\(p^{8592q-i}c_{a,i}\) is integral at \(p\), where \(8592=13392-4800\).
+The multiplier \(p^{8626q-i}\) consequently makes every such coefficient
+zero modulo \(p\).
+
+Let \(\widetilde P_q\) denote the seed polynomial. For \(i=2j\), the
+coefficient in~\eqref{eq:poly} is divided by \((2j-1)!\), a unit at \(p\).
+Also \((-1)^{pb}=(-1)^b\). Collecting the two kinds of addresses gives the
+coefficientwise congruence
+\begin{equation}\label{eq:lift}
+ p^{8626q-2}P^x_{q,Np}(X/p^2)
+       \equiv \lambda_p^q\widetilde P_q(X)\pmod p .
+\end{equation}
+For the seed, the three leading coefficients, the three pairwise resultants
+and the constant terms \(\widetilde P_1(0),\widetilde P_2(0)\) are all
+nonzero rational numbers by Section~\ref{sec:two}. Exclude the finitely many
+primes dividing a numerator or denominator of any of them. At every
+remaining \(p>2081\), \eqref{eq:lift} preserves all three degrees and
+pairwise coprimality. Taking \(X=0\) also preserves the two nonzero constant
+terms. The rescalings of \(X\) and~\eqref{eq:scale} carry these conclusions
+back to \(R_{Np}\) and its powers over \(\Q\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For each indicated \(n\), Sections~\ref{sec:two} and~\ref{sec:lift} give
+coprime polynomials for \(R_n,R_n^2\) of degrees \(16,34\).
+Lemma~\ref{lem:inverse} now recovers \(V_h,\ldots,V_{h+49}\) from the
+34 and 16 indicated sums. Dividing each \(V_j\) by its rational factor
+in~\eqref{eq:V} gives exactly the stated beta values. At \(h=0\) the row
+for the constant polynomial 1 gives~\eqref{eq:catalan}.
+\end{proof}
+
+The same proof with \(R_n,R_n^3\) gives a block of \(16+51=67\) values,
+from \(\beta(2)\) through \(\beta(134)\) at \(h=0\).
+With \(R_n^2,R_n^3\) the block has \(34+51=85\) values, through \(\beta(170)\).
+Using these inverses for rational approximation would require estimates for the sizes of their coefficients.
+
+\Needspace{10\baselineskip}
+\subsection{Starting at the original derivative orders}\label{sec:orders}
+
+Krisman's second derivative and our fourth derivative of the square both
+skip the coordinate \(V_0=4G\). The square also skips \(V_1=96\beta(4)\).
+Together, how much can their higher derivatives recover?
+
+\begin{corollary}\label{cor:orders}
+Let \(n\) be as in Theorem~\ref{thm:main}. The even derivative sums starting
+at order two for \(R_n\) and four for \(R_n^2\) together generate
+\(\Q(\beta(4),\beta(6),\ldots)\) over \(\Q\). By Goel's theorem, \(G\)
+is transcendental over this field.
+The first 35 sums from the kernel and the first 16 from its square
+recover \(\beta(4),\beta(6),\ldots,\beta(104)\) by rational arithmetic.
+Adding either \(J_0(R_n)\) or \(J_0(R_n^2)\) to those 51 sums recovers \(G\).
+\end{corollary}
+
+\begin{proof}
+Write \(P=P_{R_n}\) and \(Q=P_{R_n^2}\). By~\eqref{eq:row} the two
+starting rows are \(XP\) and \(X^2Q\). Each further pair of differentiations
+multiplies its row by \(X\). Since \(P,Q\) are coprime and \(P(0)\ne0\),
+\(P\) is also coprime to \(XQ\). Thus the rational span of the allowed rows is
+\[
+ (XP,X^2Q)=X(P,XQ)=(X).
+\]
+Every row has zero \(V_0\) coefficient, and the span contains the row \(X^j\)
+for each \(V_j\) with \(j\ge1\). Since the endpoint terms in~\eqref{eq:row}
+are rational, this proves the field equality. Goel's joint algebraic
+independence of the even beta values then shows that \(G\) is transcendental
+over this field.
+
+In the coordinates \(V_1,V_2,\ldots\), the two starting rows are \(P,XQ\),
+of degrees 16 and 35. The basis argument of Lemma~\ref{lem:inverse} gives
+an invertible system for \(V_1,\ldots,V_{51}\) using the 35 shifts of \(P\)
+from orders 2 through 70 and the 16 shifts of \(XQ\) from orders 4 through
+34. Finally, for \(F=R_n\) or \(R_n^2\), equation~\eqref{eq:row} at \(h=0\)
+has coefficient \(P_F(0)\ne0\) on \(V_0=4G\). The other values that occur
+are among \(V_1,\ldots,V_{34}\), already recovered. Solving this one
+equation gives \(G\).
+\end{proof}
+
+\section{What one kernel determines}\label{sec:one}
+
+Throughout this section take \(n=480\) or \(n=480p\) for a sufficiently
+large prime \(p\), as in Theorem~\ref{thm:main}. How much information is
+lost if we keep every even derivative of \(R_n\)
+but discard its square? The polynomial in Lemma~\ref{lem:normal} gives a
+precise answer. For a family of proper rational functions satisfying that
+lemma, all their even derivatives give the coefficient polynomials
+\(X^jP_F(X)\), \(j\ge0\). Their rational linear span is the ideal generated
+by the \(P_F\). If at least one is nonzero, this ideal consists of the
+multiples of their monic greatest common divisor \(P_*\).
+Polynomial division shows that adjoining the first \(d=\deg P_*\) values
+\(V_0,\ldots,V_{d-1}\) suffices to recover the entire sequence. This assertion
+uses rational identities alone.
+
+For \(R_n\) alone, \(P_{R_n}\) has degree 16, so no combination of its
+shifts gives the constant polynomial \(1\), the row for \(V_0=4G\).
+Could \(G\) nevertheless satisfy a polynomial equation over the field of
+these sums? Goel's Theorem~1.1 gives joint algebraic independence over
+\(\overline{\Q}\) of \(\pi,\log 2\), the odd zeta values
+\(\zeta(3),\zeta(5),\ldots\), and the even beta values
+\(\beta(2),\beta(4),\ldots\)~\cite{Goel}. Our earlier paper
+also gives this family from the period and comparison inputs stated
+there~\cite[Theorem~1]{Endpoints}. In particular, the \(V_j\) are
+algebraically independent over
+\[
+ K=\overline{\Q}\bigl(\pi,\log 2,\zeta(3),\zeta(5),\ldots\bigr).
+\]
+Thus \(G\) in Corollary~\ref{cor:orders} remains transcendental even
+after adjoining \(K\). More generally, different basis elements of \(K[X]\), read as
+coefficient rows against the \(V_j\), give algebraically independent
+numbers. Indeed, any finite set of independent rows can be extended to
+a basis in a finite number of coordinates, and an invertible linear change
+of variables preserves algebraic independence.
+
+\Needspace{7\baselineskip}
+\begin{corollary}\label{cor:one}
+Using Goel's independence theorem, for every \(n\) in Theorem~\ref{thm:main}
+the 50 sums in that theorem are
+algebraically independent over \(K\). The infinite sequence
+\(J_0(R_n),J_2(R_n),\ldots\) is also algebraically independent over \(K\).
+Over the field generated by this sequence and \(K\), the first sixteen
+values \(G=\beta(2),\beta(4),\ldots,\beta(32)\) are algebraically independent.
+Adjoining them generates the field of all even beta values over \(K\), as does
+adjoining the first sixteen even derivative sums of \(R_n^2\).
+\end{corollary}
+\begin{proof}
+The finite assertion follows from Theorem~\ref{thm:main}. For the infinite
+one, the shifts \(X^jP_{R_n}\) form a basis of the ideal \((P_{R_n})\).
+The quotient \(K[X]/(P_{R_n})\) has dimension 16. The classes of
+\(1,X,\ldots,X^{15}\) form a basis, and multiplication by \(P_{R_n^2}\)
+is invertible in the quotient by coprimality. Thus
+\(X^jP_{R_n^2}\), \(0\le j<16\), complement the first basis. Reading these
+polynomials as in~\eqref{eq:row} proves the assertions, including generation
+of the full field.
+\end{proof}
+
+The odd derivatives behave differently. At order \(2h+1\) the surviving
+\(C_{2j}(R_n^q)\) multiply odd beta values \(\beta(2j+2h+1)\).
+Euler's evaluations~\cite[\S1]{RZ} make the result a polynomial in \(\pi\)
+over \(\Q\), including its rational endpoint term. Its highest power has
+nonzero coefficient by Section~\ref{sec:cert}, so for \(q=1,2,3\) each
+odd derivative sum is transcendental by the transcendence of \(\pi\) alone.
+
+\Needspace{6\baselineskip}
+\subsection{The telescoping criterion}
+
+There is a related distinction between a value of an alternating sum and
+the function obtained by moving its starting point. Let \(F\) be proper
+over \(\overline{\Q}\), with poles at negative integers or negative
+half-integers. In each of the two classes, indexed by \(u=1,1/2\), let
+\(C_{u,i}=\sum_{a\ge0}(-1)^a c_{u,a,i}\), where \(c_{u,a,i}\) multiplies
+\((t+u+a)^{-i}\). The recurrence in Lemma~\ref{lem:normal}, applied in each
+class, shows that \(F=H(t)+H(t+1)\) with proper rational \(H\) exactly when
+all \(C_{u,i}\) vanish. This is the alternating version of the discrete
+residue test for rational summation~\cite[Proposition~2.5]{ChenSinger}.
+
+\paragraph{Algebraic values.}
+One algebraic value \(J_k(F)\) already forces this rational telescoping
+identity. Here we use the full joint independence in Goel's theorem.
+For example, \(J_0\bigl((t+1)^{-3}+(t+1)^{-5}\bigr)\) is a linear
+combination of \(\zeta(3)\) and \(\zeta(5)\), so we also need to exclude
+cancellations among the generators of \(K\).
+For \(s=i+k\), shifting the initial segment in the partial fractions gives,
+apart from algebraic endpoints, the contribution
+\[
+ (-1)^k(i)_k\bigl(2^s C_{1/2,i}\beta(s)+C_{1,i}\eta(s)\bigr),
+ \qquad \eta(s)=\sum_{m\ge1}(-1)^{m-1}m^{-s},
+\]
+where \((i)_k=i(i+1)\cdots(i+k-1)\) and \((i)_0=1\).
+At even \(s\), the two values are an independent beta value and a nonzero
+rational multiple of \(\pi^s\). At odd \(s\) they are a nonzero rational
+multiple of \(\pi^s\) and either \(\log2\) or a nonzero rational multiple of
+\(\zeta(s)\). At \(s=1\) the shift is justified by taking finite partial
+sums first. Thus every nonconstant monomial has a distinct source.
+Algebraicity forces every \(C_{u,i}\) to vanish, and~\eqref{eq:tel}
+then gives \(J_k(F)=H^{(k)}(0)\) at \emph{every} order. Earlier numerical
+dichotomies for alternating sums with simple rational poles are due to
+Adhikari, Saradha, Shorey and Tijdeman~\cite[Corollary~4.1]{Adhikari},
+with explicit tests in certain low degrees by Saradha and Tijdeman~\cite[\S3]{Saradha}.
+
+\paragraph{Differential transcendence.}
+Let the starting point vary in \(G_F(z)=\sum_{m\ge0}(-1)^mF(z+m)\).
+Then \(G_F^{(k)}(0)=J_k(F)\). We can decide whether \(G_F\) satisfies an algebraic differential
+equation over \(\C(z)\) without any independence input. Pairing consecutive
+terms gives normal convergence away from the poles and a meromorphic
+continuation across their isolated locations. Write \(\sigma f(z)=f(z+1)\).
+Adding the shifted series cancels every term after the first, giving
+\[
+ (1+\sigma)G_F=F,\qquad (\sigma^2-1)G_F=(\sigma-1)F.
+\]
+If \(G_F\) satisfies an algebraic differential equation over \(\C(z)\),
+Hardouin and Singer~\cite[Corollary~3.2]{HardouinSinger}, applied with shift
+two, give a nonzero constant-coefficient linear differential operator \(L\)
+and a rational \(h\) with \(L(\sigma-1)F=(\sigma^2-1)h\).
+Consequently \(LF-(1+\sigma)h\) is rational and periodic, hence constant.
+Absorb the constant into \(h\). Suppose a pole class has a nonzero signed
+coefficient and let \(i\) be its largest such order. If \(L\) has order
+\(d\) and leading coefficient \(c\), the signed coefficient of \(LF\) at
+order \(i+d\) in that class is \(c(-1)^d(i)_dC_{u,i}\ne0\).
+This contradicts \(LF=(1+\sigma)h\). Thus a non-telescoping \(F\)
+gives a differentially transcendental function, while telescoping gives
+\(G_F=H\). In particular, \(G_{R_n}\) and \(G_{R_n^2}\) are both
+differentially transcendental for every \(n\) in Theorem~\ref{thm:main}.
+
+\Needspace{8\baselineskip}
+\section{Verification}\label{sec:verification}
+
+The certificate uses finite-field arithmetic directly on~\eqref{eq:x}.
+For each test prime \(\ell\), each odd-zero bound \(1601,1599\), and each pole
+\(\xi=N-2a\), write the function near \(\xi\) as \(z^{-b}U(z)\), where
+\(z=x-\xi\), \(b\) is the actual pole order and \(U(0)\ne0\).
+At \(\xi=0\) the numerator factor \(x\) lowers \(b\) by one.
+For every remaining root or pole \(\gamma\ne\xi\), let \(e_\gamma\)
+be its signed multiplicity (positive for a zero). Then
+\[
+ L_k=(-1)^{k-1}\sum_{\gamma\ne\xi}\frac{e_\gamma}{(\xi-\gamma)^k}
+     =[z^{k-1}]\,U'(z)/U(z).
+\]
+Starting with \(w_0=U(0)^q\), compute the coefficients of \(U^q\) from
+\(j w_j=q\sum_{k=1}^j L_kw_{j-k}\) through \(j=qb-1\).
+The coefficient at pole order \(i\) is \(w_{qb-i}\). Summing with signs
+\((-1)^a\) and dividing as in~\eqref{eq:poly} gives the polynomials
+and their constant terms. Their three pairwise Sylvester determinants
+complete the table in Section~\ref{sec:two}. All divisions use
+units at the two test primes. As a check on the local expansions, the program
+also reconstructs each rational function at the ordinary point \(x=5000\).
+
+From the \texttt{recovering-even-beta-values} directory in the source
+package~\cite{Repository}, run \texttt{python3 checks/verify.py}.
+The program uses the Python standard library. A second implementation,
+\texttt{checks/check\_by\_products.py}, builds the numerator and denominator
+as full polynomials, translates them to each pole and divides their power
+series. Using \texttt{python-flint}, it reproduces the constant terms and
+all twelve pairwise resultants. The two programs also check the 51-row
+system of Corollary~\ref{cor:orders}. The first computes \(\Res(P_1,XP_2)\)
+directly and the second checks a B\'ezout identity for this pair as well
+as the three original pairs.
+For the trimmed seed, the earlier
+\href{https://github.com/twinheterodox/dirichlet-series/tree/main/powered-beta-kernels/checks}{coefficient tables and their checkers}
+also give the coefficient of \(X^{j-1}\) by dividing their entry at
+\(s=2j+2q\) by \((s-1)!\).
+
+A separate AI model audited the mathematics and exposition of the seven-page
+December 13 draft. It confirmed the prime-dilation proof, inverted the
+systems of sizes 50, 67, 85 and 51 at three primes, and checked the use of
+Goel's theorem, taking its underlying period and motivic results as given.
+
+\begin{thebibliography}{12}
+\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{RZ} T.~Rivoal and W.~Zudilin,
+\href{https://doi.org/10.1007/s00208-003-0420-2}{\emph{Diophantine properties of numbers related to Catalan's constant}},
+Math. Ann. \textbf{326} (2003), 705--721.
+\bibitem{Rivoal} T.~Rivoal,
+\href{https://doi.org/10.4064/aa103-2-5}{\emph{Irrationalit\'e d'au moins un des neuf nombres
+\(\zeta(5),\zeta(7),\ldots,\zeta(21)\)}}, Acta Arith. \textbf{103} (2002), 157--167.
+\bibitem{Krisman} S.~Krisman,
+\href{https://hexagonmath.org/2610.00285v2}{\emph{One of \(\beta(4),\beta(6),\ldots,\beta(36)\) is irrational}},
+Hexagon 2610.00285v2 (2026).
+\bibitem{Powered} twinheterodox,
+\href{https://hexagonmath.org/2611.00336v1}{\emph{Irrational even beta values from powered hypergeometric kernels}},
+Hexagon 2611.00336v1 (2026).
+\bibitem{Arithmetic} twinheterodox,
+\href{https://github.com/twinheterodox/dirichlet-series/blob/main/arithmetic-investigations/output/pdf/arithmetic-investigations.pdf}{\emph{Linear forms, moment determinants, and arithmetic constraints for even beta values}},
+arithmetic supplement (2026).
+\bibitem{Goel} D.~Goel,
+\href{https://github.com/david44hello/paper_catalans-constant-and-its-cousins-are-transcendental/blob/main/paper/Goel_catalans_constant_and_its_cousins_are_transcendental.tex}{\emph{Catalan's constant and its cousins are transcendental}},
+v1.03 (2026).
+\bibitem{Endpoints} twinheterodox,
+\href{https://hexagonmath.org/2612.01661v1}{\emph{Even Dirichlet beta values and odd zeta values from paths between \(-1\) and \(i\)}},
+Hexagon 2612.01661v1 (2026).
+\bibitem{ChenSinger} S.~Chen and M.~F.~Singer,
+\href{https://doi.org/10.1016/j.aam.2012.04.003}{\emph{Residues and telescopers for bivariate rational functions}},
+Adv. Appl. Math. \textbf{49} (2012), 111--133.
+\bibitem{Adhikari} S.~D.~Adhikari, N.~Saradha, T.~N.~Shorey and R.~Tijdeman,
+\href{https://doi.org/10.1016/S0019-3577(01)80001-X}{\emph{Transcendental infinite sums}},
+Indag. Math. \textbf{12} (2001), 1--14.
+\bibitem{Saradha} N.~Saradha and R.~Tijdeman,
+\href{https://doi.org/10.1112/S0024610702003988}{\emph{On the transcendence of infinite sums of values of rational functions}},
+J. London Math. Soc. \textbf{67} (2003), 580--592.
+\bibitem{HardouinSinger} C.~Hardouin and M.~F.~Singer,
+\href{https://doi.org/10.1007/s00208-008-0238-z}{\emph{Differential Galois theory of linear difference equations}},
+Math. Ann. \textbf{342} (2008), 333--377.
+\bibitem{Repository} twinheterodox,
+\href{https://github.com/twinheterodox/dirichlet-series}{\emph{Dirichlet series and special values}},
+source and verification repository.
+\end{thebibliography}
+\end{document}
+

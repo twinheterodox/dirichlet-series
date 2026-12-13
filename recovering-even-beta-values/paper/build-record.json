@@ -1,0 +1,13 @@
+{
+  "source": "paper/recovering-even-beta-values.tex",
+  "source_sha256": "902b5dbf1f34bc17b0b611b46bd4676f5e0864becd61da4912b53d3fb0ca5d8b",
+  "tex_inputs_sha256": {
+    "paper/recovering-even-beta-values.tex": "902b5dbf1f34bc17b0b611b46bd4676f5e0864becd61da4912b53d3fb0ca5d8b"
+  },
+  "pdf": "output/pdf/recovering-even-beta-values.pdf",
+  "pdf_sha256": "294ef80ee02c04bb4d232647f9617fc29ad7fe7b963abe1f2ab94f8bba042778",
+  "pages": 8,
+  "latex_engine": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "unresolved_references": false,
+  "overfull_boxes": false
+}
