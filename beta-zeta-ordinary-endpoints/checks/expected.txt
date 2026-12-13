@@ -1,0 +1,6 @@
+Passed 1720 exact interpolation identities through length 40.
+Passed 7181 word multiplication checks through length 9.
+Checked both sides of the top word against 1981 nonconstant multipliers.
+Passed 35 path integrals and 14 combinations through length 7.
+Recovered G/zeta(3) from both sets of paths.
+Numerical comparisons used 55 decimal digits and absolute tolerance 1e-38.

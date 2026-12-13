@@ -9,13 +9,19 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 - [Irrational values of Dirichlet series with periodic coefficients](periodic-dirichlet-values/output/pdf/periodic-dirichlet-values.pdf) · [Source and checks](periodic-dirichlet-values/) · [Lean proof of Theorem 1.1](https://github.com/twinheterodox/dirichlet-series/blob/9d933676fda4f05258a588df817699d38eb13f75/periodic-dirichlet-values/lean/README.md)
 - [Irrational values of Dirichlet series with growing period](growing-period-dirichlet-values/output/pdf/growing-period-dirichlet-values.pdf) · [Source and checks](growing-period-dirichlet-values/) · [Lean proofs of Theorem 1.1 and Corollary 6.1](https://github.com/twinheterodox/dirichlet-series/blob/22aa5dbb1d94bd6b348f1f6ad28fe59b00f87b75/growing-period-dirichlet-values/lean/README.md)
 
+## Algebraic independence of beta and zeta values
+
+**[Even Dirichlet beta values and odd zeta values from paths between −1 and i](beta-zeta-ordinary-endpoints/output/pdf/beta-zeta-ordinary-endpoints.pdf)** · [Source and checks](beta-zeta-ordinary-endpoints/) · [Theorems used](beta-zeta-ordinary-endpoints/sources/)
+
+[Goel proved](https://github.com/david44hello/paper_catalans-constant-and-its-cousins-are-transcendental) that π, log 2, the even Dirichlet beta values and the odd zeta values are jointly algebraically independent. We give a different proof for this family using paths from −1 to i. Under the period and comparison hypotheses in Section 3, this includes the transcendence of β(4). With the approximation theorem for curve periods, we also obtain irrationality exponent two for every nonconstant rational function of these numbers with real algebraic coefficients.
+
 ## Irrationality and linear independence of Dirichlet beta values
 
 This repository collects research on even Dirichlet beta values. The project began with the irrationality question for
 
 β(4) = 1 − 1/3⁴ + 1/5⁴ − 1/7⁴ + ⋯.
 
-The papers below give explicit counts of irrational even beta values in initial segments and shifted intervals, a quantitative linear-independence bound for the growing family, and obstructions to particular determinant approaches to the individual value β(4). They are accompanied by LaTeX sources, computational checks and review records. None of the papers identifies β(4) as irrational.
+The earlier papers below give explicit counts of irrational even beta values in initial segments and shifted intervals, a quantitative linear-independence bound for the growing family, and obstructions to particular determinant approaches to the individual value β(4). They are accompanied by LaTeX sources, computational checks and review records. Those arguments leave the irrationality of β(4) open.
 
 ## Papers
 

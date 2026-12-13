@@ -1,0 +1,508 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,hmargin=1.02in,top=.87in,bottom=.92in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{174E83}
+\usepackage[colorlinks,allcolors=linkblue,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={Even Dirichlet beta values and odd zeta values from paths between -1 and i},pdfauthor={twinheterodox}}
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\qb}{\overline{\Q}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Ga}{\mathbb G_a}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\trdeg}{trdeg}
+\newcommand{\oai}[2]{\href{https://github.com/openai/math/blob/main/preprints/#1-December-11-2026/paper.pdf}{\emph{#2}}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{\LARGE\bfseries Even Dirichlet beta values and odd zeta values\\[2pt] from paths between \(\boldsymbol{-1}\) and \(\boldsymbol{i}\)}
+\author{twinheterodox\\[-1pt]\small Prepared with Codex}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Goel used his general theorem on periods of mixed Tate motives to prove
+the joint algebraic independence of \(\pi\), \(\log 2\), the even Dirichlet
+beta values \(\beta(2),\beta(4),\ldots\) and the odd zeta values
+\(\zeta(3),\zeta(5),\ldots\). We give a different proof for this family
+using paths from \(-1\) to \(i\), OpenAI's period orbit bound and the
+comparison results stated below. With OpenAI's approximation theorem
+for curve periods, we also prove that every nonconstant rational function
+of these numbers with real algebraic coefficients has irrationality
+exponent two. For Catalan's constant we obtain this exponent without
+the period orbit bound.
+\end{abstract}
+
+\section{Two values in one difference}
+
+Goel~\cite[Theorem~1.1]{GoelL} proved that \(\pi\), \(\log 2\), the even Dirichlet beta values and the
+odd zeta values are jointly algebraically independent. Our aim is to give
+a different proof in which every value comes from paths between just
+two ordinary points, \(-1\) and \(i\).
+
+Why these endpoints? Consider Catalan's constant \(G=\beta(2)=1-1/3^2+1/5^2-\cdots\)
+and Ap\'ery's constant \(\zeta(3)=1+1/2^3+1/3^3+\cdots\).
+Write \(\Li_k(z)=\sum_{n\ge1}z^n/n^k\) for the polylogarithm.
+The difference \(D_k=\Li_k(i)-\Li_k(-1)\) gives us both constants.
+\[
+ D_2=\frac{\pi^2}{16}+iG,\qquad
+ D_3=\frac{21}{32}\zeta(3)+i\frac{\pi^3}{32}.
+\]
+Here \(\beta(k)=\sum_{n\ge0}(-1)^n/(2n+1)^k\) and
+\(\zeta(k)=\sum_{n\ge1}n^{-k}\) for integers \(k\ge2\).
+The pattern continues. At even indices the imaginary part of \(D_k\)
+is \(\beta(k)\). At odd indices the real part is a nonzero rational multiple of
+\(\zeta(k)\). In each case the other part is a rational multiple of \(\pi^k\).
+
+\begin{theorem}[Special case of Goel's Theorem~1.1]\label{thm:main}
+Assuming the inputs of Section~\ref{sec:inputs}, the numbers
+\[
+ \pi,\quad \log 2,\quad \beta(2),\quad\zeta(3),\quad
+ \beta(4),\quad\zeta(5),\quad\beta(6),\quad\ldots
+\]
+are algebraically independent over \(\qb\).
+\end{theorem}
+
+Thus no polynomial relation with algebraic coefficients connects
+any finite list of distinct entries. Goel's theorem covers all prime logarithms and noncritical primitive
+Dirichlet \(L\)-values. He deduces it from his theorem on periods of mixed
+Tate motives over number fields~\cite[Theorem~1.1 and Corollary~1.3]{Goel}.
+We retain his comparison results. The explicit paths from \(-1\) to \(i\)
+let us bypass his general theorem on generators~\cite[Theorem~1.2]{Goel}.
+
+We first express \(D_k\) as a rational combination of integrals.
+The difficulty is to isolate \(D_k\) in a two-dimensional space on
+which Galois acts. Already for \(G\), a length-one integral we want
+to discard can contribute to the length-two integral we need.
+
+Section~\ref{sec:mu} compares rational approximations to \(G\) and to
+\(G/\zeta(3)\). Both have irrationality exponent two under the stated
+hypotheses. Only the second deduction uses Theorem~\ref{thm:main}.
+
+\section{Removing the winding terms}\label{sec:paths}
+
+Work on the complex line with \(0\) and \(1\) removed. Put
+\[
+ a=\frac{dz}{z},\qquad b=\frac{dz}{1-z},\qquad T=2\pi i .
+\]
+For \(m\in\Z\), let \(\gamma_m\) run from \(-1\) to \(-1/2\) along the real axis,
+turn through angle \(2\pi(m-1/4)\) on the circle of radius \(1/2\),
+then run from \(i/2\) to \(i\) along the imaginary axis. Thus
+\(\Delta_m=\int_{\gamma_m}a=T(m-1/4)\).
+The first path \(\gamma_0\) turns clockwise by a quarter turn.
+The path \(\gamma_1\) goes the other way by three quarters of a turn.
+
+For a word in \(a,b\) we integrate its rightmost letter first.
+For example, \(C_2(\gamma)=\int_\gamma ab\) integrates \(b\) up to
+the moving point \(z\), then integrates the result against \(a\).
+The inner integral equals \(\Li_1(z)-\Li_1(-1)\), where
+\(\Li_1(z)=-\log(1-z)\). Hence
+\[
+ C_2(\gamma_m)=D_2-\Li_1(-1)\Delta_m,\qquad
+ \tfrac34 C_2(\gamma_0)+\tfrac14 C_2(\gamma_1)=D_2 .
+\]
+The same two paths cancel the integral of \(a\). They leave
+\[
+ \tfrac34\int_{\gamma_0}aa+\tfrac14\int_{\gamma_1}aa
+ =\tfrac34\,\frac{\Delta_0^2}{2}+\tfrac14\,\frac{\Delta_1^2}{2}
+ =\frac{3T^2}{32}.
+\]
+Why can we leave this term in place? In Section~\ref{sec:quotient}
+we keep words of length at most two. Appending \(b\) to \(a\) gives
+\(ab\), but appending it to \(aa\) gives a word of length three,
+which disappears. In general we need to cancel only the pure powers
+of \(a\) of length less than \(k\).
+
+\begin{lemma}\label{lem:winding}
+For each \(k\ge1\) there is a rational linear combination \(\Gamma_k\)
+of \(\gamma_0,\ldots,\gamma_{k-1}\) with coefficients summing to one such that
+\[
+ \int_{\Gamma_k}a^j=0\quad(1\le j<k),\qquad
+ \int_{\Gamma_k} a^{k-1}b=D_k .
+\]
+\end{lemma}
+
+\begin{proof}
+Use the principal polylogarithms on the plane cut along \([1,\infty)\).
+All the paths stay in this domain. Successive integration gives
+\begin{equation}\label{eq:winding}
+ C_k(\gamma_m):=\int_{\gamma_m}a^{k-1}b
+   =\Li_k(i)-\sum_{j=1}^k \Li_j(-1)\frac{\Delta_m^{k-j}}{(k-j)!}.
+\end{equation}
+Indeed, replace the endpoint \(i\) by \(z\) and \(\Delta_m\) by the running
+integral of \(a\). The right side vanishes at the starting point. Its
+differential is \(b\) for \(k=1\), and for \(k>1\) it is the preceding
+expression times \(a\).
+
+In~\eqref{eq:winding}, \(C_k(\gamma_m)\) is a polynomial in \(m\)
+of degree at most \(k-1\) whose value at \(m=1/4\) is \(D_k\).
+For \(1\le j<k\) the polynomial
+\(\int_{\gamma_m}a^j=\Delta_m^j/j!\) vanishes there.
+Lagrange interpolation at \(1/4\) gives
+\[
+ \Gamma_k=\sum_{m=0}^{k-1}
+ \left(\prod_{\substack{0\le h<k\\h\ne m}}\frac{1/4-h}{m-h}\right)\gamma_m .
+\]
+The coefficients sum to one by interpolation of the constant polynomial.
+\end{proof}
+
+Here \(\Gamma_1=\gamma_0\) and
+\(\Gamma_2=\tfrac34\gamma_0+\tfrac14\gamma_1\).
+These moment conditions require at least \(k\) distinct windings, since they
+reproduce evaluation at \(1/4\) for every polynomial of degree below \(k\).
+For fewer windings \(m\), the polynomial \(\prod_m(t-m)\) would have
+degree below \(k\), vanish at every chosen winding and be nonzero at \(1/4\).
+
+\newpage
+\section{The two inputs for independence}\label{sec:inputs}
+
+We recall what connects the integrals with algebraic independence.
+From now on the curve is \(X=\A^1_F\setminus\{0,1\}\), with
+\(F=\Q(i)\) and its indicated complex embedding. We use rational
+mixed Tate motives over \(F\) in the sense of Deligne and
+Goncharov~\cite[\S\S1--5]{DG}. We describe the required structures
+to fix conventions.
+
+A Tate line \(\Q(k)\) has comparison period \(T^k\) from Betti to
+de Rham coordinates and Galois action by the \(k\)-th power of the
+cyclotomic character at the prime two. Call \(k\) its Tate index.
+A mixed Tate object has a filtration whose graded pieces are sums
+of such lines. In the canonical graded rational fiber the motivic group
+acts by a grading torus and a unipotent group \(U\) acting trivially
+on each graded piece. A subspace stable under both defines a subobject.
+The grading gives the de Rham splitting after extending scalars to \(F\).
+A rational splitting on the Betti side can differ from it.
+The discrepancy supplies the numbers \(D_k\).
+
+\paragraph{1. Comparison at ordinary endpoints.}
+We use the following results on the path from \(x=-1\) to \(y=i\).
+The path homology truncated at length \(k\) is a mixed Tate object.
+Its Betti vectors include the images of ordinary paths. In the graded
+fiber the coordinates are indexed by words in \(a,b\) of length at most \(k\),
+including the empty word \(1\). A word of length \(j\) has Tate index
+\(j\). Under Betti to de Rham comparison a path has empty coordinate
+one and the other coordinates are Chen's iterated integrals
+\cite[\S\S3.11--3.13, 4, 5]{DG}. We use the same letters for forms
+and the dual generators of the word algebra, with \(b=-d\log(1-z)\).
+
+We need this object and its subquotients to have compatible Betti,
+algebraic de Rham and arithmetic \(2\)-adic realizations in the sense of
+\cite[\S8.1]{Mon}. At level four
+Deligne~\cite[Corollary~4.12]{Del} used paths from a tangent at zero
+to \(i\) to generate the mixed Tate category over \(\Z[i,1/2]\).
+Here both endpoints lie in \(X(F)\). The advantage is
+that Beilinson's construction gives the path cohomology as
+\(H^k(X^k,B)\), with \(B\) the union of the faces
+\[
+ t_1=x,\quad t_2=t_1,\quad\ldots,\quad t_k=t_{k-1},\quad t_k=y .
+\]
+The faces have no common point since \(x\ne y\). Each proper subset imposes
+independent equations, since at least one link in the chain is missing.
+This gives a normal crossings divisor. To obtain a smooth variety,
+write \(f_j\) for the \(k+1\) successive differences and impose
+\(u_jv_j=f_j\) for each \(j\). The resulting smooth affine variety \(Z\)
+realizes \(H^k(X^k,B)\) as a summand of \(H^{2k+1}(Z)(k+1)\).
+
+Here we invoke Goel~\cite[Proposition~3.1 and Lemma~3.2]{Goel},
+extending the construction in~\cite[Proposition~3.2 and Lemma~3.3]{Odd}.
+The comparison on the diagram of faces before taking its total complex
+uses~\cite[Lemma~3.1]{Odd}. The dual, path homology, is allowed too.
+For a rank \(d\) object its dual is the tensor product of its
+\((d-1)\)-st exterior power with the inverse determinant, and the
+determinant here is Tate. The motivic subquotients below give
+corresponding subquotients in the three realizations. We also use the
+integral extension comparison of~\cite[Lemma~3.1]{Odd} and the
+degree-one injectivity of~\cite[Lemma~4.3]{Goel} for Tate indices
+\(k\ge2\) over \(F\). We describe the latter step in
+Section~\ref{sec:dyadic}.
+
+\paragraph{2. The period orbit bound.}
+For such a compatibly presented system \(V\) over a number field,
+let \(P_V\) be its comparison matrix in rational Betti and algebraic
+de Rham bases. Let \(H\) be the Zariski closure of the arithmetic
+\(2\)-adic Galois image on \(V\). We use OpenAI's bound
+\cite[Theorem~7.3]{Mon}
+\begin{equation}\label{eq:orbit}
+  \trdeg_{\qb}\qb(P_V)\ \ge\ \dim H^\circ .
+\end{equation}
+Here \(H^\circ\) is the identity component and \(\qb(P_V)\) is generated
+by the matrix entries. OpenAI's \href{https://github.com/openai/math/blob/main/lean/docs/382.md#scope}{published Lean Comparator statements}
+of December~12 include the approximation theorem used in
+Section~\ref{sec:mu}. The general period orbit bound~\eqref{eq:orbit} lies outside their scope.
+
+\newpage
+\section{Isolating one integral}\label{sec:quotient}
+
+\begin{lemma}\label{lem:extension}
+For each \(k\ge1\) the path homology has a subquotient
+\[
+ 0\longrightarrow\Q(k)\longrightarrow E_k\longrightarrow\Q(0)
+   \longrightarrow0
+\]
+with Betti to de Rham comparison matrix
+\(\left(\begin{smallmatrix}1&0\\D_k&T^k\end{smallmatrix}\right)\).
+\end{lemma}
+
+\begin{proof}
+We want to keep the empty word and \(a^{k-1}b\).
+At \(k=2\) the list is \(1,a,b,aa,ab,ba,bb\). Since the action can
+add an \(ab\)-component to \(a\), we first restrict to vectors with
+zero \(a\)-coordinate. We will see that \(aa\) spans a stable line,
+so we can then divide out the span of \(aa,b,ba,bb\).
+
+Here is the action in all lengths. Use the unit tangent at zero
+as an auxiliary basepoint and let \(p_z\) be the canonical graded
+path from it to \(z\). In the truncated noncommutative word algebra
+write a path from \(x\) to \(y\) as \(p_y w p_x^{-1}\), with composition
+read from right to left. For \(u\in U\), write \(u(p_z)=p_zr_z\)
+and let \(u_0\) act on the loops at the auxiliary basepoint. Thus
+\begin{equation}\label{eq:action}
+           w\longmapsto r_y u_0(w) r_x^{-1}.
+\end{equation}
+Let \(J\) be the two-sided ideal generated by \(b\). We claim
+\[
+ r_x,r_y\equiv1\pmod J,\qquad
+ u_0(a)=a,\qquad u_0(b)\equiv b\pmod{J^2}.
+\]
+Filling in the puncture at \(1\) kills \(b\) and leaves the Kummer
+path on \(\Gm\) for \(z\). Both endpoints are roots of unity, so
+these Kummer classes vanish with rational coefficients. On \(\Gm\)
+each \(r_z\) reduces to a group element \(\exp(ca)\), determined by its
+degree-one Kummer coordinate \(c\). Thus \(c=0\) removes every positive
+power of \(a\). This argument applies to a group element, whereas the
+linear combinations in Lemma~\ref{lem:winding} require interpolation.
+The loop at zero is fixed by \(U\). The loop generator at one is
+conjugated by the change of the path to the tangent at one.
+After filling in \(1\), that path has Kummer parameter \(1\),
+so its change also equals \(1\) modulo \(J\).
+Conjugating \(b\) therefore changes it by an element of \(J^2\).
+These are the inertia and path formulas of Deligne and Goncharov
+\cite[\S\S5.2--5.4, (5.11.1)--(5.11.5), Proposition~6.6]{DG},
+applied to the punctures \(0,1\) and extended to \(F\).
+
+In~\eqref{eq:action}, \(a^k\) is fixed by \(U\). Indeed, any nonconstant
+term of either multiplier would give length greater than \(k\).
+Thus \(\Q a^k\) is a Tate line and
+\[
+ W=\Q 1\oplus J\oplus\Q a^k
+\]
+is stable, since \(1\) maps into \(1+J\). On \(J/J^2\) the action of
+\(U\) is trivial. Hence the span of all words in \(J\) except
+\(a^{k-1}b\) is stable, as it contains \(J^2\). Divide \(W\) by this
+span and by \(\Q a^k\). All these subspaces are graded. The surviving word
+\(a^{k-1}b\) spans a subobject \(\Q(k)\) with quotient \(\Q(0)\).
+
+Lemma~\ref{lem:winding} puts the comparison image of the rational Betti
+vector \(\Gamma_k\) in \(W\otimes\C\), since the only excluded words
+are \(a,\ldots,a^{k-1}\). Comparison respects the subobject, so the vector
+lies in its Betti realization. Its image in the quotient has coordinates
+\((1,D_k)\). The Tate generator for \(a^{k-1}b\) gives \((0,T^k)\),
+with the sign fixed by our choice of \(b\).
+\end{proof}
+
+\section{Why each index contributes one dimension}\label{sec:dyadic}
+
+\paragraph{The part that prevents splitting.}
+If \(E_k\) split, a motivic section of \(\Q(0)\) would have graded
+coordinate \((1,0)\). The rational Betti lift used in
+Lemma~\ref{lem:extension} could differ from this section only by
+a rational multiple of the Tate generator. Thus a splitting requires
+\(D_k\in T^k\Q\).
+
+At index one,
+\[
+ D_1=\log\frac{2}{1-i}=\tfrac12\log 2+\tfrac{\pi i}{4}.
+\]
+For \(k\ge2\), the odd terms of \(\Li_k(i)\) give \(i\beta(k)\)
+and the even terms give \(2^{-k}\Li_k(-1)\). Hence
+\begin{equation}\label{eq:parity}
+ D_k=(1-2^{-k})(1-2^{1-k})\zeta(k)+i\beta(k).
+\end{equation}
+For even \(k\), \(T^k\Q\) is real and \(\beta(k)>0\) by the alternating
+series. For odd \(k\), \(T^k\Q\) is imaginary and the real part of
+\(D_k\) is positive, including at \(k=1\). Thus every extension is
+nonsplit. Furthermore, Euler's evaluations of \(\zeta(2n)\) and
+\(\beta(2n+1)\) show that the other component in~\eqref{eq:parity}
+belongs to \(T^k\Q\). We shall use this last observation to count
+the entries in the comparison field.
+
+\paragraph{Passing to the prime two.}
+Equation~\eqref{eq:orbit} concerns an arithmetic group. We therefore
+need to know that the extensions remain nonsplit as \(2\)-adic Galois
+representations. For \(k=1\) the form \(b=d\log(1/(1-z))\)
+identifies the extension with the Kummer extension for
+\((1-x)/(1-y)=1+i\). Its valuation at \(1+i\) in \(F=\Q(i)\) is one.
+If the rational \(2\)-adic class were zero, some fixed power \(2^s\)
+would kill the integral class. Kummer theory modulo \(2^h\)
+would then make \((1+i)^{2^s}\) a \(2^h\)-th power in \(F\) for
+every \(h\), impossible for \(h>s\).
+
+For \(k\ge2\) we apply Goel's injectivity lemma~\cite[Lemma~4.3]{Goel}
+with \(F(i)=F\). Here is why the integral comparison matters.
+Clear denominators in the nonzero extension class to obtain an element
+\(c\) of infinite order in \(M=H^1_{\rm mot}(F,\Z(k))\).
+In this totally imaginary field \(M\) is finitely generated as in
+the proof of that lemma, using the Friedlander--Suslin spectral
+sequence~\cite[Theorem~13.6]{FS}. The coefficient sequence and the
+Beilinson--Lichtenbaum comparison~\cite[Theorem~6.17]{V} give
+\[
+ M/2^h M\ \hookrightarrow\
+ H^1_{\rm mot}(F,\Z/2^h(k))\ \simeq\ H^1(F,\Z/2^h(k)).
+\]
+By~\cite[Lemma~3.1]{Odd} the images of \(c\) under these maps are
+the reductions of its integral realization. A rational splitting would, after clearing one
+fixed denominator, put \(2^s c\) in \(2^hM\) for every \(h\).
+Projection to the free part of \(M\) rules this out.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We specialize the density argument in~\cite[\S4]{Odd} and
+\cite[\S4]{Goel} to a direct sum of extensions of distinct indices
+(cf.~\cite[(A.13.1)]{DG}). Choose a finite set \(S\) of \(r\) positive
+indices. Apply the period
+orbit bound to
+\[
+                 V=\Q(1)\oplus\bigoplus_{k\in S} E_k .
+\]
+The first summand records the cyclotomic character \(t\). Its image is
+infinite, so the algebraic group \(H\) projects onto \(\Gm\).
+In bases respecting the extensions, the remaining blocks have the form
+\[
+             \begin{pmatrix}1&0\\v_k&t^k\end{pmatrix}.
+\]
+The kernel \(N\) of the projection is a closed subgroup of
+\(\Ga^r\), hence a vector subspace in characteristic zero.
+Conjugation by any lift of \(t\) multiplies coordinate \(k\) by \(t^k\).
+
+This is where one extension per index suffices. The characters
+\(t^k\) are distinct, so \(N\) is a sum of coordinate lines.
+Indeed, take a \(t\) for which the eigenvalues are distinct and
+interpolate in this diagonal operator to project onto each line.
+If a coordinate were absent, \(H\) would act on the corresponding
+extension through the torus alone. Representations of a split torus
+are direct sums of character spaces. This would split that extension
+at two, a contradiction. Thus \(\dim H^\circ=r+1\).
+
+Set \(u_1=\log 2\), \(u_k=\beta(k)\) for even \(k\) and
+\(u_k=\zeta(k)\) for odd \(k\ge3\).
+Lemma~\ref{lem:extension} and~\eqref{eq:parity} give
+\[
+ \qb(P_V)=\qb(T,D_k:k\in S)=\qb(\pi,u_k:k\in S).
+\]
+By~\eqref{eq:orbit} its transcendence degree is at least \(r+1\).
+There are just \(r+1\) generators on the right, proving the claim.
+\end{proof}
+
+\newpage
+\section{Irrationality exponents}\label{sec:mu}
+
+For irrational real \(\xi\), let \(\mu(\xi)\) be the supremum of \(w\)
+such that \(|\xi-p/q|<q^{-w}\) for infinitely many rationals \(p/q\)
+with \(q>0\). Litsey~\cite[Theorem~1.1]{Litsey} proved \(\mu(G)\le238.9791\).
+
+\begin{theorem}\label{thm:mu}
+Assume OpenAI's irrationality theorem for \(G\)~\cite[Theorem~1.1]{Cat}
+and its approximation theorem for real curve periods~\cite{Approx}.
+Then \(\mu(G)=2\).
+\end{theorem}
+
+\begin{proof}
+Let \(\mathcal P\) be the field generated over \(\qb\) by iterated integrals
+of regular forms on smooth affine curves over \(\qb\) along piecewise
+\(C^1\) paths with algebraic endpoints. The approximation theorem gives
+exponent two for every irrational real element of \(\mathcal P\).
+
+On our curve both forms have the required shape \(f\,dg\), and the
+paths of Section~\ref{sec:paths} qualify. Thus \(\int_{\gamma_0}a=-i\pi/2\)
+and the two-path formula for \(D_2\) put \(\pi,D_2\) in \(\mathcal P\).
+Hence \(G=(D_2-\pi^2/16)/i\) belongs to \(\mathcal P\) and is irrational
+by hypothesis.
+\end{proof}
+
+For \(G/\zeta(3)\), Theorem~\ref{thm:main} rules out a rational relation between \(G\) and \(\zeta(3)\).
+
+\begin{theorem}\label{thm:rational}
+Assume the inputs of Theorem~\ref{thm:main} and the curve-period
+approximation theorem~\cite{Approx}. Let \(\boldsymbol\xi\) be any finite
+tuple of distinct entries in Theorem~\ref{thm:main}. For every nonconstant
+rational function \(R\) in these variables with real algebraic coefficients,
+\(R(\boldsymbol\xi)\) is defined and transcendental, and
+\(\mu(R(\boldsymbol\xi))=2\).
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:winding} gives \(D_k\in\mathcal P\) for every \(k\).
+The formula for \(D_1\) gives \(\log 2\). In~\eqref{eq:parity},
+subtract the known multiple of \(T^k\) and divide by the remaining
+nonzero algebraic factor. Thus every entry belongs to \(\mathcal P\).
+
+Write \(R=A/B\). Theorem~\ref{thm:main} gives \(B(\boldsymbol\xi)\ne0\).
+If the value were algebraic, say \(\alpha\), then \(A-\alpha B\)
+would be a nonzero polynomial vanishing at \(\boldsymbol\xi\).
+Hence the value is transcendental. It is real and lies in \(\mathcal P\),
+so the approximation theorem applies.
+\end{proof}
+
+\begingroup
+\small
+\paragraph{Verification.}
+An independent AI reviewer checked the mathematics and exposition of the December~13
+draft using \(k+1\) paths and found no gap assuming the cited theorems. That review
+predates the \(k\)-path simplification and Theorem~\ref{thm:rational}.
+\begin{thebibliography}{10}
+\setlength{\itemsep}{1.4pt}\setlength{\parsep}{0pt}
+\bibitem{Del} P.~Deligne,
+\href{https://doi.org/10.1007/s10240-010-0027-6}{\emph{Le groupe fondamental unipotent motivique de \(\Gm-\mu_N\), pour \(N=2,3,4,6\) ou \(8\)}},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{112} (2010), 101--141.
+
+\bibitem{DG} P.~Deligne and A.~B.~Goncharov,
+\href{https://www.numdam.org/item/ASENS_2005_4_38_1_1_0/}{\emph{Groupes fondamentaux motiviques de Tate mixte}},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{38} (2005), 1--56.
+Numbering follows \href{https://arxiv.org/abs/math/0302267v2}{arXiv:math/0302267v2}.
+
+\bibitem{FS} E.~M.~Friedlander and A.~Suslin,
+\href{https://www.numdam.org/item/ASENS_2002_4_35_6_773_0/}{\emph{The spectral sequence relating algebraic \(K\)-theory to motivic cohomology}},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{35} (2002), 773--875.
+
+\bibitem{GoelL} D.~Goel,
+\href{https://github.com/david44hello/paper_catalans-constant-and-its-cousins-are-transcendental}{\emph{Catalan's constant and its cousins are transcendental}},
+v1.03, December 13, 2026.
+
+\bibitem{Goel} D.~Goel,
+\href{https://doi.org/10.5281/zenodo.25141986}{\emph{Grothendieck's (1966) period conjecture holds for mixed Tate motives over every number field}},
+\href{https://github.com/david44hello/paper_grothendieck-period-conjecture-mixed-tate-motives}{v1.04}, December 12, 2026.
+
+\bibitem{Litsey} S.~Litsey,
+\href{https://hexagonmath.org/2612.01200v1}{\emph{An irrationality measure for Catalan's constant below 239}},
+Hexagon 2612.01200v1 (2026).
+
+\bibitem{Cat} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Catalans-constant-is-irrational-September-24-2026/paper.pdf}{\emph{Catalan's constant is irrational}},
+September 24, 2026.
+
+\bibitem{Odd} OpenAI,
+\oai{Algebraic-independence-of-odd-zeta-values}{Algebraic independence of odd zeta values},
+released December 12, 2026.
+
+\bibitem{Mon} OpenAI,
+\oai{Monodromy-and-algebraic-relations-among-periods}{Monodromy and algebraic relations among periods},
+released December 12, 2026.
+
+\bibitem{Approx} OpenAI,
+\href{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean}{\emph{Approximation and subspace theorems for curve periods}},
+Lean source, \texttt{curvePeriodField} and \texttt{irrationality\_exponent},
+\href{https://github.com/openai/math/blob/main/lean/docs/382.md}{family 382}, December 12, 2026.
+
+\bibitem{V} V.~Voevodsky,
+\href{https://arxiv.org/abs/0805.4430}{\emph{On motivic cohomology with \(\Z/l\)-coefficients}},
+Ann. of Math. (2) \textbf{174} (2011), 401--438.
+\end{thebibliography}
+\endgroup
+\end{document}
