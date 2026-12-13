@@ -1,0 +1,107 @@
+version: v0.4
+project:
+  name: One of β(6), β(8), …, β(38) is irrational
+  description: At least one of the seventeen alternating series for β(2j), with 3 ≤ j ≤ 19, has
+    irrational sum. A determinant of fourth derivatives yields the contradiction. The larger interval
+    through β(54) follows by inclusion.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+  - 11M06
+sources:
+- title: One of β(6), β(8), …, β(38) is irrational
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.01145v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: One of β(4), β(6), …, β(22) is irrational
+  authors:
+  - Shawn Krisman
+  id: https://hexagonmath.org/2612.00909v1
+  type: paper
+  relationship: background
+  note: The determinant, Pearson relations, and arithmetic and contour estimates are adapted to
+    a new profile and four differentiations.
+- title: The irrationality of ζ(5) and finite windows of odd zeta values
+  authors:
+  - Morley Davidson
+  id: https://arxiv.org/abs/2612.06858v1
+  type: paper
+  relationship: background
+  note: Determinant method and truncated Hankel rank arguments, through the work of Krisman.
+related_formalizations:
+- id: https://github.com/telaviv/beta-4-22-irrationality/tree/1874ccafc11f561d9c10bc7485f58b0a2b97e571
+  relationship: adapts
+  note: Adapted the determinant proof and the certificate checkers for the new interval. The seed,
+    fourth derivative, constants and certificates have changed.
+- id: https://github.com/telaviv/beta-irrationality/tree/e8702ef61211e3441965913768efef7a2c692a56
+  relationship: adapts
+  note: Ported the contour and interval arithmetic library files in Beta38/Library.
+- id: https://github.com/twinheterodox/dirichlet-series/tree/a4c83914d801c6696178809f596d3c3563ab8dd8/krisman-beta/lean
+  relationship: builds-on
+  note: Imports the beta series, arithmetic lemmas and prime number theorem estimates from the shared
+    Lean 4.36 port.
+- id: https://github.com/telaviv/beta-irrationality/tree/f8df497467901e09fa497553f00d8ffa4480a46d
+  relationship: builds-on
+  note: Upstream release for the shared krisman-beta library.
+status:
+  scope: Theorem 1 and the irrationality conclusion of the appendix. Both statements use the alternating
+    series directly. The second follows by interval inclusion.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Under human direction, Codex developed the arguments, manuscript and verification
+      code. An independent mathematical audit checked both arguments. See https://hexagonmath.org/2612.01145v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Codex adapted and developed the Lean proofs locally with Mathlib. Python and C++
+      generated candidate certificates. Lean checks all required inequalities by kernel reduction.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the
+    subsequent Lean formalization.
+fidelity:
+  divergences: The determinant argument uses the same 34-block profile. Lean checks the rank of
+    the 18 by 20 seed over characteristic zero by an integer right inverse up to scale. The finite
+    partitions for the arithmetic and analytic estimates differ from the paper. The weaker bounds
+    still give a strict gap. The proof of the interval through 54 uses inclusion. The independent
+    single-form construction in the appendix and the cited result for Catalan’s constant are outside
+    the formalization. Only the Challenge contains placeholders.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge imports only Mathlib and spells out
+    both series and ranges.
+alignment:
+  namespace: Beta38
+  statements:
+  - source: Theorem 1, one irrational even beta value from 6 through 38
+    lean: Beta38.interval38
+    module: Beta38Solution
+    status: proved
+  - source: Appendix, irrationality conclusion through 54 by inclusion
+    lean: Beta38.interval54
+    module: Beta38Solution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib. The proof adapts Shawn Krisman’s Lean
+  formalizations, including arguments based on Morley Davidson’s Lean supplement. See NOTICE for
+  credits and licenses.

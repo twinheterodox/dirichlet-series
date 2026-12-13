@@ -1,0 +1,21 @@
+module
+
+public import Beta38.Rank.SeedPoly
+
+@[expose] public section
+noncomputable section
+namespace Beta38.Rank.IN
+open Polynomial
+variable {K : Type*} [Field K] [CharZero K]
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 8192
+
+def vec0 : Fin 34 → ℤ :=
+  ![0, -257613860208915070, 257613860208915070, -185189141467657655, 112764422726400240, -60784627789220665, 29249756656118930, -12362917288788963, 4327217648924692, -997198096385285, -121168610804850, 343350155037965, -279127497704872, 169314412700403, -86323714852430, 38018485960705, -14286601131780, 4278166027295, -746783573950, -186471429345, 272879528320, -174351774095, 85083786702, -34976837173, 12491096060, -3909453475, 1070054210, -253640461, 51177304, -8560275, 1140030, -113265, 7452, -243]
+
+def spV0 : Fin 34 → K := fun j ↦ (vec0 j : K) / 2^(15+2*0)
+
+theorem seed_test_0 : testG 1 0 one34 (X ^ 0) = Fseed (spOf (K := K) spV0) :=
+  SeedPoly.test 0 vec0 (by unfold SeedPoly.check;decide +kernel)
+
+end Beta38.Rank.IN

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Beta38Challenge",
+  "solution_module": "Beta38Solution",
+  "theorem_names": [
+    "Beta38.interval38",
+    "Beta38.interval54"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
