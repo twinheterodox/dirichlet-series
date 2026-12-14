@@ -1,0 +1,22 @@
+name: Palomar preflight for beta intervals
+
+on:
+  push:
+    branches: [palomar-preflight-bintc-2def6ca]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/dirichlet-series
+      commit: 2def6cac2e7f88fea69e947cd719e2c51b154239
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: bintc2def6ca
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"beta-intervals/lean","comparator_config_path":"beta-intervals/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
