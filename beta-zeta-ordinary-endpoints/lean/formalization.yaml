@@ -46,7 +46,7 @@ sources:
     field
   authors:
   - D. Goel
-  id: https://github.com/david44hello/paper_grothendieck-period-conjecture-mixed-tate-motives
+  id: https://github.com/david44hello/paper_grothendieck-period-conjecture-mixed-tate-motives/tree/42441804f45e946a97a65ee99b875627787de905
   type: paper
   relationship: background
   note: Proposition 3.1 and Lemmas 3.2 and 4.3 underpin the assumed realization and transfer
@@ -54,11 +54,12 @@ sources:
 - title: Catalan’s constant and its cousins are transcendental
   authors:
   - D. Goel
-  id: https://github.com/david44hello/paper_catalans-constant-and-its-cousins-are-transcendental
+  id: https://github.com/david44hello/paper_catalans-constant-and-its-cousins-are-transcendental/tree/73dd4b5b8b8bcb23f376cc7734620edf36652f63
   type: paper
-  relationship: background
-  note: Theorem 1.1 contains the independence result. The proof here uses the ordinary endpoints
-    of the Hexagon paper.
+  relationship: other
+  note: Theorem 1.1 already proves the independence result. Ordinary.independent gives an alternative
+    derivation of the specified special case using ordinary endpoints under the SectionThree
+    hypotheses. It does not verify the upstream motivic inputs.
 - title: The spectral sequence relating algebraic K-theory to motivic cohomology
   authors:
   - E. M. Friedlander
@@ -94,19 +95,23 @@ sources:
   - OpenAI
   id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Catalans-constant-is-irrational-September-24-2026
   type: paper
-  relationship: background
-  note: Theorem 1.1 is the irrationality assumption for the Catalan target.
-- title: Sharp approximation of real curve periods
+  relationship: other
+  note: Theorem 1.1 supplies the irrationality of β(2) required as an explicit hypothesis of
+    Ordinary.catalan.
+- title: Approximation and subspace theorems for curve periods
   authors:
   - OpenAI
-  id: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/CurvePeriodApproximation.lean
-  type: paper
-  relationship: background
-  note: Source of the definition of the field of curve periods and the exponent hypothesis.
+  id: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean
+  type: webpage
+  relationship: other
+  note: This is the cited mathematical input for the sharp approximation of real curve periods.
+    The Lean targets assume Approximation. The separate Comparator statement is listed in related_formalizations.
 status:
-  scope: Theorems 1, 4 and 5 conditional on the specified inputs, the ratio G/zeta(3), and seven
-    unconditional results on the winding average, node bound, coefficient quotient, parity,
-    rational Tate multiples, field equality and curve-period membership.
+  scope: Four of eleven targets are conditional. Ordinary.independent assumes SectionThree.
+    Ordinary.rational and Ordinary.ratio require both SectionThree and Approximation. Ordinary.catalan
+    assumes irrationality of β(2) and Approximation. The seven unconditional targets cover the
+    winding average, node bound, coefficient quotient, parity, rational Tate multiples, field
+    equality and curve-period membership.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -119,16 +124,21 @@ automation:
     framework: OpenAI Codex
     models:
     - GPT-6.2-Astra max
-    tool_setup: Codex participated in the original mathematical work and manuscript preparation.
-      See https://hexagonmath.org/2612.01661v1#provenance
+    tool_setup: Under human direction Codex developed the alternative argument, manuscript and
+      verification code and incorporated the review suggestions. See https://hexagonmath.org/2612.01661v1
+  - method: other
+    models: []
+    tool_setup: An independent AI reviewer checked the December 13 draft using k + 1 paths under
+      its cited inputs and reproduced the finite checks. The reduction to k paths and Theorem
+      5 came later and received local checks. https://github.com/twinheterodox/dirichlet-series/blob/650f263067db404c08e2db32cda9afde1951de12/beta-zeta-ordinary-endpoints/paper/beta-zeta-ordinary-endpoints.tex#L455-L458
   - method: agent
     models: []
     framework: OpenAI Codex
     tool_setup: Codex developed the Lean proof locally with Mathlib and the pinned Comparator
       layout. The external inputs are theorem hypotheses.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers
-    the subsequent Lean formalization.
+  notes: The first two entries describe the original mathematics and manuscript review. The
+    final entry describes the later Lean formalization.
 fidelity:
   divergences: For index k = n + 1 the proof uses smooth representatives with the specified
     windings, checked directly. Lemma 3 is verified at the level of projected word coefficients.
