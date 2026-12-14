@@ -30,9 +30,10 @@ sources:
   - Shawn Krisman
   id: https://hexagonmath.org/2612.00909v1
   type: paper
-  relationship: background
-  note: The determinant, Pearson relations, and arithmetic and contour estimates are adapted to
-    a new profile and four differentiations.
+  relationship: adapts
+  note: Krisman’s interval starts at β(4) and ends at β(22). The new theorem changes the interval
+    to β(6) through β(38) by adapting the determinant, Pearson relations and estimates to a
+    different profile and four differentiations. Neither interval contains the other.
 - title: The irrationality of ζ(5) and finite windows of odd zeta values
   authors:
   - Morley Davidson
@@ -40,6 +41,31 @@ sources:
   type: paper
   relationship: background
   note: Determinant method and truncated Hankel rank arguments, through the work of Krisman.
+- title: Two shorter intervals of even Dirichlet beta values
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.00601v1
+  type: paper
+  relationship: adapts
+  note: For the interval beginning at β(6), the upper endpoint decreases from 66 to 38. The
+    other interval beginning at β(8) is a separate result.
+- title: Uniform intervals for irrational even beta values
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.00605v1
+  type: paper
+  relationship: background
+  note: The introductory comparison also cites the uniform interval result for the previous
+    bound at starting index 6.
+- title: Algebraic boundaries among typical ranks for real binary forms of arbitrary degree
+  authors:
+  - M. C. Brambilla
+  - G. Staglianò
+  id: https://doi.org/10.1007/s10208-020-09474-9
+  type: paper
+  relationship: background
+  note: Proposition 1.7 supplies the apolar-ideal input to the truncated Hankel rank argument
+    via Davidson’s Lemma 2.9. Lean checks the seed rank directly.
 related_formalizations:
 - id: https://github.com/telaviv/beta-4-22-irrationality/tree/1874ccafc11f561d9c10bc7485f58b0a2b97e571
   relationship: adapts
