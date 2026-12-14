@@ -24,14 +24,24 @@ sources:
   type: paper
   relationship: formalizes
   license: CC-BY-4.0
+- title: Irrational even beta values from powered hypergeometric kernels
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.00336v1
+  type: paper
+  relationship: adapts
+  note: Sections 2–4 give the powering and differentiation procedure and yield the
+    earlier upper endpoints 74 and 110. We apply that procedure to the order-31
+    kernel to obtain the upper endpoints 66 and 98.
 - title: At least one of β(4), β(6), …, β(32) is irrational
   authors:
   - twinheterodox
   id: https://hexagonmath.org/2611.00346v1
   type: paper
-  relationship: background
-  note: Supplies the powered criterion and the arithmetic estimate 8.39 for the shorter
-    intervals.
+  relationship: adapts
+  note: Supplies the order-31 kernel and the isolated-pole denominator estimate.
+    We show that the estimate survives powering. The Lean proof reuses the
+    fifteen-value formalization's arithmetic bound 8.39 for powers two and three.
 - title: One of β(4), β(6), …, β(36) is irrational
   authors:
   - Shawn Krisman
