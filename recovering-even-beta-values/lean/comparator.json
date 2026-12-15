@@ -1,0 +1,22 @@
+{
+  "challenge_module": "BetaRecoveryChallenge",
+  "solution_module": "BetaRecoverySolution",
+  "theorem_names": [
+    "BetaRecovery.first_rows",
+    "BetaRecovery.second_rows",
+    "BetaRecovery.shifted_coprime",
+    "BetaRecovery.invertible",
+    "BetaRecovery.inverse_affine",
+    "BetaRecovery.fifty",
+    "BetaRecovery.catalan",
+    "BetaRecovery.shifted_window",
+    "BetaRecovery.alternating_telescoping",
+    "BetaRecovery.odd_poles"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
