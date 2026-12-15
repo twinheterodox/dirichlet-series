@@ -3,7 +3,8 @@ project:
   name: Irrational values of Dirichlet series with periodic coefficients
   description: Uniform bounds for irrational values of Dirichlet series with rational
     periodic coefficients in both parities, a bound for the number of zeros and algebraic
-    linear independence in matching parity.
+    linear independence in matching parity. Includes prescribed support, counts of
+    distinct irrational values and simultaneous detection in rational subspaces.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -51,8 +52,9 @@ related_formalizations:
   note: The port of the Lindemann theorem supplies the transcendence step for matching
     parity.
 status:
-  scope: Theorem 1.1, all clauses, including the stronger bound on units. The Challenge
-    contains three statement templates with placeholders.
+  scope: Theorem 1.1, the prescribed-support corollary, the bounds on repeated
+    and distinct values at integer exponents and simultaneous detection for rational
+    subspaces. The separate Challenge contains eight statement templates.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -70,15 +72,18 @@ automation:
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+    tool_setup: Formalization with Lean, Mathlib and Comparator, including the
+      support refinement, the multiplicity bounds and simultaneous detection.
   spend_usd: not tracked
   notes: The first entry covers the mathematical work reported in the paper. The second
     covers the subsequent Lean formalization.
 fidelity:
   divergences: The zero bound applies to both parities together. The determinant argument
     cancels the grid endpoints by a linear constraint. A finite set of primes gives periodic
-    approximations to the totient cutoff. The support corollary and simultaneous projections
-    are outside the scope.
+    approximations to the totient cutoff. Lean proves the resulting coefficient agrees
+    with the formula in the paper. The multiplicity statements concern integer exponents.
+    For fixed coefficients the proof shows eventual injectivity across both parities.
+    The illustrative character examples have no separate targets.
 review:
   status: self-assessed
   notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
@@ -96,6 +101,26 @@ alignment:
     status: proved
   - source: Theorem 1.1, linear independence
     lean: PeriodicDirichlet.independent
+    module: PeriodicDirichletSolution
+    status: proved
+  - source: Corollary on prescribed support
+    lean: PeriodicDirichlet.support_count
+    module: PeriodicDirichletSolution
+    status: proved
+  - source: Simultaneous detection for all rational directions
+    lean: PeriodicDirichlet.simultaneous_detection
+    module: PeriodicDirichletSolution
+    status: proved
+  - source: Multiplicity of a value at integer exponents
+    lean: PeriodicDirichlet.few_repeats
+    module: PeriodicDirichletSolution
+    status: proved
+  - source: Uniform lower bound for distinct irrational values
+    lean: PeriodicDirichlet.uniform_distinct
+    module: PeriodicDirichletSolution
+    status: proved
+  - source: Bounded loss for a fixed profile
+    lean: PeriodicDirichlet.fixed_distinct
     module: PeriodicDirichletSolution
     status: proved
 acknowledgements: Prepared with Codex using Lean and Mathlib. The proof of the Lindemann

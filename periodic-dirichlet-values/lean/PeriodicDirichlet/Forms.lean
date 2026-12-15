@@ -17,6 +17,7 @@ def entry (f : ZMod D → ℚ) (q : ℕ) (c : Table n s) (l : ℕ) : ℝ :=
 def linearForm (f : ZMod D → ℚ) (q : ℕ) (c : Table n s) : ℝ :=
   (correction f q c:ℝ) + ∑ j, ((∑ i, scaled q c i j : ℚ) : ℝ) * L f (ord j)
 
+omit [NeZero D] in
 theorem entry_sum (H : Family Q U f) (hq : q ∈ Q) (c : Table n s) (l : ℕ) :
     entry f q c l = ∑ i, ∑ j, (scaled q c i j : ℝ) * seriesTerm f (ord j) (i.val*q+l) := by
   simp only [entry,value,Rat.cast_sum,mul_sum]

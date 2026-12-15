@@ -9,6 +9,7 @@ open AsymptoticBeta Finset
 
 variable {D q s δ : ℕ} [NeZero D] {f : ZMod D → ℚ} {Q U : Finset ℕ}
 
+omit [NeZero D] in
 theorem discrepancy_mem (H : Family Q U f) (hq : q ∈ Q) {j : ℕ}
     (hj : j+1 < q) (hne : discrepancy f δ (j+1) ≠ 0) :
     sample q j ∈ fractions U := by

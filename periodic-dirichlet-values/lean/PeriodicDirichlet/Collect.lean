@@ -11,6 +11,7 @@ open AsymptoticBeta Finset Filter
 open scoped Topology
 variable {D s q n δ : ℕ} [NeZero D] {f : ZMod D → ℚ} {Q U : Finset ℕ}
 
+omit [NeZero D] in
 theorem samples (H : Family Q U f) (hq : q ∈ Q) (g : ℚ → ℝ) :
     (∑ t ∈ fractions U, rowValue f q t * g t) + (f 0:ℝ) * g 1 =
       ∑ j ∈ range q, (f (j+1):ℝ) * g (sample q j) := by
@@ -35,6 +36,7 @@ theorem samples (H : Family Q U f) (hq : q ∈ Q) (g : ℚ → ℝ) :
   intro t _ h
   rw [ite_eq_right (Ne.symm h),zero_mul]
 
+omit [NeZero D] in
 theorem row_prefix (H : Family Q U f) (hq : q ∈ Q) (c : Table n s) (N : ℕ) :
     (∑ t ∈ fractions U, rowValue f q t * (∑ l ∈ range N, (value c (l+t):ℝ))) +
       (f 0:ℝ) * ∑ l ∈ range N, (value c (l+1):ℝ) =

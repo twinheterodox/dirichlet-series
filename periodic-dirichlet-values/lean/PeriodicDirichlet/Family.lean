@@ -16,6 +16,7 @@ structure Family (Q U : Finset ℕ) (f : ZMod D → ℚ) : Prop where
   large : ∀ b ∈ U, 1 < b
   cover : ∀ q ∈ Q, ∀ a : ℕ, 0 < a → a < q → f a ≠ 0 → (a:ℚ)/q ∈ fractions U
 
+omit [NeZero D] in
 theorem Family.pos (h : Family Q U f) (t : ℚ) (ht : t ∈ fractions U) :
     0 < t ∧ t < 1 := by
   obtain ⟨b,hb,ht⟩ := mem_biUnion.mp ht
@@ -27,6 +28,7 @@ theorem Family.pos (h : Family Q U f) (t : ℚ) (ht : t ∈ fractions U) :
     omega
   exact ⟨by positivity,(div_lt_one (by positivity)).mpr (by exact_mod_cast ha)⟩
 
+omit [NeZero D] in
 theorem Family.reflect (h : Family Q U f) (t : ℚ) (ht : t ∈ fractions U) :
     1-t ∈ fractions U := by
   have hp := (h.pos t ht).1
@@ -50,12 +52,15 @@ theorem sample_shift (hp : 0 < q) (i l : ℕ) :
   field_simp
   ring
 
+omit [NeZero D] in
 theorem Family.cast_zero (h : Family Q U f) (hq : q ∈ Q) : (q:ZMod D) = 0 :=
   (ZMod.natCast_eq_zero_iff ..).mpr (h.divides q hq)
 
+omit [NeZero D] in
 theorem Family.shift (h : Family Q U f) (hq : q ∈ Q) (i l : ℕ) :
     f (↑(i*q+l:ℕ)+1) = f (l+1) := by simp [h.cast_zero hq]
 
+omit [NeZero D] in
 theorem Family.decompose (h : Family Q U f) (hq : q ∈ Q) {l : ℕ} (hl : l < n*q)
     (hf : f (l+1) ≠ 0) :
     (∃ t ∈ fractions U, ∃ r < n, sample q l = (r:ℚ) + t) ∨

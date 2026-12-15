@@ -18,6 +18,7 @@ def gridTerm (U : Finset ℕ) (W : Coeffs Q f δ s) (k a b : ℕ) (i : Atom (fra
     ((realBasis k (2*k) a).eval (atom i) * (realBasis k (2*k) b).eval (atom i)) /
     (E (2*k) a * E (2*k) b)
 
+omit [NeZero D] in
 theorem plus_term (H : Family Q U f) (W : Coeffs Q f δ s)
     (hc : Expands (topPoly (fractions U) s (normalizingFactor U) (2*k) a b) c)
     (t : ↥(fractions U)) (l : ℕ) :
@@ -31,6 +32,7 @@ theorem plus_term (H : Family Q U f) (W : Coeffs Q f δ s)
     ite_eq_left (show (k:ℤ) ≤ (plus k (t,l)).2 by simp [plus]),show (plus k (t,l)).1 = t from rfl,sides]
   ring
 
+omit [NeZero D] in
 theorem minus_term (H : Family Q U f) (W : Coeffs Q f δ s)
     (hc : Expands (topPoly (fractions U) s (normalizingFactor U) (2*k) a b) c)
     (t : ↥(fractions U)) (l : ℕ) :

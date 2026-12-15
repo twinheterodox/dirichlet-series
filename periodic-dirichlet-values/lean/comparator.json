@@ -4,7 +4,12 @@
   "theorem_names": [
     "PeriodicDirichlet.irrational_count",
     "PeriodicDirichlet.few_zeros",
-    "PeriodicDirichlet.independent"
+    "PeriodicDirichlet.independent",
+    "PeriodicDirichlet.support_count",
+    "PeriodicDirichlet.simultaneous_detection",
+    "PeriodicDirichlet.few_repeats",
+    "PeriodicDirichlet.uniform_distinct",
+    "PeriodicDirichlet.fixed_distinct"
   ],
   "definition_names": [],
   "permitted_axioms": [

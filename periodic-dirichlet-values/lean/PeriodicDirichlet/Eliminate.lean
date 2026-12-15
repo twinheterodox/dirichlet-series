@@ -10,6 +10,7 @@ open AsymptoticBeta Finset BetaCommon
 
 variable {D s n δ : ℕ} [NeZero D] {f : ZMod D → ℚ} {Q U : Finset ℕ} {c : Table n s}
 
+omit [NeZero D] in
 theorem split_weighted (W : Coeffs Q f δ s) (c : Table n s) :
     ∑ i, (W.w i:ℝ)*linearForm f (W.x i) c =
     (∑ i, (W.w i:ℝ)*(correction f (W.x i) c:ℝ)) +
@@ -25,6 +26,7 @@ theorem split_weighted (W : Coeffs Q f δ s) (c : Table n s) :
   refine sum_congr rfl fun i _ ↦ ?_
   ring
 
+omit [NeZero D] in
 theorem eliminate (H : Family Q U f) (W : Coeffs Q f δ s)
     (hc : integralTable c) (hz : zeros (fractions U) c)
     (ho : ∀ j, ord j % 2 ≠ δ → ∑ i, c i j = 0)

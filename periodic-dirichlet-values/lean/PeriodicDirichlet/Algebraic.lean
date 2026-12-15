@@ -24,6 +24,7 @@ theorem coeff_mem (f : ZMod D → ℚ) (r : ZMod D) : coeff f r ∈ Qbar := by
   exact Qbar.mul_mem (Qbar.inv_mem (Qbar.natCast_mem _)) (Qbar.sum_mem fun i _ ↦
     Qbar.mul_mem (char_mem _) (by simp : (f i:ℂ) ∈ Qbar))
 
+omit [NeZero D] in
 theorem bernoulli_mem (j : ℕ) (r : ZMod D) :
     (bernoulliFun j (angle r) : ℂ) ∈ Qbar := by
   let x := (r.val:ℚ) / D

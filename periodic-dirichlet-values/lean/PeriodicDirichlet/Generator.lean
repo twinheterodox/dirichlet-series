@@ -17,6 +17,7 @@ variable {D : ℕ} [NeZero D] {f : ZMod D → ℚ} {t : ℝ}
 def profile (f : ZMod D → ℚ) : ℝ[X] :=
   ∑ i ∈ range D, monomial i (f (i+1) : ℝ)
 
+omit [NeZero D] in
 theorem profile_coeff (f : ZMod D → ℚ) (i : ℕ) :
     (profile f).coeff i = if i < D then (f (i+1) : ℝ) else 0 := by
   simp [profile,coeff_monomial,Finsupp.single_apply]

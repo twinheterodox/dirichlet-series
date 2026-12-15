@@ -37,6 +37,7 @@ theorem first_discrepancy (h : ¬Matches f δ) :
   intro i hi
   exact of_not_not fun hn ↦ Nat.find_min hx hi ⟨hi.trans (Nat.find_spec hx).1,hn⟩
 
+omit [NeZero D] in
 theorem row_diff (hq : 0 < q) (hd : (q:ZMod D) = 0) (δ : ℕ) (t : ℚ) :
     rowValue f q t - (-1:ℝ)^δ * rowValue f q (1-t) =
       rowValue (discrepancy f δ) q t := by
@@ -58,6 +59,7 @@ theorem row_diff (hq : 0 < q) (hd : (q:ZMod D) = 0) (δ : ℕ) (t : ℚ) :
   simp only [sub_right_inj,discrepancy]
   split <;> simp
 
+omit [NeZero D] in
 theorem last_gt (H : Family Q U f) (W : Coeffs Q f δ s) : D < W.x (Fin.last W.k) := by
   let i := Fin.last W.k
   by_contra! h

@@ -28,6 +28,7 @@ theorem endpoint_ok (hc : integralTable c) (i : Pole n) (a : ℕ) (ha : 1 ≤ a)
   rw [hd,mul_pow]
   field_simp
 
+omit [NeZero D] in
 theorem sample_integral (H : Family Q U f) (hq : q ∈ Q)
     (hc : integralTable c) (hz : zeros (fractions U) c)
     (i : Pole n) {l : ℕ} (hl : l < i.val*q) (hf : f (l+1) ≠ 0) :
@@ -53,6 +54,7 @@ theorem sample_integral (H : Family Q U f) (hq : q ∈ Q)
     (fun j _ ↦ Nat.sub_le s j.val) _ A hi h0
   simpa only [A,dite_eq_left i.isLt,Nat.cast_one,one_mul] using h
 
+omit [NeZero D] in
 theorem correction_groups (q : ℕ) (c : Table n s) :
     correction f q c = -∑ i, ∑ l ∈ range (i.val*q), f (l+1) *
         ∑ j, c i j / (sample q l)^ord j := by
@@ -65,6 +67,7 @@ theorem correction_groups (q : ℕ) (c : Table n s) :
   rw [sample,div_pow,div_div_eq_mul_div]
   ring
 
+omit [NeZero D] in
 theorem correction_integral (H : Family Q U f) (W : Coeffs Q f δ s)
     (u : Fin (W.k+1)) (hc : integralTable c) (hz : zeros (fractions U) c) :
     ∃ z : ℤ, (z:ℚ) = (n.lcmUpto:ℚ)^s * ((W.w u:ℚ) * correction f (W.x u) c) := by

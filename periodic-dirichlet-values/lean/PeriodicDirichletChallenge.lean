@@ -6,6 +6,8 @@ public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 
 public import Mathlib.Data.ZMod.Basic
+public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.FieldTheory.AlgebraicClosure
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
@@ -67,6 +69,53 @@ theorem few_zeros (hf : f ≠ 0) (S : Finset ℕ)
 
 theorem independent (hf : Matches f δ) :
     LinearIndependent Qbar (fun j : exponents f δ ↦ (L f j.val : ℂ)) := by
+  sorry
+
+def classDensity (D d : ℕ) : ℝ :=
+  ∑ e ∈ (D/d).divisors, (ArithmeticFunction.moebius e : ℝ) * K (d*e)
+
+def classCandidates (D d : ℕ) (G : Finset ℕ) : Finset ℝ :=
+  (G.filter fun g ↦ D/g ∣ d).image fun g : ℕ ↦
+    (g:ℝ) * ∏ p ∈ g.primeFactors \ d.primeFactors, (1 - (p:ℝ)⁻¹)
+
+def classTerm (D d : ℕ) (G : Finset ℕ) : ℝ :=
+  if h : (classCandidates D d G).Nonempty then
+    classDensity D d / ((classCandidates D d G).min' h)^2
+  else 0
+
+def supportDensity (D : ℕ) (G : Finset ℕ) : ℝ :=
+  ∑ d ∈ D.divisors, classTerm D d G
+
+open Module
+
+theorem support_count (D : ℕ) [NeZero D] (ε : ℝ) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ s : ℕ, N ≤ s → ∀ G : Finset ℕ, G ⊆ D.divisors → G.Nonempty →
+      ∀ δ ≤ 1, ∀ f : ZMod D → ℚ, f ≠ 0 → (∀ a : ℕ, f a ≠ 0 → a.gcd D ∈ G) →
+      (2 * K D / sqrt (supportDensity D G) - ε) * scale s ≤ (count f δ s:ℝ) := by
+  sorry
+
+theorem simultaneous_detection (V : Submodule ℚ (ZMod D → ℚ))
+    (hV : 0 < finrank ℚ V) (δ s M : ℕ) (hM : 0 < M)
+    (h : ∀ f ∈ V, f ≠ 0 → M ≤ count f δ s) :
+    ∃ S : Finset (Finset ℕ), S.card = (M-1) / finrank ℚ V + 1 ∧
+      (∀ B ∈ S, B ⊆ (Icc 2 s).filter (fun j ↦ j % 2 = δ) ∧ B.card ≤ finrank ℚ V ∧
+        ∀ f ∈ V, f ≠ 0 → ∃ j ∈ B, Irrational (L f j)) ∧
+      ∀ B ∈ S, ∀ C ∈ S, B ≠ C → Disjoint B C := by
+  sorry
+
+def distinctCount (f : ZMod D → ℚ) (δ s : ℕ) : ℕ := by
+  classical
+  exact (((Icc 2 s).filter fun j ↦ j % 2 = δ ∧ Irrational (L f j)).image (L f)).card
+
+theorem few_repeats (hf : f ≠ 0) (y : ℝ) (S : Finset ℕ)
+    (h : ∀ j ∈ S, 2 ≤ j ∧ L f j = y) : S.card ≤ D := by
+  sorry
+
+theorem uniform_distinct (hf : f ≠ 0) (δ s : ℕ) : count f δ s ≤ D * distinctCount f δ s := by
+  sorry
+
+theorem fixed_distinct (hf : f ≠ 0) :
+    ∃ N : ℕ, ∀ δ s, count f δ s ≤ distinctCount f δ s + N := by
   sorry
 
 end PeriodicDirichlet
