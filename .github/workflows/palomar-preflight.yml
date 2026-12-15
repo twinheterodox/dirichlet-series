@@ -1,0 +1,22 @@
+name: Palomar preflight for recovering even beta values
+
+on:
+  push:
+    branches: [palomar-preflight-betar-c468828]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/dirichlet-series
+      commit: c468828968345dc86a34436b9572ca2ecb46a7c4
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: betarc468828
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"recovering-even-beta-values/lean","comparator_config_path":"recovering-even-beta-values/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
