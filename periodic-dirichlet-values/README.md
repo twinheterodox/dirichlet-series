@@ -8,7 +8,7 @@ The main theorem is on page 1. The worked example modulo five on page 5 shows ho
 
 ## Lean
 
-The [Lean 4 formalization](https://github.com/twinheterodox/dirichlet-series/blob/9d933676fda4f05258a588df817699d38eb13f75/periodic-dirichlet-values/lean/README.md) proves all of Theorem 1.1, including the stronger constant for unit support. The proof bounds the number of zero exponents across both parities together. [Statements](lean/PeriodicDirichletChallenge.lean) · [Verification instructions](lean/README.md#verification)
+The [Lean 4 formalization](https://github.com/twinheterodox/dirichlet-series/blob/9d53142c95c76b32ad5c61dd8a071a91cb1dc6db/periodic-dirichlet-values/lean/README.md) proves Theorem 1.1, the sharper bound for prescribed support and simultaneous detection for rational subspaces. It also bounds the number of times a value can repeat at integer exponents. For a fixed nonzero profile only finitely many initial exponents need to be discarded to make all remaining values distinct. [Statements](lean/PeriodicDirichletChallenge.lean) · [Verification instructions](lean/README.md#verification)
 
 ## Reproduce the paper and checks
 
