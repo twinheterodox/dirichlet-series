@@ -13,6 +13,14 @@ Theorem 1 and Corollary 4 give the explicit inverses for $n=480$ and $n=480p$ fo
 
 Using Goel’s joint algebraic-independence theorem, Corollary 5 shows exactly what is lost if only $R_n$ is retained. Even after taking every even derivative, the first sixteen even beta values, from Catalan’s constant through $\beta(32)$, remain algebraically independent over the field of the sums and the constants specified in §4. Adjoining those sixteen values generates the full field, as does adjoining the first sixteen even derivative sums of the square.
 
+## Lean
+
+[Verified targets and proof sources](https://github.com/twinheterodox/dirichlet-series/blob/c468828968345dc86a34436b9572ca2ecb46a7c4/recovering-even-beta-values/lean/README.md) · [Current project](lean/README.md)
+
+Lean proves invertibility of the scaled Sylvester system and recovers fifty consecutive even beta values, including Catalan’s constant in the first window, from the affine identities. It also checks the shifted system of size fifty-one.
+
+The coefficients of the kernel and its square enter through rational polynomials of prescribed degrees. Coprimality, the affine evaluations and the nonzero constant coefficient for the shifted system are explicit inputs. The partial fractions, finite seed checks, prime dilation and transcendence results remain outside the proof.
+
 ## Reproduce the certificate
 
 From this directory, with Python 3.8 or newer, run
