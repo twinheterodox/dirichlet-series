@@ -1,11 +1,11 @@
 {
   "source": "paper/beta-zeta-ordinary-endpoints.tex",
-  "source_sha256": "49019d4446cd9153e09e126a82bb6da9fa4751b8ab644aeb6f2352208b6e61e4",
+  "source_sha256": "af9b8502ee6e724f4d543aab0966546966970af1b1f8119906766bb3864f8edf",
   "tex_inputs_sha256": {
-    "paper/beta-zeta-ordinary-endpoints.tex": "49019d4446cd9153e09e126a82bb6da9fa4751b8ab644aeb6f2352208b6e61e4"
+    "paper/beta-zeta-ordinary-endpoints.tex": "af9b8502ee6e724f4d543aab0966546966970af1b1f8119906766bb3864f8edf"
   },
   "pdf": "output/pdf/beta-zeta-ordinary-endpoints.pdf",
-  "pdf_sha256": "1aba5ca366ba55ef17eaf6ce37d2d31022edecde676dd757f836083af179e818",
+  "pdf_sha256": "b68ccb16e538827836081cc7fb9bc4fe8f73311bcfab472e5f530d1dbe84b38e",
   "pages": 6,
   "latex_engine": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "unresolved_references": false,

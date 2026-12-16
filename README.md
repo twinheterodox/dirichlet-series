@@ -11,7 +11,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Algebraic independence of beta and zeta values
 
-**[Even Dirichlet beta values and odd zeta values from paths between −1 and i](beta-zeta-ordinary-endpoints/output/pdf/beta-zeta-ordinary-endpoints.pdf)** · [Source and checks](beta-zeta-ordinary-endpoints/) · [Lean proof](https://github.com/twinheterodox/dirichlet-series/blob/650f263067db404c08e2db32cda9afde1951de12/beta-zeta-ordinary-endpoints/lean/README.md) · [Theorems used](beta-zeta-ordinary-endpoints/sources/)
+**[Even Dirichlet beta values and odd zeta values from paths between −1 and i](beta-zeta-ordinary-endpoints/output/pdf/beta-zeta-ordinary-endpoints.pdf)** · [Source and checks](beta-zeta-ordinary-endpoints/) · [Lean proof](https://github.com/twinheterodox/dirichlet-series/blob/87aa1b963afd91d39b99b128b5d1ae9787e0b9cf/beta-zeta-ordinary-endpoints/lean/README.md) · [Theorems used](beta-zeta-ordinary-endpoints/sources/)
 
 [Goel proved](https://github.com/david44hello/paper_catalans-constant-and-its-cousins-are-transcendental) that π, log 2, the even Dirichlet beta values and the odd zeta values are jointly algebraically independent. We give a different proof for this family using paths from −1 to i. Under the period and comparison hypotheses in Section 3, this includes the transcendence of β(4). With the approximation theorem for curve periods, we also obtain irrationality exponent two for every nonconstant rational function of these numbers with real algebraic coefficients.
 

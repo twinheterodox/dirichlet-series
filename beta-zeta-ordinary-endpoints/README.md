@@ -21,9 +21,9 @@ An independent AI reviewer checked the mathematics and exposition of the Decembe
 
 ## Lean
 
-[Hexagon 2612.01661v1](https://hexagonmath.org/2612.01661v1) · [Pinned Lean proof](https://github.com/twinheterodox/dirichlet-series/blob/650f263067db404c08e2db32cda9afde1951de12/beta-zeta-ordinary-endpoints/lean/README.md) · [Statements](lean/OrdinaryChallenge.lean)
+[Hexagon 2612.01661v1](https://hexagonmath.org/2612.01661v1) · [Pinned Lean proof](https://github.com/twinheterodox/dirichlet-series/blob/87aa1b963afd91d39b99b128b5d1ae9787e0b9cf/beta-zeta-ordinary-endpoints/lean/README.md) · [Statements](lean/OrdinaryChallenge.lean)
 
-Lean checks the deductions in Theorems 1, 4 and 5 under the hypotheses listed in the [proof guide](lean/README.md). It proves the winding identities, the word calculation, the exclusion of rational Tate multiples and membership in the field of curve periods. The proof for Catalan's constant uses only its irrationality and the curve-period approximation theorem.
+Lean verifies Theorems 1, 4 and 5 under the [stated hypotheses](lean/README.md#what-section-3-supplies). It computes the comparison matrices and derives the obstruction to splitting and polynomial density from the arithmetic comparisons. The exponent result for Catalan’s constant uses its irrationality and the approximation theorem.
 
 ## Reproduction
 
