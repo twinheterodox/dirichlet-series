@@ -7,7 +7,7 @@ public import Mathlib.Analysis.PSeries
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import Mathlib.FieldTheory.AlgebraicClosure
-public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.Algebra.MvPolynomial.Funext
 public import Mathlib.LinearAlgebra.Lagrange
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.NumberTheory.Padics.PadicNumbers
@@ -121,32 +121,103 @@ end
 section
 open Finset
 
-abbrev Dyadic := AlgebraicClosure ℚ_[2]
+/-- Comparison in the Betti coordinates of a lift of 1 and the Tate generator. -/
+def comparePair (n : ℕ) (d : ℂ) (s : ℚ × ℚ) : ℂ × ℂ :=
+  ((s.1:ℂ),s.1*d+s.2*tau^(n+1))
 
+def topWord (n : ℕ) : Words :=
+  (0,fun j ↦ if j=n then tau^(n+1) else 0)
+
+def liftPair (n : ℕ) (s : ℚ × ℚ) : Words :=
+  (s.1:ℂ) • averaged n + (s.2:ℂ) • topWord n
+
+/-- The stable window and its two-dimensional quotient. The action formulas
+in Presented show that both the window and the kernel of projection in it
+are stable under grading and the allowed path multipliers. -/
+def Framed (n : ℕ) (d : ℂ) : Prop :=
+  Presented n d ∧
+  (∀ z : ℂ × ℂ, ∃ v, window n v ∧ project n v = z) ∧
+  (∀ u v, window n u → window n v → ∀ t : ℂ,
+    window n (u + t • v) ∧ project n (u + t • v) = project n u + t • project n v) ∧
+  (∀ s, window n (liftPair n s) ∧ project n (liftPair n s) = comparePair n d s)
+
+abbrev Dyadic := ℚ_[2]
 abbrev GroupData (N : ℕ) := Dyadic → (Fin N → Dyadic) → Prop
 
 def eigen {N : ℕ} (t : Dyadic) (i : Fin N) := t^(i.val+1)
 
-def Blocks {N : ℕ} (H : GroupData N) (V : Submodule Dyadic (Fin N → Dyadic)) : Prop :=
-  (∀ t, t ≠ 0 → ∃ v, H t v) ∧
-  (∀ v, v ∈ V ↔ H 1 v) ∧
-  (∀ t v s w, H t v → H s w → H (t*s) (fun i => v i + eigen t i * w i)) ∧
-  ∀ t v w, H t v → H t w → v-w ∈ V
+/-- Coordinates of the actual arithmetic image in the bases of the extensions,
+before Zariski closure. The first coordinate is the cyclotomic character. -/
+def Arithmetic {N : ℕ} (H : GroupData N) : Prop :=
+  {t | ∃ v, H t v}.Infinite ∧ H 1 0 ∧
+  (∀ t v, H t v → t ≠ 0 ∧ H t⁻¹ (fun i ↦ -(eigen t⁻¹ i * v i))) ∧
+  ∀ t v s w, H t v → H s w → H (t*s) (fun i ↦ v i + eigen t i * w i)
 
-def SplitsAt {N : ℕ} (H : GroupData N) (i : Fin N) :=
-  ∃ c : Dyadic, ∀ t v, H t v → v i = c * (eigen t i - 1)
+def action {N : ℕ} (t : Dyadic) (v : Fin N → Dyadic) (i : Fin N)
+    (s : Dyadic × Dyadic) := (s.1,v i*s.1+eigen t i*s.2)
 
-def Transfer {N : ℕ} (H : GroupData N) (d : Fin N → ℂ) : Prop :=
-  ∀ i, SplitsAt H i →
-    if i.val = 0 then ∃ s : ℕ, ∀ h : ℕ, (2:ℕ)^h ∣ 2^s
-    else ∃ q : ℚ, d i = (q:ℂ) * tau^(i.val+1)
+def endpointRatio : ℂ := (1-(-1:ℂ))/(1-Complex.I)
+
+/-- Integral Kummer comparison for the two endpoints. A coboundary with integral
+coordinate gives a power in the Gaussian rationals at every finite level. -/
+def Kummer {N : ℕ} (H : GroupData N) :=
+  ∀ i : Fin N, i.val = 0 → ∀ (s : ℕ) (c : Dyadic), ‖c‖ ≤ 1 →
+    (∀ t v, H t v → ((2:ℕ):Dyadic)^s * v i = c-t*c) →
+    ∀ h : ℕ, ∃ x y : ℚ, ((x:ℂ)+y*Complex.I)^(2^h:ℕ) = endpointRatio^(2^s:ℕ)
+
+/-- Injectivity of the realization of degree-one extension classes at
+indices at least two, expressed for sections of the framed extensions. -/
+def Injectivity {N : ℕ} (H : GroupData N) (d : Fin N → ℂ) :=
+  ∀ i : Fin N, 0 < i.val → ∀ s : Dyadic × Dyadic, s.1=1 →
+    (∀ t v, H t v → action t v i s = s) →
+    ∃ r : ℚ × ℚ, comparePair i.val (d i) r = (1,0)
+
+def imagePoint {N : ℕ} (t : Dyadic) (v : Fin N → Dyadic) : Option (Fin N) → Dyadic
+  | none => t
+  | some i => v i
+
+def DenseImage {N : ℕ} (H : GroupData N) : Prop :=
+  ∀ P : MvPolynomial (Option (Fin N)) Dyadic,
+    (∀ t v, H t v → MvPolynomial.eval (imagePoint t v) P = 0) → P=0
+
+def entries {N : ℕ} (d : Fin N → ℂ) : Set ℂ :=
+  {tau,0,1} ∪ Set.range d ∪ Set.range (fun i : Fin N ↦ tau^(i.val+1))
+
+/-- The external period orbit bound in the special case of a dense
+image in the torus and N additive coordinates. -/
+def OrbitBound {N : ℕ} (H : GroupData N) (d : Fin N → ℂ) : Prop :=
+  DenseImage H → (↑(N+1) : Cardinal) ≤
+    Algebra.trdeg AlgC ↥(IntermediateField.adjoin AlgC (entries d))
 
 def SectionThree : Prop :=
-  ∀ (N : ℕ) (d : Fin N → ℂ), (∀ i, Presented i.val (d i)) →
-    ∃ (H : GroupData N) (V : Submodule Dyadic (Fin N → Dyadic)),
-      Blocks H V ∧ Transfer H d ∧
-      (↑(Module.finrank Dyadic V + 1) : Cardinal) ≤
-        Algebra.trdeg AlgC ↥(IntermediateField.adjoin AlgC (insert tau (Set.range d)))
+  ∀ (N : ℕ) (d : Fin N → ℂ), (∀ i, Framed i.val (d i)) →
+    ∃ H : GroupData N, Arithmetic H ∧ Kummer H ∧ Injectivity H d ∧ OrbitBound H d
+
+def SplitsAt {N : ℕ} (H : GroupData N) (i : Fin N) :=
+  ∃ s : Dyadic × Dyadic, s.1=1 ∧ ∀ t v, H t v → action t v i s = s
+
+open Complex
+
+theorem quotient_matrix (n : ℕ) : Framed n (difference n) := by sorry
+
+theorem endpoints : endpointRatio = 1+I := by sorry
+
+theorem gaussian_obstruction (s : ℕ) (x y : ℚ) :
+    ((x:ℂ)+y*I)^(2^(s+1):ℕ) ≠ (1+I)^(2^s:ℕ) := by sorry
+
+theorem no_section {N : ℕ} {H : GroupData N} (h : Kummer H) (hj : Injectivity H (fun i ↦ difference i.val))
+    (i : Fin N) : ¬SplitsAt H i := by sorry
+
+theorem arithmetic_density {N : ℕ} (H : GroupData N) (ha : Arithmetic H) (hk : Kummer H)
+    (hi : Injectivity H (fun i ↦ difference i.val)) : DenseImage H := by sorry
+
+theorem matrix_field {N : ℕ} (d : Fin N → ℂ) :
+    IntermediateField.adjoin AlgC (entries d) =
+      IntermediateField.adjoin AlgC (insert tau (Set.range d)) := by sorry
+
+theorem orbit_lower (h : SectionThree) (N : ℕ) :
+    (↑(N+1) : Cardinal) ≤ Algebra.trdeg AlgC
+      ↥(IntermediateField.adjoin AlgC (insert tau (Set.range (fun i : Fin N => difference i.val)))) := by sorry
 
 end
 

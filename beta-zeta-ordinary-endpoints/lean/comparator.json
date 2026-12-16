@@ -12,7 +12,14 @@
     "Ordinary.entry_period",
     "Ordinary.catalan",
     "Ordinary.rational",
-    "Ordinary.ratio"
+    "Ordinary.ratio",
+    "Ordinary.quotient_matrix",
+    "Ordinary.endpoints",
+    "Ordinary.gaussian_obstruction",
+    "Ordinary.no_section",
+    "Ordinary.arithmetic_density",
+    "Ordinary.matrix_field",
+    "Ordinary.orbit_lower"
   ],
   "definition_names": [],
   "permitted_axioms": [

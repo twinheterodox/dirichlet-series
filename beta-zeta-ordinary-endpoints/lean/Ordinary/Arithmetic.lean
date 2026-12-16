@@ -1,75 +1,47 @@
 module
 
-public import Ordinary.Quotient
-public import Mathlib.NumberTheory.Padics.PadicNumbers
-public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Ordinary.Image
 
 @[expose] public noncomputable section
 namespace Ordinary
 open Finset
+variable {N : ℕ} {H : GroupData N}
 
-abbrev Dyadic := AlgebraicClosure ℚ_[2]
+/-- Eliminate unwanted coordinates by factors of the diagonal operator. -/
+theorem isolate (hb : Arithmetic H) (i : Fin N) (hi : ∃ u ∈ space H, u i ≠ 0)
+    (s : Finset (Fin N)) (hs : i ∉ s) : ∃ u ∈ space H, u i ≠ 0 ∧ ∀ j ∈ s, u j = 0 := by
+  induction s using Finset.induction_on with
+  | empty =>
+    obtain ⟨u,hu,h⟩ := hi
+    exact ⟨u,hu,h,by simp⟩
+  | @insert j s _ ih =>
+    simp only [mem_insert,not_or] at hs
+    obtain ⟨u,hu,h,he⟩ := ih hs.2
+    obtain ⟨t,v,hv,hne⟩ := hb.separate (i.val+1) (j.val+1)
+      (fun eq ↦ hs.1 (Fin.ext (Nat.add_right_cancel eq)))
+    refine ⟨_,(space H).sub_mem (hb.stable hv hu) ((space H).smul_mem (eigen t j) hu),?_,?_⟩
+    · simp only [Pi.sub_apply,Pi.smul_apply,smul_eq_mul,← sub_mul]
+      exact mul_ne_zero (sub_ne_zero.mpr (hne)) h
+    intro l hl
+    rcases mem_insert.mp hl with rfl|hl
+    · simp
+    simp [he l hl]
 
-abbrev GroupData (N : ℕ) := Dyadic → (Fin N → Dyadic) → Prop
-
-def eigen {N : ℕ} (t : Dyadic) (i : Fin N) := t^(i.val+1)
-
-/-- Closed image in the product of triangular blocks. V is its vector kernel. -/
-def Blocks {N : ℕ} (H : GroupData N) (V : Submodule Dyadic (Fin N → Dyadic)) : Prop :=
-  (∀ t, t ≠ 0 → ∃ v, H t v) ∧
-  (∀ v, v ∈ V ↔ H 1 v) ∧
-  (∀ t v s w, H t v → H s w → H (t*s) (fun i => v i + eigen t i * w i)) ∧
-  ∀ t v w, H t v → H t w → v-w ∈ V
-
-def SplitsAt {N : ℕ} (H : GroupData N) (i : Fin N) :=
-  ∃ c : Dyadic, ∀ t v, H t v → v i = c * (eigen t i - 1)
-
-/-- Kummer valuation at index one and injectivity of realization at higher indices. -/
-def Transfer {N : ℕ} (H : GroupData N) (d : Fin N → ℂ) : Prop :=
-  ∀ i, SplitsAt H i →
-    if i.val = 0 then ∃ s : ℕ, ∀ h : ℕ, (2:ℕ)^h ∣ 2^s
-    else ∃ q : ℚ, d i = (q:ℂ) * tau^(i.val+1)
-
-/-- Specialized external realization and orbit hypotheses for finite initial segments.
-One torus dimension accounts for the separate Tate summand. -/
-def SectionThree : Prop :=
-  ∀ (N : ℕ) (d : Fin N → ℂ), (∀ i, Presented i.val (d i)) →
-    ∃ (H : GroupData N) (V : Submodule Dyadic (Fin N → Dyadic)),
-      Blocks H V ∧ Transfer H d ∧
-      (↑(Module.finrank Dyadic V + 1) : Cardinal) ≤
-        Algebra.trdeg AlgC ↥(IntermediateField.adjoin AlgC (insert tau (Set.range d)))
-
-variable {N : ℕ} {H : GroupData N} {V : Submodule Dyadic (Fin N → Dyadic)}
-
-theorem eigen_ne (i : Fin N) : eigen 2 i ≠ 1 := by
-  have h : (1:ℕ) < 2^(i.val+1) := Nat.one_lt_two_pow (by omega)
-  unfold eigen
-  exact_mod_cast h.ne'
-
-theorem eigen_inj : Function.Injective (eigen (N:=N) 2) := by
-  intro i j h
-  unfold eigen at h
-  have he : (2:ℕ)^(i.val+1) = 2^(j.val+1) := by exact_mod_cast h
-  exact Fin.ext (Nat.add_right_cancel ((Nat.pow_right_injective (by decide : 1 < 2)) he))
-
-theorem absent_splits (hb : Blocks H V) (i : Fin N) (hz : ∀ u ∈ V, u i = 0) :
-    SplitsAt H i := by
-  obtain ⟨v,hv⟩ := hb.1 2 (by norm_num)
-  refine ⟨v i / (eigen 2 i - 1),fun t w hw => ?_⟩
-  have a := hb.2.2.1 _ _ _ _ hv hw
-  have b := hb.2.2.1 _ _ _ _ hw hv
-  rw [mul_comm] at b
-  have h := hz _ (hb.2.2.2 _ _ _ a b)
-  simp only [Pi.sub_apply] at h
-  field_simp [sub_ne_zero.mpr (eigen_ne i)]
-  linear_combination h
-
-theorem stable (hb : Blocks H V) (u : Fin N → Dyadic) (hu : u ∈ V) :
-    (fun i => eigen 2 i * u i) ∈ V := by
-  obtain ⟨v,hv⟩ := hb.1 2 (by norm_num)
-  have a := hb.2.2.1 _ _ _ _ hv ((hb.2.1 u).mp hu)
-  rw [mul_one] at a
-  simpa [show (fun i => v i + eigen 2 i * u i) = v + (fun i => eigen 2 i * u i) by rfl]
-    using hb.2.2.2 _ _ _ a hv
+theorem full_kernel (hb : Arithmetic H) (h : ∀ i, ¬SplitsAt H i) :
+    space H = ⊤ := by
+  have single (i : Fin N) : Pi.single i (1:Dyadic) ∈ space H := by
+    obtain ⟨w,hw,hw'⟩ := hb.detected i (h i)
+    obtain ⟨u,hu,hi,he⟩ := isolate hb i ⟨w,Submodule.subset_span hw,hw'⟩ (univ.erase i) (by simp)
+    have eq : (u i)⁻¹ • u = Pi.single i 1 := by
+      ext j
+      by_cases hj : j = i
+      · simp [hj,hi]
+      simp [hj,he j (by simp [hj])]
+    exact eq ▸ (space H).smul_mem (u i)⁻¹ hu
+  refine top_unique fun v _ => ?_
+  have hv : (∑ i, v i • Pi.single i (1:Dyadic)) = v := by
+    ext j
+    simp [Pi.single_apply]
+  exact hv ▸ (space H).sum_mem (fun i _ => (space H).smul_mem (v i) (single i))
 
 end Ordinary
