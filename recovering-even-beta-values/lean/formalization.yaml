@@ -1,9 +1,9 @@
 version: v0.4
 project:
-  name: Recovering windows of even Dirichlet beta values by a Sylvester matrix
-  description: Lean proves invertibility of the scaled Sylvester system and recovers fifty consecutive
-    even beta values, including Catalan’s constant in the first window, from the affine identities.
-    It also checks the shifted system of size fifty-one.
+  name: Recovering even Dirichlet beta values from alternating derivative sums
+  description: Lean proves the general row calculation and affine inversion theorem for finite rational
+    partial fractions, including the 50- and 51-value systems and recovery of Catalan’s constant
+    under their coefficient hypotheses.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -25,6 +25,8 @@ sources:
   type: paper
   relationship: formalizes
   license: CC-BY-4.0
+  note: Lemma 2, rational offset and convergence, Lemma 3, and the general calculations used in
+    Theorem 1 and Corollary 4. The kernel certificates are outside the formalization.
 - title: One of β(4), β(6), …, β(36) is irrational
   authors:
   - S. Krisman
@@ -47,16 +49,43 @@ sources:
   relationship: background
   note: Motivation for the recovery question. The proof of recovery uses no transcendence assumption.
 status:
-  scope: Selected results only. 10 targets. Lean proves invertibility of the scaled Sylvester system
-    and recovers fifty consecutive even beta values, including Catalan’s constant in the first window,
-    from the affine identities. It also checks the shifted system of size fifty-one. Proof placeholders
-    occur only in the independent Challenge.
+  scope: Selected results in Section 2 and the general computations used in Corollary 4. Lean derives
+    convergence with a rational offset and the invertible affine transformation from finite partial
+    fractions. It checks both windows and the restoration of Catalan’s constant. The auxiliary rational
+    function, the identification and certificates for the concrete kernels at 480 and 480p, prime
+    dilation, the cube, the single-kernel and odd-derivative results, the telescoping criterion,
+    independence and transcendence are outside this selection.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
   - propext
   - Classical.choice
   - Quot.sound
+  main_results:
+  - declaration: BetaRecovery.evaluation
+    file: BetaRecovery/Evaluation.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: BetaRecovery.recovery
+    file: BetaRecovery/Windows.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: BetaRecovery.fifty_values
+    file: BetaRecovery/Windows.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: BetaRecovery.original_orders
+    file: BetaRecovery/Windows.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: BetaRecovery.all_orders
+    file: BetaRecovery/Orders.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: BetaRecovery.restore
+    file: BetaRecovery/Restore.lean
+    sorry_count: 0
+    comparator_config: comparator.json
 automation:
   methods:
   - method: agent
@@ -69,61 +98,52 @@ automation:
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Separate local Lean 4.36.0 and Mathlib proof development. Checked the declarations,
-      audited the axioms and replayed the proofs with Comparator.
+    tool_setup: Separate development of the Lean proofs with Codex, Lean and Mathlib 4.36.0. Independent
+      statements, strict build, axiom audit, Comparator and independent replay.
   spend_usd: not tracked
   notes: The first entry covers the mathematical work reported in the paper. The second covers the
     subsequent Lean formalization.
 fidelity:
-  divergences: The coefficients of the kernel and its square enter through rational polynomials of
-    prescribed degrees. Coprimality, the affine evaluations and the nonzero constant coefficient for
-    the shifted system are explicit inputs. The partial fractions, finite seed checks, prime dilation
-    and transcendence results remain outside the proof.
+  divergences: The row proof works with finite shifts and rational offsets directly. The scope is
+    the general argument under the coefficient conditions of the paper. The auxiliary rational function,
+    the identification and certificates for the concrete kernels at 480 and 480p, prime dilation,
+    the cube, the single-kernel and odd-derivative results, the telescoping criterion, independence
+    and transcendence are outside this selection.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of
-    the proof library.
+  notes: Self-assessment of the six statements against Hexagon 2612.01853v1. The independent manuscript
+    audit is separate from Lean verification.
 alignment:
   namespace: BetaRecovery
   statements:
-  - source: Section 3, first block of shifted coefficient rows
-    lean: BetaRecovery.first_rows
+  - source: Lemma 2, analytic consequence. Every even derivative sum converges to the coefficient
+      row plus a rational offset.
+    lean: BetaRecovery.evaluation
     module: BetaRecoverySolution
     status: proved
-  - source: Section 3, second block of shifted coefficient rows
-    lean: BetaRecovery.second_rows
+  - source: Lemma 3. Invertible rational affine recovery for arbitrary coprime coefficient polynomials
+      and every starting index.
+    lean: BetaRecovery.recovery
     module: BetaRecoverySolution
     status: proved
-  - source: Section 3, coprimality after multiplication by X
-    lean: BetaRecovery.shifted_coprime
+  - source: Section 2, degrees 16 and 34. Every window of 50 values and the first inverse row for
+      Catalan’s constant.
+    lean: BetaRecovery.fifty_values
     module: BetaRecoverySolution
     status: proved
-  - source: Section 3, nonzero resultant and invertible scaled matrix
-    lean: BetaRecovery.invertible
+  - source: Section 3.3, general calculation. Degree 16 and 34 with nonzero first constant term
+      gives the shifted window of 51 values.
+    lean: BetaRecovery.original_orders
     module: BetaRecoverySolution
     status: proved
-  - source: Section 3, inversion of a rational affine system over the reals
-    lean: BetaRecovery.inverse_affine
+  - source: Section 3.3, general calculation. The two tails and the even beta values from 4 onward
+      span the same rational subspace with 1.
+    lean: BetaRecovery.all_orders
     module: BetaRecoverySolution
     status: proved
-  - source: Section 3, recovery of fifty consecutive even beta values given the evaluations
-    lean: BetaRecovery.fifty
-    module: BetaRecoverySolution
-    status: proved
-  - source: Section 3, the first coordinate and Catalan’s constant
-    lean: BetaRecovery.catalan
-    module: BetaRecoverySolution
-    status: proved
-  - source: Section 3, recovery of the original fifty-one values with the extra shift
-    lean: BetaRecovery.shifted_window
-    module: BetaRecoverySolution
-    status: proved
-  - source: Section 4, finite alternating telescope
-    lean: BetaRecovery.alternating_telescoping
-    module: BetaRecoverySolution
-    status: proved
-  - source: Section 2, vanishing of odd coefficients by reflection
-    lean: BetaRecovery.odd_poles
+  - source: Section 3.3, general calculation. Either qualifying order-zero sum recovers Catalan’s
+      constant from the 51 observations and 1.
+    lean: BetaRecovery.restore
     module: BetaRecoverySolution
     status: proved
 acknowledgements: Prepared with Codex using Lean and Mathlib.
