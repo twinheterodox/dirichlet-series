@@ -1,13 +1,19 @@
 {
   "source": "paper/recovering-even-beta-values.tex",
-  "source_sha256": "63b1e646b0e2fbf4d2b6643c3ab97db056df48a976628455dce51d5f43be9942",
+  "source_sha256": "11a246eb912477db20d4794502d63aa6903a0d4f712a82e304d35101c4cd8173",
   "tex_inputs_sha256": {
-    "paper/recovering-even-beta-values.tex": "63b1e646b0e2fbf4d2b6643c3ab97db056df48a976628455dce51d5f43be9942"
+    "paper/recovering-even-beta-values.tex": "11a246eb912477db20d4794502d63aa6903a0d4f712a82e304d35101c4cd8173"
   },
   "pdf": "output/pdf/recovering-even-beta-values.pdf",
-  "pdf_sha256": "70d42e6c3610d336d166a7f76fc94f01f07c3f7df3549ce36dc55721ad34d20e",
+  "pdf_sha256": "5f4055c8e8e15374f35284bb1fa3a83d68e6fe570dbc8a56e35cad1b86a23deb",
   "pages": 8,
   "latex_engine": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "unresolved_references": false,
-  "overfull_boxes": false
+  "overfull_boxes": false,
+  "status": "passed",
+  "passes": 3,
+  "shell_escape": false,
+  "internal_links_checked": 71,
+  "lean": "https://github.com/twinheterodox/dirichlet-series/blob/e67ca4fa30fcef4e2bdf0695e51bf02008051306/recovering-even-beta-values/lean/README.md",
+  "lean_link_page": 8
 }
