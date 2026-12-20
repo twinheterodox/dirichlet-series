@@ -1,9 +1,9 @@
 version: v0.4
 project:
-  name: Recovering even Dirichlet beta values from alternating derivative sums
-  description: Lean proves the general row calculation and affine inversion theorem for finite rational
-    partial fractions, including the 50- and 51-value systems and recovery of Catalan’s constant
-    under their coefficient hypotheses.
+  name: Krisman's kernel and its square recover every even Dirichlet beta value
+  description: Rational recovery, equality of fields, and transcendence for alternating derivative sums.
+    The fixed case uses explicit external computations and the transcendence result also uses joint
+    independence.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -25,8 +25,8 @@ sources:
   type: paper
   relationship: formalizes
   license: CC-BY-4.0
-  note: Lemma 2, rational offset and convergence, Lemma 3, and the general calculations used in
-    Theorem 1 and Corollary 4. The kernel certificates are outside the formalization.
+  note: Section 2 and Corollary 4 at n = 480. External input from the finite calculations in Section
+    3.
 - title: One of β(4), β(6), …, β(36) is irrational
   authors:
   - S. Krisman
@@ -47,14 +47,17 @@ sources:
   id: https://github.com/david44hello/paper_catalans-constant-and-its-cousins-are-transcendental/tree/73dd4b5b8b8bcb23f376cc7734620edf36652f63
   type: paper
   relationship: background
-  note: Motivation for the recovery question. The proof of recovery uses no transcendence assumption.
+  note: Theorem 1.1, v1.03. The transcendence statement assumes the consequence for all positive even
+    beta values.
 status:
-  scope: Selected results in Section 2 and the general computations used in Corollary 4. Lean derives
-    convergence with a rational offset and the invertible affine transformation from finite partial
-    fractions. It checks both windows and the restoration of Catalan’s constant. The auxiliary rational
-    function, the identification and certificates for the concrete kernels at 480 and 480p, prime
-    dilation, the cube, the single-kernel and odd-derivative results, the telescoping criterion,
-    independence and transcendence are outside this selection.
+  scope: Lean proves the six general partial-fraction and inversion results as stated. For the fixed
+    kernel at 480 and its square, the additional hypotheses are finite polynomial congruences, coefficient
+    identities, reflection and modular residues. Lean derives the affine rows, the shifted 51-value
+    system, equality of rational spans with 1 and of fields, and recovery of Catalan’s constant from
+    either zero-order sum. Transcendence over that field also uses Goel’s joint independence theorem.
+    The prime-dilated family, the cube, the single-kernel and odd-derivative results and the telescoping
+    criterion remain outside this selection. Lean does not verify the external calculation or prove
+    Goel’s theorem.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -86,6 +89,55 @@ status:
     file: BetaRecovery/Restore.lean
     sorry_count: 0
     comparator_config: comparator.json
+  - declaration: BetaRecovery.fixed_evaluation
+    file: BetaRecovery/Fixed.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - &id001
+      statement: For each required power, the principal numerators satisfy the 481 local congruences
+        modulo the pole powers. Coefficients beyond those powers are zero and reflection across index
+        240 multiplies order i by (−1)^i.
+      source: External rational arithmetic in fixed_check.py, principal_parts, check, check_pair and
+        main. See §3 of Hexagon 2612.01853v1.
+    - &id002
+      statement: After division by a positive integer, each integer polynomial has the signed even coefficients
+        divided by the corresponding factorials, with the indicated degree bound. The bounds are 16
+        and 34 at powers 1 and 2.
+      source: External rational arithmetic in fixed_check.py, principal_parts, check, check_pair and
+        main. See §3 of Hexagon 2612.01853v1.
+  - declaration: BetaRecovery.fixed_window
+    file: BetaRecovery/Fixed.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - *id001
+    - *id002
+    - &id003
+      statement: For the two integer polynomials the constant and top coefficients reduce to (4659,
+        7959) and (6079, 8855) modulo 10007. The degree (16,34) resultant reduces to 8627.
+      source: External rational arithmetic in fixed_check.py, principal_parts, check, check_pair and
+        main. See §3 of Hexagon 2612.01853v1.
+  - declaration: BetaRecovery.fixed_orders
+    file: BetaRecovery/Fixed.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - *id001
+    - *id002
+    - *id003
+  - declaration: BetaRecovery.catalan_transcendental
+    file: BetaRecovery/Fixed.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - *id001
+    - *id002
+    - *id003
+    - statement: The family i ↦ β(2i+2), for natural i starting at zero, is algebraically independent
+        over the rationals.
+      source: D. Goel, Catalan’s constant and its cousins are transcendental, v1.03, Theorem 1.1, χ₋₄
+        at positive even integers.
 automation:
   methods:
   - method: agent
@@ -101,23 +153,26 @@ automation:
     tool_setup: Separate development of the Lean proofs with Codex, Lean and Mathlib 4.36.0. Independent
       statements, strict build, axiom audit, Comparator and independent replay.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers the
-    subsequent Lean formalization.
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
+    Lean formalization.
 fidelity:
-  divergences: The row proof works with finite shifts and rational offsets directly. The scope is
-    the general argument under the coefficient conditions of the paper. The auxiliary rational function,
-    the identification and certificates for the concrete kernels at 480 and 480p, prime dilation,
-    the cube, the single-kernel and odd-derivative results, the telescoping criterion, independence
-    and transcendence are outside this selection.
+  divergences: Lean proves the six general partial-fraction and inversion results as stated. For the
+    fixed kernel at 480 and its square, the additional hypotheses are finite polynomial congruences,
+    coefficient identities, reflection and modular residues. Lean derives the affine rows, the shifted
+    51-value system, equality of rational spans with 1 and of fields, and recovery of Catalan’s constant
+    from either zero-order sum. Transcendence over that field also uses Goel’s joint independence theorem.
+    The prime-dilated family, the cube, the single-kernel and odd-derivative results and the telescoping
+    criterion remain outside this selection. Lean does not verify the external calculation or prove
+    Goel’s theorem.
 review:
   status: self-assessed
-  notes: Self-assessment of the six statements against Hexagon 2612.01853v1. The independent manuscript
+  notes: Self-assessment of the ten statements against Hexagon 2612.01853v1. The independent manuscript
     audit is separate from Lean verification.
 alignment:
   namespace: BetaRecovery
   statements:
-  - source: Lemma 2, analytic consequence. Every even derivative sum converges to the coefficient
-      row plus a rational offset.
+  - source: Lemma 2, analytic consequence. Every even derivative sum converges to the coefficient row
+      plus a rational offset.
     lean: BetaRecovery.evaluation
     module: BetaRecoverySolution
     status: proved
@@ -126,24 +181,80 @@ alignment:
     lean: BetaRecovery.recovery
     module: BetaRecoverySolution
     status: proved
-  - source: Section 2, degrees 16 and 34. Every window of 50 values and the first inverse row for
-      Catalan’s constant.
+  - source: Section 2, degrees 16 and 34. Every window of 50 values and the first inverse row for Catalan’s
+      constant.
     lean: BetaRecovery.fifty_values
     module: BetaRecoverySolution
     status: proved
-  - source: Section 3.3, general calculation. Degree 16 and 34 with nonzero first constant term
-      gives the shifted window of 51 values.
+  - source: Section 3.3, general calculation. Degree 16 and 34 with nonzero first constant term gives
+      the shifted window of 51 values.
     lean: BetaRecovery.original_orders
     module: BetaRecoverySolution
     status: proved
-  - source: Section 3.3, general calculation. The two tails and the even beta values from 4 onward
-      span the same rational subspace with 1.
+  - source: Section 3.3, general calculation. The two tails and the even beta values from 4 onward span
+      the same rational subspace with 1.
     lean: BetaRecovery.all_orders
     module: BetaRecoverySolution
     status: proved
-  - source: Section 3.3, general calculation. Either qualifying order-zero sum recovers Catalan’s
-      constant from the 51 observations and 1.
+  - source: Section 3.3, general calculation. Either qualifying order-zero sum recovers Catalan’s constant
+      from the 51 observations and 1.
     lean: BetaRecovery.restore
     module: BetaRecoverySolution
     status: proved
+  - source: Lemma 2 for the concrete kernel powers. Given the finite local and coefficient checks, their
+      even derivative sums converge to the affine rows.
+    lean: BetaRecovery.fixed_evaluation
+    module: BetaRecoverySolution
+    status: conditional
+    hypotheses:
+    - For each required power, the principal numerators satisfy the 481 local congruences modulo the
+      pole powers. Coefficients beyond those powers are zero and reflection across index 240 multiplies
+      order i by (−1)^i.
+    - After division by a positive integer, each integer polynomial has the signed even coefficients
+      divided by the corresponding factorials, with the indicated degree bound. The bounds are 16 and
+      34 at powers 1 and 2.
+  - source: Corollary 4 at n = 480. The 35 plus 16 shifted sums recover the 51 values from β(4) to β(104).
+      Adjoining either undifferentiated sum recovers Catalan’s constant.
+    lean: BetaRecovery.fixed_window
+    module: BetaRecoverySolution
+    status: conditional
+    hypotheses:
+    - For each required power, the principal numerators satisfy the 481 local congruences modulo the
+      pole powers. Coefficients beyond those powers are zero and reflection across index 240 multiplies
+      order i by (−1)^i.
+    - After division by a positive integer, each integer polynomial has the signed even coefficients
+      divided by the corresponding factorials, with the indicated degree bound. The bounds are 16 and
+      34 at powers 1 and 2.
+    - For the two integer polynomials the constant and top coefficients reduce to (4659, 7959) and (6079,
+      8855) modulo 10007. The degree (16,34) resultant reduces to 8627.
+  - source: Corollary 4 at n = 480. Equality of rational spans with 1 and of fields for the specified
+      higher derivative sums and all even beta values from 4 onward.
+    lean: BetaRecovery.fixed_orders
+    module: BetaRecoverySolution
+    status: conditional
+    hypotheses:
+    - For each required power, the principal numerators satisfy the 481 local congruences modulo the
+      pole powers. Coefficients beyond those powers are zero and reflection across index 240 multiplies
+      order i by (−1)^i.
+    - After division by a positive integer, each integer polynomial has the signed even coefficients
+      divided by the corresponding factorials, with the indicated degree bound. The bounds are 16 and
+      34 at powers 1 and 2.
+    - For the two integer polynomials the constant and top coefficients reduce to (4659, 7959) and (6079,
+      8855) modulo 10007. The degree (16,34) resultant reduces to 8627.
+  - source: Corollary 4 at n = 480. Transcendence of Catalan’s constant over the field generated by
+      the two lists, using joint independence.
+    lean: BetaRecovery.catalan_transcendental
+    module: BetaRecoverySolution
+    status: conditional
+    hypotheses:
+    - For each required power, the principal numerators satisfy the 481 local congruences modulo the
+      pole powers. Coefficients beyond those powers are zero and reflection across index 240 multiplies
+      order i by (−1)^i.
+    - After division by a positive integer, each integer polynomial has the signed even coefficients
+      divided by the corresponding factorials, with the indicated degree bound. The bounds are 16 and
+      34 at powers 1 and 2.
+    - For the two integer polynomials the constant and top coefficients reduce to (4659, 7959) and (6079,
+      8855) modulo 10007. The degree (16,34) resultant reduces to 8627.
+    - The family i ↦ β(2i+2), for natural i starting at zero, is algebraically independent over the
+      rationals.
 acknowledgements: Prepared with Codex using Lean and Mathlib.

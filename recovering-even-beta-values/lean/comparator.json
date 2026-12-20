@@ -7,7 +7,11 @@
     "BetaRecovery.fifty_values",
     "BetaRecovery.original_orders",
     "BetaRecovery.all_orders",
-    "BetaRecovery.restore"
+    "BetaRecovery.restore",
+    "BetaRecovery.fixed_evaluation",
+    "BetaRecovery.fixed_window",
+    "BetaRecovery.fixed_orders",
+    "BetaRecovery.catalan_transcendental"
   ],
   "definition_names": [],
   "permitted_axioms": [

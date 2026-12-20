@@ -1,10 +1,40 @@
-# Recovering even Dirichlet beta values from alternating derivative sums
+# Krisman's kernel and its square recover every even Dirichlet beta value
 
 [Hexagon 2612.01853v1](https://hexagonmath.org/2612.01853v1) · [Paper](../output/pdf/recovering-even-beta-values.pdf) · [Statements](BetaRecoveryChallenge.lean) · [Solution](BetaRecoverySolution.lean) · [Metadata](formalization.yaml)
 
-Lean proves the general recovery argument in Section 2. It starts with finite rational partial fractions, takes their actual derivatives, proves convergence of the alternating sums and constructs an invertible rational affine system. It also proves the calculations for 50 and 51 values used in Theorem 1 and Corollary 4.
+At $n=480$, take the even derivative sums starting at order two for Krisman’s kernel and four for its square. The first 35 and 16 sums respectively give a rational affine system for $\beta(4),\beta(6),\ldots,\beta(104)$. Either undifferentiated sum then recovers Catalan’s constant. The two infinite lists generate the same field as the even beta values from 4 onward.
 
-**Scope.** The hypotheses on coefficients, degrees and coprimality belong to the general result. Whether Krisman’s two specific functions meet these hypotheses is a separate part of the paper. The formalization does not establish Theorem 1 for $n=480$ or $480p$.
+**Conditional reduction for the fixed functions.** The four new statements in [Fixed.lean](BetaRecovery/Fixed.lean) take finite arithmetic facts as explicit hypotheses. A [separate checker](fixed_check.py) reproduces them outside Lean. The conclusion that Catalan’s constant is transcendental over this field also assumes the joint independence of positive even beta values. The six general results below require neither external calculation nor independence.
+
+## From the coefficients to the functions
+
+[Definitions](BetaRecovery/Definitions.lean) spells out equation (1) at 480. The numerator has the factor $2t+481$ and the 1,602 triple zeros from $-1041$ through $560$. At address $a$ the pole is $-a-1/2$, with denominator exponent $B_a=8+\#\{\kappa:3\kappa\le\min(a,480-a)\}$ for the 27 listed indices. [FixedData](BetaRecovery/FixedData.lean) defines the local checks.
+
+For power $q$, let $w=t+a+1/2$, $r=qB_a$, $N$ be the numerator and $D_a$ the denominator of that power with the factor $w^r$ removed. For each address the computation checks
+
+$$
+  D_a \sum_{i=1}^r c_{a,i} w^{r-i} \equiv N^q \pmod{w^r}.
+$$
+
+Here $N$ is the numerator of the original kernel before taking powers. The program also checks reflection $c_{480-a,i}=(-1)^i c_{a,i}$ and uses zero coefficients above order $r$. These are the premises of `localData`. In [Patch](BetaRecovery/Patch.lean), Lean proves that the difference after clearing denominators is divisible by every pole power, hence by their product. The difference has smaller degree, so it vanishes. [Identify](BetaRecovery/Identify.lean) proves equality of the functions on $t>-1/2$ and transfers all derivatives at nonnegative integers. [Reflection](BetaRecovery/Reflection.lean) proves the signed odd orders vanish, including at the central pole.
+
+## What the four statements check
+
+- `fixed_evaluation` proves convergence and the affine formula for each even derivative of a power with the given finite data. This uses only `localData` and `rowData`. The latter records the signed even coefficients in the normalization below and an upper bound on the degree.
+- `fixed_window` proves invertibility of the shifted system and the assertion about either zeroth sum. Its further hypothesis `residues` supplies five modular checks. [Residues](BetaRecovery/Residues.lean) proves the exact degrees, nonzero constant terms and coprimality over the rationals.
+- `fixed_orders` uses the same inputs to prove the two lists and the beta values generate identical rational subspaces after adjoining 1, and identical fields. Quantifying over all rational subspaces expresses both directions of recovery.
+- `catalan_transcendental` uses [Goel, v1.03, Theorem 1.1](https://github.com/david44hello/paper_catalans-constant-and-its-cousins-are-transcendental/tree/73dd4b5b8b8bcb23f376cc7734620edf36652f63) for the primitive character modulo four at the positive even integers. The hypothesis is algebraic independence over $\mathbb Q$ of the family $i\mapsto\beta(2i+2)$ for $i\ge 0$. [Fields](BetaRecovery/Fields.lean) separates its first member from the tail and extends scalars to the field of fractions. Field equality then gives the conclusion about the sums.
+
+## Reproducing the external calculation
+
+Run `python3 fixed_check.py` with Python 3 and `python-flint` 0.9.0. It uses four worker processes. It computes the principal parts in $2w$, verifies the congruences in $w$ by exact multiplication and checks both members of each reflected pair. It clears the common denominator of each rational polynomial, then reduces the two integer polynomials modulo 10007.
+
+| Power | Degree | Denominator mod 10007 | Constant mod 10007 | Leading coefficient mod 10007 |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 16 | 1177 | 4659 | 7959 |
+| 2 | 34 | 8195 | 6079 | 8855 |
+
+The resultant is 8627 modulo 10007. The paper’s first row gives 4016 in the $x$ coordinate. If $a=1177\cdot 2^{8621}/4$ and $b=8195\cdot 2^{17242}/4$, the conversion multiplies 4016 by $a^{34}b^{16}4^{-16\cdot34}$ modulo 10007. The checker compares both constants and this resultant with the paper. The [original programs](../README.md#reproduce-the-certificate) independently reproduce the manuscript table.
 
 ## How the data specify a function
 
@@ -22,7 +52,7 @@ $$
 
 Write $J_h$ in the code for the paper’s $J_{2h}(F)$. The limit uses the first $M$ terms in order as $M$ tends to infinity. The value $V_j$ is $2^{2j+2}(2j+1)!\,\beta(2j+2)$.
 
-## Six verified statements
+## Six general statements proved as stated
 
 | Declaration | What the proof establishes |
 | --- | --- |
@@ -37,7 +67,7 @@ The [even derivative formula](BetaRecovery/Atoms.lean) shifts the normalized pol
 
 ## Outside this selection
 
-The construction of the auxiliary rational function $H_F$ in Lemma 2 is separate from the rational offset proved here. Also excluded are the partial fractions of the specific kernels, the finite certificates, the prime-dilation proof, the cube, the independence and transcendence results, the single-kernel and odd-derivative results and the telescoping criterion. The [two certificate programs](../README.md#reproduce-the-certificate) reproduce the four numerical rows independently of Lean.
+The prime-dilated family, the cube, the single-kernel and odd-derivative results and the telescoping criterion remain outside this selection. Lean does not verify the external calculation or prove Goel’s theorem.
 
 ## Reproduce the checks
 

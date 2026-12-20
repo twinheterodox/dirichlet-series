@@ -1,3 +1,3 @@
 module
 
-public import BetaRecovery.Restore
+public import BetaRecovery.Fixed
