@@ -15,13 +15,9 @@ Using Goel’s joint algebraic-independence theorem, Corollary 5 shows exactly w
 
 ## Lean
 
-[Verified targets and proof sources](https://github.com/twinheterodox/dirichlet-series/blob/e67ca4fa30fcef4e2bdf0695e51bf02008051306/recovering-even-beta-values/lean/README.md) · [Current project](lean/README.md)
+[Verified targets and proof sources](https://github.com/twinheterodox/dirichlet-series/blob/2c8eaf610dbd8dc09e98c67fe001af07543f088e/recovering-even-beta-values/lean/README.md) · [Current project](lean/README.md)
 
-Lean proves the alternating derivative sum formula of Lemma 2 for finite rational partial fractions with zero signed odd coefficients. It proves Lemma 3 for coprime coefficient polynomials, including the 34 plus 16 window and Catalan’s constant at order zero.
-
-For any such pair of degree 16 and 34, the 51 shifted sums start at orders two and four. The coefficient conditions in the guide show when either order-zero sum restores Catalan’s constant.
-
-The calculation of the partial fractions of Krisman’s kernel and its powers, the finite certificates and the prime-dilation proof are outside Lean. This leaves the asserted specializations at 480 and 480 times a large prime, as well as the field and transcendence results, outside this selection.
+The six general Lean statements include the convergence argument and affine inversion. For the two fixed functions at 480 the proof takes the exact finite arithmetic documented in the guide as an input. It derives the partial fractions, coprimality and recovery of β(4), β(6), … from the sums starting at orders two and four. Either order-zero sum restores Catalan’s constant. Transcendence over the generated field also uses Goel’s joint independence theorem. Prime dilation remains outside this selection.
 
 ## Reproduce the certificate
 
