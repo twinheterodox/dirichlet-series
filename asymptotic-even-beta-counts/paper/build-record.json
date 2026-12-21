@@ -1,8 +1,8 @@
 {
   "source": "paper/asymptotic-even-beta-counts.tex",
-  "source_sha256": "bb2e82b9fb1545889fbc47c23a6b0fe1f5b88291d44ff50d025159ca12fa49e1",
+  "source_sha256": "ac26b043c3ccd3f3a4cd9b61e76d96fcb1dba8e99598590abaf59dfc70d91e80",
   "pdf": "output/pdf/asymptotic-even-beta-counts.pdf",
-  "pdf_sha256": "98a92fd00154805784d26fd34a3b67c88cbcb3d68cac49a2115c1188c55f0ec8",
+  "pdf_sha256": "14e56732a3302bb3ed2a2f48030bceb7763944bd970aeee5da039f351c02da24",
   "pages": 13,
   "latex_engine": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "unresolved_references": false,

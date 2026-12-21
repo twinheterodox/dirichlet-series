@@ -25,8 +25,8 @@ leading arithmetic cost by three.
 
 ## Lean formalization
 
-The [pinned Lean 4 proof](https://github.com/twinheterodox/dirichlet-series/blob/051f0e3885a25eb5450a625cda930b1ee7f1222b/asymptotic-even-beta-counts/lean/README.md) establishes Theorem 1.1 with the stated
-constant for all sufficiently large even cutoffs. It uses periodic finite
+The [pinned Lean 4 proof](https://github.com/twinheterodox/dirichlet-series/blob/2a84c56b9c6b0da6f658e14889297a9e3c887a8d/asymptotic-even-beta-counts/lean/README.md) establishes Theorem 1.1 with the stated
+constant for all sufficiently large even cutoffs, even after deleting any fixed finite set of indices. It uses periodic finite
 grids and a real recurrence. The [independent statement](lean/AsymptoticBetaChallenge.lean)
 and [reproduction instructions](lean/README.md) accompany the proof.
 
