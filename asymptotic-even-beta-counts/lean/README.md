@@ -13,7 +13,7 @@ $$
 \sqrt{\frac{s\log\log s}{\log s}}.
 $$
 
-The [independent statement](AsymptoticBetaChallenge.lean) defines the beta
+The [independent statements](AsymptoticBetaChallenge.lean) define the beta
 and zeta values by their series. The cutoff is existential.
 
 ```lean
@@ -21,6 +21,12 @@ theorem AsymptoticBeta.irrational_count (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ s : ℕ, N ≤ s → Even s →
       (2 * Real.sqrt (kappa / 3) - ε) * scale s ≤ (irrationalCount s : ℝ)
 ```
+
+## Finite omissions
+
+[AsymptoticBeta.omit_finite](AsymptoticBeta/Omissions.lean) removes any fixed finite set of indices $j$. The count falls by at most the size of that set. Apply Theorem 1.1 with half the error and use the divergence of the scale to absorb that fixed loss. The leading constant is unchanged.
+
+[AsymptoticBeta.omit_initial](AsymptoticBeta/Omissions.lean) gives the bound directly for the list starting at $\beta(2m+2)$, for every fixed $m$.
 
 ## Proof
 
@@ -45,6 +51,8 @@ whose absolute value is strictly less than one.
 - The [minor bound](AsymptoticBeta/Minor.lean) puts the absolute value of
   the scaled determinant strictly between zero and one.
 
+The [registered version](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000039&version=1) covers the [original statement](https://github.com/twinheterodox/dirichlet-series/blob/051f0e3885a25eb5450a625cda930b1ee7f1222b/asymptotic-even-beta-counts/lean/README.md). This revision adds the two results on finite omissions.
+
 ## Reproduce the check
 
 Check out the full repository to include the sibling package
@@ -57,8 +65,8 @@ sh compare.sh
 ```
 
 The [script](compare.sh) builds the Challenge and Solution, exports both
-with `leanexport` and runs Comparator. Only the Challenge contains a proof
-placeholder. The [configuration](comparator.json) allows `propext`,
+with `leanexport` and runs Comparator. Only the Challenge contains proof
+placeholders. The [configuration](comparator.json) allows `propext`,
 `Classical.choice` and `Quot.sound`.
 
 [Formalization metadata](formalization.yaml) · [Apache License 2.0](../../LICENSE)

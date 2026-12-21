@@ -2,7 +2,9 @@
   "challenge_module": "AsymptoticBetaChallenge",
   "solution_module": "AsymptoticBetaSolution",
   "theorem_names": [
-    "AsymptoticBeta.irrational_count"
+    "AsymptoticBeta.irrational_count",
+    "AsymptoticBeta.omit_finite",
+    "AsymptoticBeta.omit_initial"
   ],
   "definition_names": [],
   "permitted_axioms": [

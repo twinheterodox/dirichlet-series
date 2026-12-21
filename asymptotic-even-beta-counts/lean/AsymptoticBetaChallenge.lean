@@ -32,4 +32,18 @@ theorem irrational_count (ε : ℝ) (hε : 0 < ε) :
       (2 * Real.sqrt (kappa / 3) - ε) * scale s ≤ (irrationalCount s : ℝ) := by
   sorry
 
+open scoped Classical
+
+theorem omit_finite (D : Finset ℕ) (ε : ℝ) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ s : ℕ, N ≤ s → Even s →
+      (2 * Real.sqrt (kappa / 3) - ε) * scale s ≤
+        ((((Finset.Icc 1 (s / 2)).filter fun j ↦ Irrational (beta (2*j))) \ D).card : ℝ) := by
+  sorry
+
+theorem omit_initial (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ s : ℕ, N ≤ s → Even s →
+      (2 * Real.sqrt (kappa / 3) - ε) * scale s ≤
+        (((Finset.Icc (m+1) (s / 2)).filter fun j ↦ Irrational (beta (2*j))).card : ℝ) := by
+  sorry
+
 end AsymptoticBeta

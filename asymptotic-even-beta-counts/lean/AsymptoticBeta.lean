@@ -1,3 +1,3 @@
 module
 
-public import AsymptoticBeta.Finish
+public import AsymptoticBeta.Omissions
