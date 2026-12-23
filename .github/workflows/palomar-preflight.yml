@@ -1,0 +1,22 @@
+name: Palomar preflight for beta-six-to-thirty-eight
+
+on:
+  push:
+    branches: [palomar-preflight-chain-a383fd1]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/dirichlet-series
+      commit: a383fd15b66b6e288b60c16dc93710d318f37f0f
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chaina383fd1
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"beta-six-to-thirty-eight/lean","comparator_config_path":"beta-six-to-thirty-eight/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
