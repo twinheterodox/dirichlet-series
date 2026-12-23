@@ -19,7 +19,7 @@ The reference and source-reading records are in [`sources/`](sources).
 
 ## Lean formalization
 
-[Hexagon 2612.01145v1](https://hexagonmath.org/2612.01145v1) · [Pinned Lean proof](https://github.com/twinheterodox/dirichlet-series/blob/436d89afb79443ab3d6d9af693c3fb646a178fda/beta-six-to-thirty-eight/lean/README.md) · [Statements](lean/Beta38Challenge.lean)
+[Hexagon 2612.01145v1](https://hexagonmath.org/2612.01145v1) · [Pinned Lean proof](https://github.com/twinheterodox/dirichlet-series/blob/a383fd15b66b6e288b60c16dc93710d318f37f0f/beta-six-to-thirty-eight/lean/README.md) · [Statements](lean/Beta38Challenge.lean)
 
 Lean proves Theorem 1 from the alternating series. The same witness gives
 the endpoint 54 by inclusion. The [build guide](lean/README.md) explains
