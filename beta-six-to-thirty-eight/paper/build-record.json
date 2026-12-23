@@ -1,14 +1,14 @@
 {
   "source": "paper/beta-six-to-thirty-eight.tex",
-  "source_sha256": "26c173c922d71ae49473deeb374875534682098d46f2be2cc553eca669acc735",
+  "source_sha256": "de932dade83f0c03d893256a61789e1cd77bd6893b074013f34c127c55cd47a1",
   "tex_inputs_sha256": {
-    "paper/beta-six-to-thirty-eight.tex": "26c173c922d71ae49473deeb374875534682098d46f2be2cc553eca669acc735",
+    "paper/beta-six-to-thirty-eight.tex": "de932dade83f0c03d893256a61789e1cd77bd6893b074013f34c127c55cd47a1",
     "paper/determinant.tex": "7e7d637cbadc36c3cce328f01d05160acbb52b9e2727c903c8beda3fd0791956",
     "paper/single-form.tex": "9217532f20321ead3be95e3356cfc0e964e2d5681d31d2c8499b03d66a6206c6"
   },
   "pdf": "output/pdf/beta-six-to-thirty-eight.pdf",
-  "pdf_sha256": "6ffef6506d69a84028a1ebff8b9126c15132c9e0340708db5cd7f17b5877e19b",
-  "pages": 18,
+  "pdf_sha256": "a607ddb9b938d6c78c1cdd625e7e1fcf55b4b9064d1580361a677a55ababc17d",
+  "pages": 19,
   "latex_engine": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "unresolved_references": false,
   "overfull_boxes": false

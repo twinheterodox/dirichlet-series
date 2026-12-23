@@ -55,3 +55,17 @@ Lai and Sprang, arXiv:2306.10393v2, Lemma 2.3. The auxiliary-prime
 criterion explains why a nonzero rational constant modulo an unbounded
 sequence of primes suffices in the single-form proof.
 https://arxiv.org/abs/2306.10393v2
+
+Literature update, December 23, 2026
+
+D. Goel, Catalan’s Constant and Its Cousins Are Transcendental,
+Theorem 1.1, pp. 2–3. The primitive odd character modulo four gives
+every positive even beta value. The claimed algebraic independence
+would imply transcendence throughout both intervals.
+https://hexagonmath.org/2612.01631v1
+
+D. Goel, Grothendieck’s (1966) Period Conjecture Holds for Mixed Tate
+Motives over Every Number Field, Theorem 1.1 and Corollary 1.3.
+We checked which period results the first preprint invokes. Both
+preprints and their inputs lie outside the audit and the Lean proof.
+https://hexagonmath.org/2612.01575v1

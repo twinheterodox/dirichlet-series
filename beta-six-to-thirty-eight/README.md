@@ -7,6 +7,11 @@ Theorem 1 locates an irrational even Dirichlet beta value among the 17
 indices 6, 8, …, 38. The earlier interval beginning at 6 ended at 66.
 The Appendix gives a separate single-form proof with endpoint 54.
 
+[Goel’s later Theorem 1.1](https://hexagonmath.org/2612.01631v1) would
+make every value in both lists transcendental. The revised introduction
+explains the character and parity conditions. Our bounds use neither
+that preprint nor its period-theoretic inputs.
+
 Read [`output/pdf/beta-six-to-thirty-eight.pdf`](output/pdf/beta-six-to-thirty-eight.pdf).
 The editable source is [`paper/beta-six-to-thirty-eight.tex`](paper/beta-six-to-thirty-eight.tex). Its two
 included files contain the determinant proof and the single-form proof.

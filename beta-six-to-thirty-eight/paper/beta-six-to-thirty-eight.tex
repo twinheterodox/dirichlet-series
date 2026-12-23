@@ -18,12 +18,12 @@
 \setlength{\emergencystretch}{1.5em}
 \title{\LARGE\bfseries One of \(\beta(6),\beta(8),\ldots,\beta(38)\) is irrational}
 \author{twinheterodox\\[-1pt]\small Prepared with Codex}
-\date{December 10, 2026}
+\date{December 10, 2026 \quad Revised December 23, 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We prove that at least one of the seventeen Dirichlet beta values \(\beta(6),\beta(8),\ldots,\beta(38)\) is irrational. Our previous interval starting at 6 contained thirty-one values and ended at 66~\cite{Two}. Krisman's theorem for the interval from 4 to 22~\cite{Krisman} leaves open whether \(\beta(4)\) is its only irrational member. A second proof, using a single linear form, gives the weaker conclusion that one of \(\beta(6),\beta(8),\ldots,\beta(54)\) is irrational.
+We prove that at least one of the seventeen Dirichlet beta values \(\beta(6),\beta(8),\ldots,\beta(38)\) is irrational. Our previous interval starting at 6 contained thirty-one values and ended at 66~\cite{Two}. Krisman's theorem for the interval from 4 to 22~\cite{Krisman} would hold even if \(\beta(4)\) were its only irrational member. A second proof, using a single linear form, gives the weaker conclusion that one of \(\beta(6),\beta(8),\ldots,\beta(54)\) is irrational.
 \end{abstract}
 
 \section{An irrational value beyond \texorpdfstring{\(\beta(4)\)}{beta(4)}}
@@ -39,7 +39,15 @@ Krisman proved that one of \(\beta(4),\beta(6),\ldots,\beta(22)\) is irrational~
 At least one of \(\beta(6),\beta(8),\ldots,\beta(38)\) is irrational.
 \end{theorem}
 
-Thus at least two indices in \(\{2,6,8,\ldots,38\}\) give irrational beta values. One is 2. Which of the seventeen higher indices works remains open.
+Thus at least two indices in \(\{2,6,8,\ldots,38\}\) give irrational beta values. One is 2. Our argument does not identify an individual higher index.
+
+\paragraph{A later result.}
+After the first version of this paper, Goel~\cite[Theorem~1.1]{GoelL} announced joint algebraic independence of a family containing the values \(L(k,\chi)\) for primitive Dirichlet characters \(\chi\) and integers \(k\ge 2\) with \(\chi(-1)=(-1)^{k-1}\).
+The primitive character \(\chi_{-4}\) modulo four takes the values \(1,-1\) on the classes \(1,3\) and vanishes on even integers. Thus \(L(k,\chi_{-4})=\beta(k)\), and the parity condition holds for every positive even \(k\). Goel's claim would make all seventeen values through \(\beta(38)\) and all twenty-five through \(\beta(54)\) transcendental.
+
+Goel invokes a companion preprint~\cite[Theorem~1.1 and Corollary~1.3]{GoelP} on Grothendieck's period conjecture for rational mixed Tate motives over number fields. Its inputs include motivic universality, a period orbit bound and compatibility of \(p\)-adic \'etale realization. We have not verified these preprint results. The two arguments here give finite interval bounds independently of them.
+
+\paragraph{How the interval shrinks.}
 
 Four differentiations turn \((x-\xi)^{-2}\) into \(120(x-\xi)^{-6}\). Alternating summation at half-integer distances then produces \(\beta(6)\). A pole of order four similarly gives \(\beta(8)\), and reflection cancels the odd orders. Rivoal used this shift by differentiation to remove \(\zeta(3)\) from odd zeta forms~\cite[\S2, Lemma~1]{Rivoal}.
 
@@ -53,7 +61,7 @@ Why does a determinant help? Group the poles whose squares have the same nonzero
 \input{paper/single-form}
 
 \section*{Verification}
-Independent Codex sessions checked the nonvanishing arguments during preparation. A separate audit of the December 10, 2026 draft checked both written proofs and their exposition. It reproduced the initial nonzero minor, all 53,734 prime intervals, all 25 contour bounds, and the gap in~\eqref{eq:beta-positive-margin}. For Appendix~\ref{sec:single} it reproduced the 244,249 intervals, the negative decay exponent, and the nonzero residues of the rational correction. Both contour calculations use Arb for interval arithmetic. The audit used the cited binary apolarity theorem as a mathematical input.
+Separate Codex sessions checked the nonvanishing arguments during preparation. Another AI session audited both proofs of the December 10, 2026 draft in a separate reading and numerical reconstruction. It reproduced the initial nonzero minor, all 53,734 prime intervals, all 25 contour bounds, and the gap in~\eqref{eq:beta-positive-margin}. For Appendix~\ref{sec:single} it reproduced the 244,249 intervals, the negative decay exponent, and the nonzero residues of the rational correction. The auditor used the same Arb interval arithmetic library for a separate contour calculation. The audit used the cited binary apolarity theorem as a mathematical input.
 
 From the project root, run \texttt{python3 checks/verify.py} with \texttt{python-flint} installed (the recorded run used version 0.9.0). The program rebuilds the initial matrix and checks the local prime bounds on every interval. It certifies the contour bound at 25 values of $s$, integrates the interpolated bound in $s$, and regenerates the single-form certificate. Its data files are in \texttt{checks/}.
 \begin{center}
@@ -85,6 +93,8 @@ of the single linear form is outside the formalization.
 \bibitem{LZ} L. Lai and L. Zhou, At least two of \(\zeta(5),\zeta(7),\ldots,\zeta(35)\) are irrational, \emph{Publ. Math. Debrecen} \textbf{101} (2022), 353--372. \href{https://doi.org/10.5486/PMD.2022.9252}{doi:10.5486/PMD.2022.9252}.
 \bibitem{Catalan} OpenAI, \emph{Catalan's constant is irrational}, September 24, 2026. \href{https://github.com/openai/math/blob/main/preprints/Catalans-constant-is-irrational-September-24-2026/paper.pdf}{Manuscript} and \href{https://mathcommunity.github.io/oai-math-revised/papers/Catalans-constant-is-irrational-September-24-2026/}{verification record}.
 \bibitem{Krisman} S. Krisman, \emph{One of \(\beta(4),\beta(6),\ldots,\beta(22)\) is irrational} (2026). \href{https://hexagonmath.org/2612.00909v1}{Hexagon 2612.00909v1}.
+\bibitem{GoelL} D. Goel, \emph{Catalan's constant and its cousins are transcendental}, preprint (2026). \href{https://hexagonmath.org/2612.01631v1}{Hexagon 2612.01631v1}.
+\bibitem{GoelP} D. Goel, \emph{Grothendieck's (1966) period conjecture holds for mixed Tate motives over every number field}, preprint (2026). \href{https://hexagonmath.org/2612.01575v1}{Hexagon 2612.01575v1}.
 \bibitem{Two} twinheterodox, \emph{Two shorter intervals of even Dirichlet beta values} (2026). \href{https://hexagonmath.org/2611.00601v1}{Hexagon 2611.00601v1}.
 \bibitem{Uniform} twinheterodox, \emph{Uniform intervals for irrational even beta values} (2026). \href{https://hexagonmath.org/2611.00605v1}{Hexagon 2611.00605v1}.
 \bibitem{Davidson} M. Davidson, \emph{The irrationality of \(\zeta(5)\) and finite windows of odd zeta values} (2026). \href{https://arxiv.org/abs/2612.06858v1}{arXiv:2612.06858v1}.

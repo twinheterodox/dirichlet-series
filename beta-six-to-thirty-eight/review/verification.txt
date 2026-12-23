@@ -24,8 +24,9 @@ For exposition the introduction, the determinant proof and the appendix
 were read in the assembled manuscript. The numerical results are
 certificates for the finite components of the written proof.
 
-A subsequent independent audit of the December 10 draft read both
-proofs and reproduced the determinant, all 53,734 prime intervals, all
+Separate Codex sessions checked nonvanishing during preparation.
+The contributor supplied a subsequent audit by another AI session.
+That session read both proofs of the December 10 draft and reproduced the determinant, all 53,734 prime intervals, all
 25 contour bounds and the gap 2.812691596768… on the M² scale. For the
 single-form proof it reproduced the 244,249 intervals, the negative
 decay exponent and the nonzero residues. The auditor used the same Arb

@@ -17,6 +17,8 @@ has irrational sum. The proof does not specify which of the seventeen sums is ir
 
 Both statements give the series explicitly. The appendix's independent construction of a single linear form and the cited result on Catalan's constant are outside the formalization.
 
+[Goel's later preprint, Theorem 1.1](https://hexagonmath.org/2612.01631v1) concerns primitive characters with $\chi(-1)=(-1)^{k-1}$ for $k\ge 2$. The primitive character modulo four is odd, so every even $k$ qualifies and $L(k,\chi_{-4})=\beta(k)$. The claimed joint algebraic independence would give transcendence of every value in both intervals. Goel uses [period results for mixed Tate motives](https://hexagonmath.org/2612.01575v1). We have not verified those preprints. The determinant proof here uses fourth derivatives and divisibility of minors to remove eight candidates from the single-form interval without a period conjecture.
+
 ## Proof
 
 [The final argument](Beta38/Final.lean) combines three estimates. If every value in the interval were rational, the arithmetic lower bound on a nonzero minor would eventually exceed the analytic upper bound.
