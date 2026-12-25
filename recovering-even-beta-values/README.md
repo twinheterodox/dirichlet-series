@@ -17,7 +17,9 @@ Using Goel’s joint algebraic-independence theorem, Corollary 5 shows exactly w
 
 [Verified targets and proof sources](https://github.com/twinheterodox/dirichlet-series/blob/2c8eaf610dbd8dc09e98c67fe001af07543f088e/recovering-even-beta-values/lean/README.md) · [Current project](lean/README.md)
 
-The six general Lean statements include the convergence argument and affine inversion. For the two fixed functions at 480 the proof takes the exact finite arithmetic documented in the guide as an input. It derives the partial fractions, coprimality and recovery of β(4), β(6), … from the sums starting at orders two and four. Either order-zero sum restores Catalan’s constant. Transcendence over the generated field also uses Goel’s joint independence theorem. Prime dilation remains outside this selection.
+**Historical scope.** The first six results cover convergence and affine inversion for general kernels. The earlier exclusion of the fixed kernels, field equality for those kernels and transcendence applies to that initial selection.
+
+**Current scope.** Four further results treat the kernel at 480 and its square. They assume the local polynomial congruences, coefficient identities and reflection relations documented in the guide. Inversion also uses the five modular checks. Lean derives the partial fractions and coprimality. The two lists of sums starting at orders two and four and the beta values from β(4) onward generate equal rational spans after adjoining 1, and equal fields. Either order-zero sum restores Catalan’s constant. Its transcendence over the field of the two lists additionally assumes Goel’s joint algebraic independence of the positive even beta values. Prime dilation remains outside this selection.
 
 ## Reproduce the certificate
 
