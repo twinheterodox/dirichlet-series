@@ -1,0 +1,22 @@
+{
+  "challenge_module": "MobiusGapChallenge",
+  "solution_module": "MobiusGapSolution",
+  "theorem_names": [
+    "MobiusGap.exponentCriterion",
+    "MobiusGap.endpointObstruction",
+    "MobiusGap.commonExponent",
+    "MobiusGap.strictObstruction",
+    "MobiusGap.constantCriterion",
+    "MobiusGap.commonConstant",
+    "MobiusGap.normalizedDensity",
+    "MobiusGap.densityApproximation",
+    "MobiusGap.densityLimit",
+    "MobiusGap.inverseInvariant"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

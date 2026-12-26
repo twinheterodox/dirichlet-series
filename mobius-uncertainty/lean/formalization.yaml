@@ -1,0 +1,229 @@
+version: v0.4
+project:
+  name: A sharp uncertainty principle for Möbius inversion
+  description: Sharp exponents and leading constants for simultaneous support bounds under Möbius inversion, and
+    the best density constant for multiplicative inputs.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11A25
+  - 11N37
+  - 05A20
+sources:
+- title: A sharp uncertainty principle for Möbius inversion
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2612.08612v1
+  note: Sharp exponents and leading constants for simultaneous support bounds under Möbius inversion, and the best
+    density constant for multiplicative inputs. Source TeX SHA-256 80dd080e8d3e1be3fc3a8b467d5badd8f81a4f94517b97c2f4990fd6dac6747c.
+  license: CC-BY-4.0
+- title: 'Counting numbers in multiplicative sets: Landau versus Ramanujan'
+  authors:
+  - Pieter Moree
+  type: paper
+  relationship: background
+  location: Šiauliai Math. Semin. 8 (16), 2013, 161–179. Theorem 1, p. 162.
+  id: https://pure.mpg.de/pubman/item/item_3121198_3/component/file_3121199/Moree_counting%2Bnumbers_oa_2013.pdf#page=2
+  note: MultiplicativeMean. For any normalized multiplicative support whose prime count differs from δ times the
+    full prime count by a bounded amount, 0 < δ < 1, the product of its local reciprocal masses times (1 − 1/p)^δ
+    converges to b > 0 and its count times (log x)^(1−δ)/x tends to b/Γ(δ).
+- title: On the asymptotic density of the support of a Dirichlet convolution
+  authors:
+  - Carlo Sanna
+  type: paper
+  relationship: background
+  location: arXiv:1303.5617v1, p. 5, Lemma 2.4 and (4), and p. 7, Remark 4.1.
+  id: https://arxiv.org/pdf/1303.5617v1#page=5
+  note: SannaDensity. Every normalized multiplicative support has natural density equal to the limit of the products
+    of its local reciprocal masses times (1 − 1/p). It is positive exactly when the omitted primes have summable
+    reciprocals. The problem about the best constant is posed after Remark 4.1.
+- title: Uncertainty principles connected with the Möbius inversion formula
+  authors:
+  - Paul Pollack
+  - Carlo Sanna
+  type: paper
+  relationship: background
+  location: Section 6, p. 471.
+  id: https://doi.org/10.1017/S0004972712001128
+  note: The question about a common exponent and examples at one half.
+- title: Möbius transform, moment-angle complexes and Halperin–Carlsson conjecture
+  authors:
+  - Xiangyu Cao
+  - Zhi Lü
+  type: paper
+  relationship: background
+  location: arXiv:0908.3174v2, Theorem 1.2.
+  id: https://doi.org/10.1007/s10801-011-0296-2
+  note: An earlier support bound for Boolean inversion modulo two on a restricted class of inputs.
+- title: An uncertainty principle for Möbius inversion on posets
+  authors:
+  - Marcel K. Goh
+  type: paper
+  relationship: background
+  location: Contributions to Discrete Mathematics 21, 2026, Theorem 2.1.
+  id: https://doi.org/10.55016/6ej3y980
+  note: Comparison with infinitude of supports in partially ordered sets.
+- title: A note on the Möbius uncertainty principle for posets
+  authors:
+  - Anurag Sahay
+  type: paper
+  relationship: background
+  location: arXiv:2603.01018v2.
+  id: https://arxiv.org/abs/2603.01018v2
+  note: Comparison with support principles for partially ordered sets.
+- title: The Möbius transform and the infinitude of primes
+  authors:
+  - Paul Pollack
+  type: paper
+  relationship: background
+  location: Elemente der Mathematik 66, 2011, p. 119.
+  id: https://doi.org/10.4171/EM/178
+  note: The two supports of a nonzero pair cannot both be finite.
+- title: Über die Hardy-Littlewoodschen Umkehrungen des Abelschen Stetigkeitssatzes
+  authors:
+  - Jovan Karamata
+  type: paper
+  relationship: background
+  location: Mathematische Zeitschrift 32, 1930, p. 320.
+  id: https://doi.org/10.1007/BF01194636
+  note: Background for the test function used in the paper’s counting argument.
+- title: Neuer Beweis und Verallgemeinerung der Tauberschen Sätze, welche die Laplacesche und Stieltjessche Transformation
+    betreffen
+  authors:
+  - Jovan Karamata
+  type: paper
+  relationship: background
+  location: Satz I–II, pp. 30–31.
+  id: https://doi.org/10.1515/crll.1931.164.27
+  note: Background for the manuscript’s asymptotic argument. The formal proof takes a different route through a
+    mean value theorem.
+related_formalizations: []
+status:
+  scope: Sharp exponents and leading constants for simultaneous support bounds under Möbius inversion, and the best
+    density constant for multiplicative inputs. The endpoint and strict obstructions are proved as stated. The four
+    existence criteria are conditional reductions to a multiplicative set mean value theorem. The four statements
+    about the optimal density constant are conditional reductions to Sanna’s support density formula. Outside scope
+    are the following results. Separate finite cutoff and equality results in Theorem 3 and Lemma 4, the general
+    convolution bound and its density consequence in Theorem 5 and Corollary 6. Special kernels, minimizers, the
+    nowhere-zero case, numerical examples and separate computational checks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: The declaration at https://hexagonmath.org/2612.08612v1 credits AI agents with most of the research,
+      proofs, computation and manuscript preparation. The human contributor chose the problem and guided strategy
+      and exposition.
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Developed the Lean proofs and checked their correspondence with the paper. Scripts assembled the
+      statements, checked dependencies and ran Comparator and kernel replay.
+  spend_usd: not tracked
+  notes: The ten statement placeholders occur only in the separate challenge.
+fidelity:
+  divergences: For the existence proofs Lean applies a general mean value estimate to multiplicative supports with
+    bounded prime discrepancy. This replaces the elementary exponent construction and the Tauberian count in the
+    paper. For Theorem 7 it uses Sanna’s support density formula. These two inputs are explicit hypotheses. The
+    proofs include the construction and tuning of the supports, the strict obstruction, the local minima and the
+    global infimum bounds. The finite minima are mathematical minima, with no implementation of a linear equation
+    solver.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib 4.36.0. No independent human review of the correspondence is claimed.
+alignment:
+  namespace: MobiusGap
+  statements:
+  - source: Theorem 1
+    lean: MobiusGap.exponentCriterion
+    module: MobiusGap.Bounds
+    status: conditional
+    hypotheses:
+    - MultiplicativeMean. For any normalized multiplicative support whose prime count differs from δ times the full
+      prime count by a bounded amount, 0 < δ < 1, the product of its local reciprocal masses times (1 − 1/p)^δ converges
+      to b > 0 and its count times (log x)^(1−δ)/x tends to b/Γ(δ).
+  - source: Theorem 1, endpoint
+    lean: MobiusGap.endpointObstruction
+    module: MobiusGap.Bounds
+    status: proved
+  - source: Theorem 1, common exponent
+    lean: MobiusGap.commonExponent
+    module: MobiusGap.Bounds
+    status: conditional
+    hypotheses:
+    - MultiplicativeMean. For any normalized multiplicative support whose prime count differs from δ times the full
+      prime count by a bounded amount, 0 < δ < 1, the product of its local reciprocal masses times (1 − 1/p)^δ converges
+      to b > 0 and its count times (log x)^(1−δ)/x tends to b/Γ(δ).
+  - source: Theorem 2, necessity
+    lean: MobiusGap.strictObstruction
+    module: MobiusGap.Bounds
+    status: proved
+  - source: Theorem 2
+    lean: MobiusGap.constantCriterion
+    module: MobiusGap.Bounds
+    status: conditional
+    hypotheses:
+    - MultiplicativeMean. For any normalized multiplicative support whose prime count differs from δ times the full
+      prime count by a bounded amount, 0 < δ < 1, the product of its local reciprocal masses times (1 − 1/p)^δ converges
+      to b > 0 and its count times (log x)^(1−δ)/x tends to b/Γ(δ).
+  - source: Theorem 2, common constant
+    lean: MobiusGap.commonConstant
+    module: MobiusGap.Bounds
+    status: conditional
+    hypotheses:
+    - MultiplicativeMean. For any normalized multiplicative support whose prime count differs from δ times the full
+      prime count by a bounded amount, 0 < δ < 1, the product of its local reciprocal masses times (1 − 1/p)^δ converges
+      to b > 0 and its count times (log x)^(1−δ)/x tends to b/Γ(δ).
+  - source: Theorem 7, normalization
+    lean: MobiusGap.normalizedDensity
+    module: MobiusGap.DensityResults
+    status: conditional
+    hypotheses:
+    - SannaDensity. Every normalized multiplicative support has natural density equal to the limit of the products
+      of its local reciprocal masses times (1 − 1/p). It is positive exactly when the omitted primes have summable
+      reciprocals.
+  - source: Theorem 7, finite bounds
+    lean: MobiusGap.densityApproximation
+    module: MobiusGap.DensityResults
+    status: conditional
+    hypotheses:
+    - SannaDensity. Every normalized multiplicative support has natural density equal to the limit of the products
+      of its local reciprocal masses times (1 − 1/p). It is positive exactly when the omitted primes have summable
+      reciprocals.
+  - source: Theorem 7, limit
+    lean: MobiusGap.densityLimit
+    module: MobiusGap.DensityResults
+    status: conditional
+    hypotheses:
+    - SannaDensity. Every normalized multiplicative support has natural density equal to the limit of the products
+      of its local reciprocal masses times (1 − 1/p). It is positive exactly when the omitted primes have summable
+      reciprocals.
+  - source: Theorem 7, inversion
+    lean: MobiusGap.inverseInvariant
+    module: MobiusGap.DensityResults
+    status: conditional
+    hypotheses:
+    - SannaDensity. Every normalized multiplicative support has natural density equal to the limit of the products
+      of its local reciprocal masses times (1 − 1/p). It is positive exactly when the omitted primes have summable
+      reciprocals.
+acknowledgements: Prepared using OpenAI Codex, Lean and Mathlib. The source guide identifies the related mathematical
+  work.
