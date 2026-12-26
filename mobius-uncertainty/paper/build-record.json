@@ -1,0 +1,19 @@
+{
+  "edition_date_utc": "2026-12-26",
+  "entry_point": "paper/mobius-uncertainty.tex",
+  "build": "python3 tools/build_paper.py",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 13,
+  "author": "twinheterodox",
+  "clean_builds_byte_identical": true,
+  "clean_archive_reproduced": true,
+  "archived_checks_replayed": true,
+  "programs": [
+    "check.py"
+  ],
+  "sha256": {
+    "paper/mobius-uncertainty.tex": "80dd080e8d3e1be3fc3a8b467d5badd8f81a4f94517b97c2f4990fd6dac6747c",
+    "output/pdf/mobius-uncertainty.pdf": "91f54defc368abc10a8517227a92523b698e7be8f619378078b04356253ad667",
+    "output/pdf/mobius-uncertainty-checks.zip": "cd015974fe9015c21dae11a01f8f481ea30830b8ac7d70f3110f8a83d650dc1e"
+  }
+}

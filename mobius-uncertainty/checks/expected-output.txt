@@ -1,0 +1,12 @@
+Elements 4, modulus 2: 167 domains, 159553 inputs, 489 equalities
+Elements 3, modulus 3: 19 domains, 8066 inputs, 110 equalities
+Elements 3, modulus 4: 19 domains, 73911 inputs, 165 equalities
+Complement sums: 0 0 0 0 0 0 0
+Divisor assignments: 171048. Point-mass products: 10000
+Common constant: 0.43989681358 < sqrt(6/pi^3) < 0.43989681359
+Nonsquarefree indices: 2868 identities, 9438 distinct images within slices, 78 product bounds
+Kernel columns with nonzero entries: 23509, including 5124 with several entries
+Kernel rows sharing a prime with the first index: 2085
+Divisor kernels and inverses: 76440 linear systems, 336 local minima
+Unique minimizing support pairs for truncations longer than k: 120
+Nowhere-zero example and inverse: 32 local minima

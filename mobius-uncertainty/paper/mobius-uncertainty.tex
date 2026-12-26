@@ -1,0 +1,1031 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.23in,top=.865in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,xcolor}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={A sharp uncertainty principle for Möbius inversion},
+ pdfsubject={Simultaneous sparsity of arithmetic functions and their divisor sums}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathbb N}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\De}{\Delta_\nu}
+\newcommand{\Sf}{\mathcal S_\nu}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\begin{document}
+\begin{center}
+{\fontsize{18}{22}\selectfont\bfseries A sharp uncertainty principle for M\"obius inversion\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+
+\begin{abstract}
+Pollack and Sanna asked for which \(\delta>0\) a nonzero arithmetic
+function and its M\"obius transform can each have \(O(x/(\log x)^\delta)\)
+nonzero values up to \(x\). They showed that \(\delta=1/2\) is possible.
+We prove that \(1/2\) is optimal. If one count is \(O(x/\sqrt{\log x})\),
+the other cannot be \(o(x/\sqrt{\log x})\). We also determine the sharp
+leading constants. For functions nonzero at \(1\), both counts can be at
+most \(Cx/\sqrt{\log x}\) for all sufficiently large \(x\) exactly when
+\(C>\sqrt{6/\pi^3}\). We give the full criterion for unequal exponents
+and constants. We also determine the best constant in Sanna's density
+inequality for multiplicative inputs.
+\end{abstract}
+
+\section{How sparse can both supports be?}
+
+Suppose \(g(1)=1\) and put \(f(n)=\sum_{d\mid n}g(d)\).
+At a prime \(p\) we have \(f(p)=1+g(p)\), so at least one of the two
+functions is nonzero. What happens at products of primes?
+If \(f(2)=f(3)=0\), then \(g(2)=g(3)=-1\), so
+\[
+ f(6)=1-1-1+g(6)=g(6)-1.
+\]
+Making \(f(6)\) vanish costs another nonzero value of \(g\).
+If instead \(g(2)=-1\) and \(g(3)=0\), we can make \emph{both}
+functions vanish at \(6\) by taking \(g(6)=0\). How far can such
+cancellations go?
+
+Following Pollack and Sanna \cite{PS}, call two complex arithmetic functions a
+\emph{M\"obius pair} if
+\begin{equation}\label{pair}
+ f(n)=\sum_{d\mid n}g(d),\qquad\text{or equivalently}\qquad
+ g(n)=\sum_{d\mid n}\mu(n/d)f(d),
+\end{equation}
+where \(\mu\) is the M\"obius function. Write \(A_u(x)=\#\{n\le x:u(n)\ne0\}\).
+Pollack \cite[p.~119]{P} proved that the two supports cannot both be finite
+unless the pair is zero. Pollack and Sanna \cite[Theorem~1.1]{PS} showed
+that for a nonzero M\"obius pair, if the reciprocals of the elements of
+one support have finite sum, the other support has positive natural density.
+
+Pollack and Sanna \cite[\S6, p.~471]{PS} asked for which \(\delta>0\)
+both counts can be \(O(x/(\log x)^\delta)\) for a nonzero pair.
+They gave examples for \(\delta\le1/2\). For \(\delta>1\) both
+reciprocal sums would converge, contradicting their density theorem.
+They left open the range \(1/2<\delta\le1\).
+
+\begin{theorem}\label{threshold}
+Let \(\alpha,\beta>0\). There is a nonzero M\"obius pair with
+\begin{equation}\label{counts}
+ A_f(x)\ll\frac{x}{(\log x)^\alpha},\qquad
+ A_g(x)\ll\frac{x}{(\log x)^\beta}
+\end{equation}
+if and only if \(\alpha+\beta\le1\). When \(\alpha+\beta=1\),
+neither bound can be replaced by little \(o\) while retaining the other.
+\end{theorem}
+
+Thus the largest common exponent is \(1/2\). How small can the two
+constants be? We fix the first nonzero index
+\(a=\min\supp g=\min\supp f\), where the equality follows from \eqref{pair}.
+Otherwise both constants could be made arbitrarily small. Starting with
+a pair nonzero at \(1\), moving each value at \(n\) to \(an\) and filling
+the gaps with zeros preserves \eqref{pair} and divides both leading constants by \(a\).
+
+\begin{theorem}\label{sharp}
+Fix an integer \(a\ge1\) and positive \(\alpha,\beta\) with \(\alpha+\beta=1\).
+For \(U,V>0\), a M\"obius pair with first nonzero index \(a\) can satisfy
+\[
+ A_f(x)\le U\frac{x}{(\log x)^\alpha},\qquad
+ A_g(x)\le V\frac{x}{(\log x)^\beta}
+\]
+for all sufficiently large \(x\) if and only if
+\begin{equation}\label{constant}
+ UV>K_a(\alpha):=\frac{6\sin(\pi\alpha)}{\pi^3a^2}.
+\end{equation}
+\end{theorem}
+
+For instance, if \(g(1)=1\), the infimum of the common constant for
+\(\alpha=\beta=1/2\) is \(\sqrt{6/\pi^3}=0.43989681358\ldots\).
+Thus \(0.4399\) works and \(0.4398\) does not. Even if we allow a
+factor \(1+o(1)\) in both bounds, the inequality must be strict.
+
+\subsection{A finite bound}
+
+When both reciprocal sums diverge, we can still compare their rates of growth. Put
+\[
+ H_u(x)=\sum_{\substack{n\le x\\u(n)\ne0}}\frac1n.
+\]
+For example, \(A_u(x)\ll x/\sqrt{\log x}\) gives
+\(H_u(x)\ll\sqrt{\log x}\) by partial summation. To rule out an
+improvement we need a lower bound of order \(\log x\) for the product.
+
+\begin{theorem}\label{finite}
+Let \(a\) be the first nonzero index of a nonzero M\"obius pair.
+For every real \(X\ge1\),
+\begin{equation}\label{finitebound}
+ a^2 H_f(aX)H_g(aX)\ \ge\ \sum_{n\le X}\frac{\mu^2(n)}{n}.
+\end{equation}
+Equality holds for every \(X\) if and only if \(f\) is supported on \(\{a\}\).
+\end{theorem}
+
+To see why the bound is sharp, suppose \(f\) vanishes except at \(a\).
+By \eqref{pair}, \(g(an)=f(a)\mu(n)\) and \(g\) vanishes off the
+multiples of \(a\). This explains both the squarefree integers on the
+right of \eqref{finitebound} and the factor \(a^2\) on the left.
+
+Start with \(a=1\). If \(n\) is squarefree, choosing a divisor of \(n\)
+amounts to choosing a subset of its primes. Each prime \(p\) included
+in that subset contributes a factor \(1/p\) to its weight. This turns
+\eqref{finitebound} into a question about subset sums on a finite family.
+The cutoff \(n\le X\) omits many products of the available primes.
+Every subset of an allowed set, however, is still allowed. This is all
+the induction needs.
+
+Section~\ref{sets} proves the resulting finite inequality and describes
+all cases of equality. Section~\ref{arithmetic} gives an elementary proof
+of Theorem~\ref{threshold}. For the leading constants we replace \(1/p\)
+by \(1/p^s\). Section~\ref{leading} explains why a single nonsquarefree
+index then forces the strict inequality in Theorem~\ref{sharp}, and uses
+the prime number theorem to construct examples approaching equality.
+Sections~\ref{kernels} and~\ref{optimal} extend the finite inequality to
+Dirichlet convolution and answer Sanna's question about the best density
+constant \cite[pp.~7--8]{S}.
+
+\section{Cancellation in subset sums}\label{sets}
+
+Let \(\D\) be a finite nonempty family of finite sets closed under taking
+subsets. Give each element \(i\) of its ground set \(E=\bigcup\D\) a
+weight \(w_i>0\). For any function \(u\) on \(\D\) put
+\[
+ w(S)=\prod_{i\in S} w_i,\qquad
+ W(\D)=\sum_{S\in\D}w(S),\qquad
+ M_{\D}(u)=\sum_{\substack{S\in\D\\u(S)\ne0}}w(S),
+\]
+with \(w(\varnothing)=1\).
+
+\begin{lemma}\label{boolean}
+Let \(c\) take values in an abelian group, with \(c(\varnothing)\ne0\).
+If \(F(S)=\sum_{T\subseteq S}c(T)\), then
+\begin{equation}\label{mass}
+ M_{\D}(c) M_{\D}(F)\ \ge\ W(\D).
+\end{equation}
+\end{lemma}
+
+On the full power set with unit weights this gives
+\(\#\supp(c)\,\#\supp(F)\ge2^{|E|}\).
+In the special case of coefficients modulo two and a subset-closed input
+support, this follows also from Cao and L\"u \cite[Theorem~1.2]{CL}.
+They find a supported \(T\) with \(\#\supp(F)\ge2^{|E|-|T|}\), and all
+\(2^{|T|}\) subsets of \(T\) lie in the input support.
+Here the closure assumption concerns the domain. Either support may
+have holes. For the question of infinitude of supports on general
+partially ordered sets, see Goh \cite{G} and Sahay \cite{Sa}.
+
+\subsection{Why count pairs together?}
+
+One might try to split each \(S\in\D\) into disjoint parts \(T,U\)
+with \(c(T)\ne0\) and \(F(U)\ne0\). Each such pair would contribute
+exactly \(w(S)\) on the left of \eqref{mass}. This works modulo two.
+In that case
+\[
+ \sum_{T\subseteq S}c(T)F(S\setminus T)
+ =\sum_{\substack{T,U\subseteq S\\T\cap U=\varnothing}}c(T)c(U)=1,
+\]
+since interchanging \(T\) and \(U\) cancels every term except
+\(c(\varnothing)^2\).
+
+Over the integers even a five-element set can fail to split.
+On the subsets of \(S=\{1,2,3,4,5\}\) take
+\[
+ c(\varnothing)=-2,\qquad c(\{i\})=1\quad(1\le i\le4),\qquad
+ c(\{1,2,5\})=c(\{3,4,5\})=-1
+\]
+and set all other coefficients to zero. For each supported \(T\),
+the sum \(F(S\setminus T)\) is zero. According as \(T\) is empty,
+a singleton or a triple, the sum is \(-2+4-2\), \(-2+3-1\) or
+\(-2+2\). We will instead separate pairs according to how often
+they use a single distinguished element.
+
+\subsection{Proof of Lemma~\ref{boolean}}
+
+Induct on \(|E|\), with equality for \(E=\varnothing\).
+Choose \(i\in E\) of weight \(w\). Let \(\D_0\) consist of the sets omitting
+\(i\), and put \(\D_1=\{S:S\cup\{i\}\in\D,\ i\notin S\}\).
+Then \(\D_1\subseteq\D_0\). For \(S\) in the respective families write
+\(c_0(S)=c(S)\) and \(c_1(S)=c(S\cup\{i\})\), and likewise for \(F\).
+Writing \(Z\) for summation over subsets, we have
+\[
+ F_0=Zc_0,\qquad F_1=Z(c_0+c_1),\qquad F_1-F_0=Zc_1 .
+\]
+The last two identities hold on \(\D_1\), where restrictions from
+\(\D_0\) are understood.
+
+Let \(a_j=M_{\D_j}(c_j)\), \(b_j=M_{\D_j}(F_j)\) and
+\(W_j=W(\D_j)\) for \(j=0,1\). These masses omit the weight of \(i\).
+The product in \eqref{mass} is
+\begin{equation}\label{split}
+ a_0 b_0+w(a_1 b_0+a_0 b_1)+w^2 a_1 b_1 .
+\end{equation}
+Pairs omitting \(i\) already give \(a_0 b_0\ge W_0\) by induction.
+Since \(W(\D)=W_0+wW_1\), it suffices to pay for the sets containing
+\(i\) with pairs using \(i\) exactly once. We claim that
+\begin{equation}\label{cross}
+ a_1 b_0+a_0 b_1\ge W_1 .
+\end{equation}
+
+If \(a_1\ge a_0\) or \(b_1\ge b_0\), one summand already suffices,
+since \(a_0 b_0\ge W_0\ge W_1\).
+Suppose then that \(a_1<a_0\) and \(b_1<b_0\).
+At least one of \(c_1\) and \(c_0+c_1\) is nonzero at the empty set,
+since \((c_0+c_1)(\varnothing)-c_1(\varnothing)=c(\varnothing)\).
+Apply induction to whichever has this property. A sum or difference
+can be nonzero only on the union of the two supports, so we get
+\[
+ \begin{aligned}
+ W_1&\le a_1(b_0+b_1)\le a_1 b_0+a_0 b_1
+      &&\text{if } c_1(\varnothing)\ne0,\\
+ W_1&\le (a_0+a_1)b_1\le a_1 b_0+a_0 b_1
+      &&\text{if } (c_0+c_1)(\varnothing)\ne0.
+ \end{aligned}
+\]
+This proves \eqref{cross} and completes the induction.\hfill\(\square\)
+
+\subsection{Equality}\label{eqsets}
+
+Equality in \eqref{mass} forces \(a_1 b_1=0\) in \eqref{split}
+for \emph{every} choice of \(i\). Thus no element occurs on both
+sides, and each occurs on at least one since
+\(F(\{i\})=c(\varnothing)+c(\{i\})\).
+Partition \(E=P\sqcup Q\) according as the element occurs in the
+support of \(c\) or of \(F\). Write \(\D_P=\{S\in\D:S\subseteq P\}\)
+and similarly for \(Q\).
+
+On \(\D_P\) only the empty set can support \(F\), so inversion gives
+\(c(S)=(-1)^{|S|}c(\varnothing)\). On \(\D_Q\) only the empty set can
+support \(c\), so \(F(S)=c(\varnothing)\).
+The left side of \eqref{mass} therefore counts all unions of a set in
+\(\D_P\) and a set in \(\D_Q\), each with its own weight. Every member
+of \(\D\) occurs once. Equality requires all these unions to belong
+to \(\D\), since the weights are positive.
+
+Conversely, given such a partition with all unions allowed, take
+\(c(S)=(-1)^{|S|}c(\varnothing)\) on \(\D_P\) and zero elsewhere.
+Summing over subsets gives \(F(S)=c(\varnothing)\) on \(\D_Q\) and
+zero elsewhere. This gives equality for every choice of weights.
+
+\section{The sharp exponents}\label{arithmetic}
+
+\subsection{Starting at the first nonzero value}\label{grouping}
+
+If \(g(1)\ne0\), apply Lemma~\ref{boolean} to the prime sets of the
+squarefree integers up to \(X\), with \(w_p=1/p\).
+The two masses are the parts of \(H_g(X)\) and \(H_f(X)\) coming from
+squarefree integers. This proves \eqref{finitebound} when \(a=1\).
+
+For general \(a\) we want to start the same argument with \(f(a)\).
+Simply replacing \(g(n)\) by \(g(an)\) can lose divisors. For instance,
+when \(a=2\), we have \(f(6)=g(2)+g(3)+g(6)\), and the rescaled
+input misses \(g(3)\). The two terms \(g(3)\) and \(g(6)\) enter
+\(f(2n)\) under exactly the same condition, namely \(3\mid n\).
+We can group them together.
+
+For each \(v\), the least \(b\) such that \(v\mid ab\) is
+\(b=v/\gcd(v,a)\), so \(v\mid an\) exactly when \(b\mid n\).
+Put
+\[
+ c(b)=\sum_{v\,:\,v/\gcd(v,a)=b}g(v).
+\]
+Each group is finite since \(v\mid ab\). We have \(c(1)=f(a)\ne0\) and
+\(\sum_{b\mid n}c(b)=f(an)\).
+If \(b\le X\) and \(c(b)\ne0\), choose one contributing \(v\)
+with \(g(v)\ne0\). Different \(b\)'s give different \(v\)'s, and
+\(1/b\le a/v\). Hence \(H_c(X)\le aH_g(aX)\). Also
+\(H_{f(a\,\cdot)}(X)\le aH_f(aX)\). Applying the case already proved
+to \(c\) and its divisor sum proves \eqref{finitebound}.
+
+Suppose equality holds for every \(X\). Every comparison of masses
+must be exact. Each supported \(v\) must be chosen once \(X\ge v\),
+with \(1/b=a/v\), so \(v=ab\). Thus \(g\) is supported on multiples
+of \(a\) and \(c(b)=g(ab)\). Both \(c(n)\) and \(f(an)\) vanish
+on nonsquarefree \(n\), since those terms were discarded. Hence for
+every prime \(p\),
+\[
+ 0=f(ap^2)=f(ap)+c(p^2)=f(ap).
+\]
+It follows that \(c(p)=-c(1)\ne0\) for every prime. In the equality
+description of Section~\ref{eqsets}, every prime therefore lies on the
+\(c\) side. This leaves only \(f(a)\), since \(f\) also vanishes off
+the multiples of \(a\).\hfill\(\square\)
+
+\subsection{The obstruction}
+
+The squarefree integers in Theorem~\ref{finite} contribute
+\begin{equation}\label{squarefree}
+ \sum_{n\le X}\frac{\mu^2(n)}n
+ =\sum_{d\le\sqrt X}\frac{\mu(d)}{d^2}\sum_{m\le X/d^2}\frac1m
+ =\frac{6}{\pi^2}\log X+O(1).
+\end{equation}
+Here we used \(\mu^2(n)=\sum_{d^2\mid n}\mu(d)\), the convergence of
+\(\sum_{d\ge1}(\log d)/d^2\) and \(\sum_{d\ge1}\mu(d)/d^2=1/\zeta(2)\).
+For \(0<\gamma<1\), partial summation gives
+\begin{equation}\label{parts}
+ A_u(x)\ll\frac{x}{(\log x)^\gamma}
+ \quad\Longrightarrow\quad
+ H_u(x)=\frac{A_u(x)}x+\int_1^x\frac{A_u(t)}{t^2}\,\dd t
+ \ll(\log x)^{1-\gamma}.
+\end{equation}
+The implication also holds with little \(o\) on both sides, by
+starting the integral at a sufficiently large fixed point.
+
+For \(\alpha,\beta\in(0,1)\) the bounds \eqref{counts} thus give
+\(H_f(aX)H_g(aX)\ll(\log X)^{2-\alpha-\beta}\) for a fixed pair.
+This contradicts \eqref{finitebound} and \eqref{squarefree} if
+\(\alpha+\beta>1\), or if \(\alpha+\beta=1\) and either bound is little
+\(o\). If either exponent is at least one, decrease the exponents into
+\((0,1)\) while keeping their sum above one. This proves the necessary
+conditions in Theorem~\ref{threshold}.
+
+\subsection{Sharing the primes}\label{sharing}
+
+For the converse we adapt the construction of Pollack and Sanna
+\cite[\S\S5--6]{PS}. They split the primes other than \(3\) by
+their residues modulo \(3\) to get equal savings. To prescribe unequal
+savings, split the primes according to their positions in increasing order.
+
+It suffices to attain \(\alpha+\beta=1\), since weakening a bound
+then gives every smaller pair of exponents. Put the \(j\)-th prime
+\(p_j\) in \(P\) if
+\(\lfloor j\alpha\rfloor-\lfloor(j-1)\alpha\rfloor=1\), and in \(Q\)
+otherwise. For \(\alpha=1/2\) this just alternates the primes.
+Exactly \(\lfloor m\alpha\rfloor\) of the first \(m\) primes belong to
+\(P\). Summing by parts against the decreasing weights \(1/p_j\) gives
+\[
+ \sum_{\substack{p\le x\\p\in P}}\frac1p
+ =\alpha\sum_{p\le x}\frac1p+O(1).
+\]
+The analogous formula holds for \(Q\) with \(\beta\).
+
+Let \(D(P)\) consist of \(1\) and the products of primes in \(P\),
+allowing repetition. Define
+\[
+ g(n)=\mu(n)\ind_{D(P)}(n),\qquad f(n)=\ind_{D(Q)}(n).
+\]
+Summing \(g\) over the divisors of \(n\) gives a factor \(1-1\)
+for each prime of \(P\) dividing \(n\), so \eqref{pair} holds.
+To count the supports, first observe that
+\begin{equation}\label{primesplit}
+ \sum_{\substack{m\le x\\m\in D(P)}}\frac1m
+ \le \prod_{\substack{p\le x\\p\in P}}(1-1/p)^{-1}
+ \ll(\log x)^\alpha .
+\end{equation}
+Indeed \(\sum_{p\le x}1/p\le\log\log x+O(1)\).
+For a quick proof, take \(s=1+1/\log x\). Then
+\(\sum_{p\le x}p^{-s}\le\log\zeta(s)\le\log(1+\log x)\),
+and replacing \(p^{-s}\) by \(1/p\) costs at most
+\((\log x)^{-1}\sum_{p\le x}(\log p)/p=O(1)\) by Chebyshev's bound.
+
+We recover a factor of \(\log x\) by counting each \(n\) with weight
+\(\log n=\sum_{p^j\mid n,\,j\ge1}\log p\).
+Removing \(p^j\) leaves an integer still in \(D(P)\), so
+\[
+ \sum_{\substack{n\le x\\n\in D(P)}}\log n
+ \le\sum_{\substack{m\le x\\m\in D(P)}}\ \sum_{p^j\le x/m}\log p
+ \ll x(\log x)^\alpha
+\]
+by \eqref{primesplit} and Chebyshev's bound
+\(\sum_{p^j\le y}\log p\ll y\).
+For completeness, the sum over \(m<p^j\le 2m\) is at most
+\(\log\binom{2m}{m}\le 2m\log2\), by the prime valuations of the
+binomial coefficient. Summing at powers of two proves the bound.
+Separate out the integers up to \(\sqrt x\). Each larger term contributes
+at least \(\frac12\log x\), so we obtain
+\(A_g(x)\ll x/(\log x)^\beta\), and interchanging the prime classes
+gives \(A_f(x)\ll x/(\log x)^\alpha\). This completes the proof of
+Theorem~\ref{threshold}.\hfill\(\square\)
+
+\section{The sharp leading constants}\label{leading}
+
+Throughout this section \(\alpha,\beta>0\) and \(\alpha+\beta=1\).
+Why does the sharp finite inequality leave room for improvement?
+For \(a=1\) and equal exponents, an eventual common constant \(C\)
+gives \(H_f(X),H_g(X)\le (2C+o(1))\sqrt{\log X}\) by \eqref{parts}.
+Thus \eqref{finitebound} only forces \(4C^2\ge6/\pi^2\).
+The product on the left counts pairs of indices up to \(X\) even when
+their product far exceeds \(X\). We can avoid this mismatch by giving
+a pair \((i,j)\) weight \((ij)^{-s}\) and summing without a cutoff.
+
+\subsection{The lower bound}
+
+For a pair starting at \(a\), suppose the two numbers
+\[
+ L_f=\limsup_{x\to\infty}\frac{A_f(x)(\log x)^\alpha}{x},\qquad
+ L_g=\limsup_{x\to\infty}\frac{A_g(x)(\log x)^\beta}{x}
+\]
+are finite. We will prove \(L_fL_g>K_a(\alpha)\). The two upper
+limits may be approached along different sequences.
+
+Write \(D_u(s)=\sum_{u(n)\ne0}n^{-s}\) for real \(s>1\). For \(t\downarrow0\),
+partial summation gives
+\begin{equation}\label{gamma}
+ \limsup_{t\downarrow0}t^\beta D_f(1+t)\le L_f\Gamma(\beta),\qquad
+ \limsup_{t\downarrow0}t^\alpha D_g(1+t)\le L_g\Gamma(\alpha).
+\end{equation}
+Indeed, in \(D_f(1+t)=(1+t)\int_1^\infty A_f(x)x^{-2-t}\,\dd x\),
+the contribution up to any fixed \(X>1\) is bounded. Beyond a sufficiently
+large \(X\) use \(A_f(x)\le(L_f+\epsilon)x/(\log x)^\alpha\).
+Putting \(v=t\log x\) gives
+\[
+ t^\beta\int_X^\infty\frac{x^{-1-t}}{(\log x)^\alpha}\,\dd x
+ =\int_{t\log X}^\infty e^{-v}v^{\beta-1}\,\dd v\longrightarrow\Gamma(\beta).
+\]
+Let \(\epsilon\) decrease to zero and argue similarly for \(g\).
+
+Use the grouping of Section~\ref{grouping}, so \(F(n)=f(an)=\sum_{b\mid n}c(b)\)
+and \(c(1)\ne0\). Since the representative \(v\) of each supported \(b\)
+satisfies \(v\le ab\), we have \(D_c(s)\le a^sD_g(s)\) and
+\(D_F(s)\le a^sD_f(s)\). Denote the squarefree part of a series by a
+superscript \({\rm sf}\). Lemma~\ref{boolean} with weights \(p^{-s}\)
+on the squarefree integers through \(X\), followed by \(X\to\infty\), gives
+\begin{equation}\label{sfproduct}
+ a^{2s}D_g(s)D_f(s)\ge D_c(s)D_F(s)
+ \ge D_c^{\rm sf}(s)D_F^{\rm sf}(s)
+ \ge Z(s):=\prod_p(1+p^{-s})=\frac{\zeta(s)}{\zeta(2s)}.
+\end{equation}
+Putting \(s=1+t\) and multiplying by \(t\), we get
+\[
+ L_f L_g\ge\frac{1}{a^2\zeta(2)\Gamma(\alpha)\Gamma(\beta)}
+ =K_a(\alpha)
+\]
+from \eqref{gamma}, \(tZ(1+t)\to1/\zeta(2)\) and Euler's reflection formula.
+
+\subsection{Why equality is impossible}\label{strict}
+
+At least one of \(c,F\) is nonzero at some nonsquarefree \(m\).
+Otherwise \(F(n)=F(n^2)\), since \(n\) and \(n^2\) have the same squarefree
+divisors. Then \(F(n)=0\) for \(n>1\), so \(c=F(1)\mu\). This would give
+\(D_c(1+t)=Z(1+t)\), contradicting \(D_c(1+t)=O(t^{-\alpha})\) from
+\eqref{gamma} since \(\alpha<1\).
+
+The single term \(m^{-s}\) would disappear on multiplying by \(s-1\).
+What matters is that we can start the subset inequality again at \(m\).
+It gives a whole family of pairs omitted from the squarefree product
+in \eqref{sfproduct}.
+
+Let \(r\) range over the squarefree integers coprime to \(m\).
+For \(d\mid m\) write \(c_d(r)=c(dr)\), \(F_d(r)=F(dr)\), and let
+\(Tu(r)=\sum_{b\mid r}u(b)\). Factoring divisors of \(dr\) gives
+\(F_d=T(\sum_{e\mid d}c_e)\). We can use this identity at \(d=m\)
+or invert it in \(d\) to isolate \(c_m\). In each row below \(v=Tu\).
+\[
+ \begin{array}{c|cc}
+ \text{condition}&u&v\\ \hline\noalign{\vskip 4pt}
+ c(m)\ne0 & c_m & \displaystyle\sum_{d\mid m}\mu(m/d)F_d\\[5pt]
+ F(m)\ne0 & \displaystyle\sum_{d\mid m}c_d & F_m
+ \end{array}
+\]
+For example, when \(m=4\) the first row says \(Tc_4=F_4-F_2\).
+For odd \(r\), subtracting \(F(2r)\) from \(F(4r)\) leaves precisely
+the divisors \(4b\) with \(b\mid r\).
+
+In either row \(u(1)=v(1)\ne0\). Applying Lemma~\ref{boolean} as before,
+now excluding the primes dividing \(m\), gives
+\[
+ \left(\sum_{u(r)\ne0}r^{-s}\right)
+ \left(\sum_{v(r)\ne0}r^{-s}\right)
+ \ge Z_m(s):=\frac{Z(s)}{\prod_{p\mid m}(1+p^{-s})}.
+\]
+
+For each \(r\) supporting \(u\) choose one contributing \(dr\) supporting
+\(c\), and do the same for \(v\) and \(F\). Each choice is injective
+since \(\gcd(dr,m)=d\). It retains at least \(m^{-s}\) times the original
+weight. In the first row the input index is always a multiple of \(m\),
+and in the second row the output index is. Thus all the resulting pairs
+are disjoint from the squarefree pairs already counted. We have proved
+\begin{equation}\label{extra}
+ D_c(s)D_F(s)\ge Z(s)+m^{-2s}Z_m(s).
+\end{equation}
+The same limit now yields
+\[
+ L_fL_g\ge K_a(\alpha)
+ \left(1+\frac{1}{m^2\prod_{p\mid m}(1+1/p)}\right)>K_a(\alpha).
+\]
+The gap depends on the pair. We next show that it can be arbitrarily small.
+
+\subsection{Counting the two supports}\label{counting}
+
+Start with \(a=1\) and the prime partition of Section~\ref{sharing}.
+Allow finitely many primes to change sides. Among the first \(j\) primes,
+the number in \(P\) is still \(\alpha j+O(1)\).
+The two support series are
+\[
+ D_g(s)=\prod_{p\in P}(1+p^{-s}),\qquad
+ D_f(s)=\prod_{p\in Q}(1-p^{-s})^{-1}.
+\]
+In \(\log D_g(s)-\alpha\log\zeta(s)\) the linear terms
+\(\sum_p(\ind_P(p)-\alpha)p^{-s}\) converge uniformly down to \(s=1\)
+by summation by parts and the bounded discrepancy. All higher terms
+converge absolutely and uniformly there. The same argument applies to
+\(f\) with \(\beta\). Hence for some \(B_g,B_f>0\),
+\begin{equation}\label{eulerconstants}
+ D_g(1+t)\sim B_g t^{-\alpha},\qquad
+ D_f(1+t)\sim B_f t^{-\beta},\qquad
+ B_gB_f=\prod_{p\in P}(1-p^{-2}),
+\end{equation}
+where the last identity follows by dividing \(D_gD_f\) by \(\zeta\).
+
+We need asymptotic counts to know how changing one prime affects the
+two bounds. Let \(u\) be the indicator of either support and take
+\((B,\rho)=(B_g,\alpha)\) or \((B_f,\beta)\) accordingly. First,
+\begin{equation}\label{karamata}
+ H_u(x)\sim\frac{B}{\Gamma(1+\rho)}(\log x)^\rho.
+\end{equation}
+This is the Hardy--Littlewood--Karamata theorem applied to the masses
+\(u(n)/n\) at \(\log n\). Here is Karamata's polynomial approximation
+argument \cite[pp.~29--31]{K} in this setting.
+
+Put \(L=\log x\). Map \(n\) to \(y=n^{-1/L}\), so \(n\le x\) becomes
+\(y\ge e^{-1}\). Place mass \(L^{-\rho}u(n)y/n\) at \(y\).
+Then \eqref{eulerconstants} gives the limit of every moment,
+\[
+ L^{-\rho}D_u(1+(j+1)/L)\ \longrightarrow\
+ \frac{B}{(j+1)^\rho}
+ =\frac{B}{\Gamma(\rho)}\int_0^\infty (e^{-v})^j e^{-v}v^{\rho-1}\,\dd v
+ \qquad(j\ge0).
+\]
+Since the total masses are bounded by the case \(j=0\), polynomial
+approximation lets us replace \(y^j\) by any continuous function on
+\([0,1]\), with \(y=e^{-v}\) on the right.
+
+To cancel \(y\) on the retained terms, use Karamata's test function
+\cite[p.~320]{K0}, equal to \(1/y\) on \([e^{-1},1]\) and zero below.
+Continuous upper and lower bounds suffice since the limiting measure
+has no atom at the jump. Thus
+\(L^{-\rho}H_u(x)\to B\int_0^1 v^{\rho-1}\,\dd v/\Gamma(\rho)\),
+proving \eqref{karamata}.
+
+To pass from reciprocal sums to counts, weight each index by \(\log n\)
+as in Section~\ref{sharing}. Write \(-D'_u/D_u=\sum_d\lambda(d)d^{-s}\).
+For the support of \(g\), the only nonzero coefficients are
+\(\lambda(p^j)=(-1)^{j-1}\log p\) for \(p\in P\), \(j\ge1\).
+For \(f\) they are \(\lambda(p^j)=\log p\) for \(p\in Q\), \(j\ge1\).
+The prime number theorem gives
+\[
+ \Psi(y):=\sum_{d\le y}\lambda(d)=\rho y+o(y).
+\]
+Indeed summation by parts against \(\log p\) gives a discrepancy of
+\(O(\log y)\) from the fraction \(\rho\) of the full prime sum.
+Higher powers contribute \(O(\sqrt y\log y)\) in absolute value.
+
+Multiplying the series by \(D_u\) gives \(u(n)\log n=(u*\lambda)(n)\).
+Consequently
+\[
+ \sum_{n\le x}u(n)\log n
+ =\sum_{m\le x}u(m)\Psi(x/m)\sim \rho x H_u(x).
+\]
+For \(m\le x/T\) the relative error in replacing \(\Psi(x/m)\) by
+\(\rho x/m\) is uniformly small for large \(T\). On \(m>x/T\) the
+total error is \(O(x(1+\log T))=o(xH_u(x))\) for each fixed \(T\),
+since \(0\le u\le1\). Finally, replacing \(\log n\) by \(\log x\)
+costs at most \(\sum_{n\le x}\log(x/n)=O(x)\). Thus
+\begin{equation}\label{asym}
+ A_u(x)\sim\frac{B}{\Gamma(\rho)}\frac{x}{(\log x)^{1-\rho}}.
+\end{equation}
+
+\subsection{Fitting both constants}
+
+Dilate the pair by \(a\) as in the introduction. By \eqref{asym} the
+leading constants for \(f,g\) are now
+\(F_0=B_f/(a\Gamma(\beta))\) and \(G_0=B_g/(a\Gamma(\alpha))\).
+We use the small primes to control their product and larger primes
+to adjust their relative sizes.
+
+Put all primes through \(Y\) in \(P\). By \eqref{eulerconstants},
+whatever finite changes we make above \(Y\),
+\[
+ F_0G_0\le W_Y:=\frac{\prod_{p\le Y}(1-p^{-2})}
+ {a^2\Gamma(\alpha)\Gamma(\beta)}
+ \longrightarrow K_a(\alpha).
+\]
+Given \(UV>K_a(\alpha)\), choose \(Y\) so large that
+\((1+1/Y)W_Y<UV\). It suffices to place \(G_0\) in \((W_Y/U,V)\).
+Moving \(p>Y\) from \(Q\) to \(P\) multiplies \(G_0\) by \(1+1/p\).
+The reverse move divides it by that factor. Each step is too small
+to cross the entire interval, and both classes have divergent sums of
+prime reciprocals by Section~\ref{sharing}. Thus finitely many moves in
+the required direction give \(G_0<V\) and \(F_0\le W_Y/G_0<U\).
+Equation~\eqref{asym} gives the two eventual bounds, completing the
+proof of Theorem~\ref{sharp}.\hfill\(\square\)
+
+\section{Dirichlet convolution}\label{kernels}
+
+How much of the proof depends on giving every divisor the same
+coefficient? Let \(\nu\) be multiplicative, with \(\nu(1)=1\), and take
+\[
+ f(n)=(\nu*g)(n)=\sum_{v\mid n}\nu(n/v)g(v).
+\]
+No multiplicativity is assumed of \(g\). Put
+\(\Sf=\{n:\mu^2(n)=1,\ \nu(n)\ne0\}\). These are the squarefree
+integers using only primes at which \(\nu\) is nonzero.
+
+\begin{theorem}\label{kernel}
+If the first nonzero index of \(g\) is \(a\), then for every \(X\ge1\),
+\begin{equation}\label{conv}
+ a^2 H_f(aX)H_g(aX)\ \ge\
+ \sum_{\substack{n\le X\\ n\in\Sf}}\frac1n .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For \(a=1\) simply divide by \(\nu(n)\) on \(\Sf\).
+Since \(n\) is squarefree, the result is the divisor sum of
+\(g(v)/\nu(v)\). When \(a>1\), primes dividing \(a\) may also
+divide \(n\). We show how to keep those primes in the bound.
+
+Define \(c\) on \(\Sf\) by inversion from
+\[
+ F(n)=\frac{f(an)}{\nu(n)}=\sum_{b\mid n}c(b).
+\]
+Then \(c(1)=g(a)\ne0\). As before, \(F\) has mass at most
+\(aH_f(aX)\). It remains to bound the mass of \(c\).
+For each \(v\le aX\), write \(v/a=b_0/h\) in lowest terms.
+The coefficient of \(g(v)\) in \(F(n)\) vanishes unless \(b_0\mid n\).
+If \(b_0\notin\Sf\) it never contributes. Otherwise, writing
+\(n=b_0m\in\Sf\), that coefficient is
+\begin{equation}\label{coef}
+ \frac{\nu(hm)}{\nu(b_0)\nu(m)} .
+\end{equation}
+
+For example, return to \(a=2\), \(v=3\) and take \(\nu\) to be the
+ordinary divisor-counting function. Now \(g(3)\) has coefficient
+\(2/2=1\) in \(F(3)\) and \(3/4\) in \(F(6)\). After inversion its
+coefficients in \(c(3)\) and \(c(6)\) are \(1\) and \(-1/4\).
+It has split across two indices, but their combined weight
+\(1/3+1/6=1/2\) is still below the available \(a/v=2/3\).
+
+In general every prime factor of \(m\) that does not divide \(h\) cancels from \eqref{coef}.
+Thus, once \(b_0\) is present, the coefficient depends only on which
+primes dividing \(h\) are present. In the inverse subset sum this
+means that \(g(v)\) can occur in \(c(b)\) only for
+\[
+ b=b_0d,\qquad d\mid\prod_{p\mid h}p.
+\]
+Indeed, if \(b_0\nmid b\), none of the divisors of \(b\) contributes.
+If a prime of \(b\) divides neither \(b_0\) nor \(h\), pairing divisors
+with and without that prime cancels their contributions in the inversion.
+
+A single \(g(v)\) can therefore contribute at several indices,
+but their total weight is at most
+\[
+ \frac1{b_0}\prod_{p\mid h}\left(1+\frac1p\right)
+ \le\frac{h}{b_0}=\frac av .
+\]
+Summing over \(v\le aX\) with \(g(v)\ne0\) bounds the mass of \(c\)
+by \(aH_g(aX)\). Lemma~\ref{boolean} on \(\Sf\cap[1,X]\), with
+integers identified with their prime sets, proves \eqref{conv}.
+\end{proof}
+
+\subsection{The dependence on the first index}
+
+Suppose from now on that \(\supp(\nu)\) has positive natural density.
+By Sanna \cite[Lemma~2.4]{S}, the sum of \(1/p\) over primes with
+\(\nu(p)=0\) converges, and the density of \(\Sf\) is
+\begin{equation}\label{delta}
+ \De=\prod_p(1-1/p)\left(1+\frac{\ind_{\nu(p)\ne0}}p\right)
+ =\frac6{\pi^2}\prod_{\nu(p)=0}(1+1/p)^{-1}>0.
+\end{equation}
+Consequently the right side of \eqref{conv} is asymptotic to
+\(\De\log X\) by partial summation.
+
+\begin{corollary}\label{density}
+Theorem~\ref{threshold} holds unchanged with \(f=\nu*g\) in place of
+\eqref{pair}. For nonzero \(g\) with \(H_g(\infty)<\infty\), the natural density
+\(d(\supp(f))\) exists and
+\begin{equation}\label{den}
+ d(\supp(f)) H_g(\infty)\ \ge\ \frac{\De}{a^2}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The obstruction follows from \eqref{parts} and \eqref{conv}.
+For the converse, split the primes into \(P,Q\) as before and put
+\(\nu_P=\nu\ind_{D(P)}\), \(\nu_Q=\nu\ind_{D(Q)}\).
+Unique factorization gives \(\nu=\nu_P*\nu_Q\).
+Take \(g\) to be the Dirichlet inverse of \(\nu_P\), so \(f=\nu_Q\).
+The inverse is multiplicative and vanishes on every positive power
+of each prime in \(Q\), by the inverse recursion at that prime.
+Hence the same two counting estimates apply.
+
+When \(H_g(\infty)<\infty\), Sanna's density theorem
+\cite[Theorem~1.2]{S} gives existence of \(d(\supp(f))\).
+Now divide \eqref{conv} by \(\log X\) and use
+\(H_f(aX)/\log X\to d(\supp(f))\).
+\end{proof}
+
+Sanna \cite[Theorem~1.3]{S} obtained the lower bound \(\De\)
+for multiplicative \(g\), for which \(a=1\). His Remark~4.1 explains
+why the same positive constant cannot hold for unrestricted \(g\).
+The factor \(a^{-2}\) in \eqref{den} is sharp. For \(\nu=\mu\)
+and \(g=\ind_{\{a\}}\), the output is supported on \(a\) times the
+squarefree integers, so the product is exactly \(6/(\pi^2a^2)\).
+
+\section{The best density constant for multiplicative inputs}\label{optimal}
+
+Following Remark~4.1, Sanna \cite[pp.~7--8]{S} asked for the value of
+\[
+ C_\nu=\inf_g\,d(\supp(\nu*g))\,H_g(\infty),
+\]
+where \(g\) is multiplicative with \(g(1)=1\) and \(H_g(\infty)<\infty\).
+He showed that \(\De\le C_\nu\le d(\supp(\nu))\), with equality
+throughout for \(\nu=\mu\). We give a finite calculation of
+\(C_\nu/\De\) to arbitrary relative accuracy, then evaluate \(C_\nu\)
+for every iterated divisor sum.
+
+\subsection{A formula using only prime powers}
+
+For multiplicative inputs the two factors in the infimum have Euler
+products. We first minimize the contribution of one prime, then show
+that finitely many of these choices suffice to approach the infimum.
+At a prime \(p\) put \(r=1/p\) and write
+\begin{equation}\label{local}
+ x_0=1,\qquad y_j=\sum_{i=0}^j\nu(p^{j-i})x_i,\qquad
+ L_p=1+r\ind_{\nu(p)\ne0}.
+\end{equation}
+Here \(x_i=g(p^i)\) and \(y_j=(\nu*g)(p^j)\).
+For \(h\ge1\) define
+\begin{equation}\label{minimum}
+ B_p(h)=\min_{x_1,\ldots,x_h\in\mathbb C}
+ \frac1{L_p}
+ \left(\sum_{\substack{0\le i\le h\\x_i\ne0}}r^i\right)
+ \left(\sum_{\substack{0\le j\le h\\y_j\ne0}}r^j\right).
+\end{equation}
+The normalization removes exactly the contribution already forced by
+indices \(0\) and \(1\). Both constant terms are \(1\),
+and if \(\nu(p)\ne0\) then \(y_1-x_1=\nu(p)\) forces a linear term.
+Thus \(B_p(h)\ge1\).
+
+The minimum involves only finitely many support choices. For each
+pair of allowed supports, set all entries outside them to zero and
+test the linear equations \eqref{local} for consistency. This assumes
+exact arithmetic and zero tests for the supplied kernel values. Take the
+smallest cost of a feasible pair. Any extra zeros only decrease the
+cost, and the actual supports of a minimizer are among the choices.
+
+\begin{theorem}\label{best}
+For every integer \(T\ge2\) set
+\[
+ B(T)=\prod_{p\le T} B_p\left(\left\lfloor\frac{2\log T}{\log p}\right\rfloor\right).
+\]
+Then
+\begin{equation}\label{bestestimate}
+ B(T)\ \le\ C_\nu/\De\ \le\ e^{4/T} B(T).
+\end{equation}
+In particular \(C_\nu=\De\lim_{T\to\infty}B(T)\) and
+\(C_\nu=C_{\nu^{-1}}\), where \(\nu^{-1}\) is the Dirichlet inverse.
+\end{theorem}
+
+\begin{proof}
+Write \(R_p(x)\) for the expression in \eqref{minimum} using all
+indices \(i,j\ge0\) for a given sequence \(x\).
+For any admissible \(g\), the Euler product for its reciprocal sum
+and Sanna's density formula \cite[Lemma~2.4]{S} for the output give
+\begin{equation}\label{euler}
+ \frac{d(\supp(\nu*g))H_g(\infty)}{\De}
+ =\prod_p R_p(x).
+\end{equation}
+Each factor is at least one and truncating its sums can only decrease
+it. This proves the lower bound.
+
+An independent choice at every prime might give a divergent reciprocal
+sum for \(g\). Instead, at \(p\le T\) take a minimizing vector through
+\(h=\lfloor 2\log T/\log p\rfloor\) and put \(x_i=0\) for \(i>h\).
+At \(p>T\) take \(x_i=0\) for all \(i\ge1\). The resulting multiplicative
+\(g\) has finite support.
+
+For \(p\le T\) only the output sum has a tail. It is at most
+\(r^{h+1}/(1-r)\le2/T^2\), whereas the truncated sum is at least \(1\).
+For \(p>T\) the local output is \(\nu(p^j)\) at index \(j\), so
+\(R_p(x)\le1+2/p^2\).
+The ratio of the product in \eqref{euler} to \(B(T)\) is at most
+\[
+ \exp\left(\sum_{p\le T}\frac2{T^2}+\sum_{p>T}\frac2{p^2}\right)
+ \le e^{4/T}.
+\]
+Finally, \(\nu^{-1}(p)=-\nu(p)\), so the inverse also has positive
+support density by \cite[Lemma~2.4]{S}, with the same \(\De\) and \(L_p\).
+In every truncation, inversion exchanges the two vectors in \eqref{local},
+leaving \(B_p(h)\) unchanged. This proves \(C_\nu=C_{\nu^{-1}}\).
+Exchanging the functions globally need not preserve the requirement
+that the input have finite reciprocal sum.
+\end{proof}
+
+\subsection{Iterated divisor sums}
+
+Let \(d_k(n)\) count ordered \(k\)-tuples of positive integers with
+product \(n\). Convolution by \(d_k\) takes the divisor sum \(k\) times.
+The bound \(\De=6/\pi^2\) is the same for all \(k\), since \(d_k(p)=k\).
+The best constant detects the number of iterations.
+
+\begin{theorem}\label{divisor}
+For each integer \(k\ge1\),
+\[
+ C_{d_k}=C_{d_k^{-1}}=\frac{1}{\zeta(k+1)}.
+\]
+For \(d_k\) the infimum is never attained. For \(d_k^{-1}\) the unique
+minimizer is \(g=\ind_{\{1\}}\).
+\end{theorem}
+
+\begin{proof}
+At each prime the two power series with coefficients \(x_i,y_j\) in
+\eqref{local} satisfy
+\[
+ \sum_{j\ge0}y_jz^j=(1-z)^{-k}\sum_{i\ge0}x_i z^i
+\]
+for \(\nu=d_k\). Inverting the kernel exchanges the series, so the
+local optimization is the same. Taking the two series to be
+\((1-z)^k\) and \(1\) gives product of support sums
+\(1+r+\cdots+r^k\). We show this is the minimum.
+
+For \(k=2\) we have \(y_1=2+x_1\) and \(y_2=3+2x_1+x_2\).
+Cancelling \(y_1\) requires \(x_1=-2\), and cancelling both terms
+requires \(x_2=1\) as well. Each zero therefore requires a separate
+nonzero input by the time that zero occurs. In general,
+for every \(m\le k\) we claim
+\begin{equation}\label{prefix}
+ \#\{1\le j\le m:y_j=0\}\ \le\ \#\{1\le i\le m:x_i\ne0\}.
+\end{equation}
+
+To see this, restrict the coefficient vectors to indices \(0,\ldots,k\).
+The matrix taking \(x\) to \(y\) is \(U^k\), where
+\(U_{ji}=\ind_{i\le j}\) takes partial sums. Every minor of \(U\)
+is zero or one. Indeed the selected rows are initial strings of ones
+followed by zeros, and a nonzero determinant requires the respective
+string lengths to be \(1,2,\ldots\) up to the size of the minor.
+By Cauchy--Binet all minors of \(U^k\) are nonnegative. Moreover,
+\begin{equation}\label{minor}
+ \det (U^k)_{J,I}>0
+ \quad\text{if } I=(i_1<\cdots<i_s),\quad J=(j_1<\cdots<j_s),
+ \quad i_\ell\le j_\ell\ \text{for all }\ell .
+\end{equation}
+Indeed, start at \(I\) and move its largest index to its target,
+then the next largest, and so on. Use the old list for the columns of \(U\) and the new list for
+the rows. Each moved index stays below the next old index if there
+is one, so the resulting minor is one. There are at most \(k\) strict moves, as only indices
+below \(k\) can move. Fill the remaining steps with identity moves.
+This supplies a positive term in Cauchy--Binet.
+
+If \eqref{prefix} first fails at \(m\), let \(J\) list the zero output
+indices from \(1\) to \(m\), and \(I\) the nonzero input indices from
+\(0\) to \(m\), including \(0\). The two lists have the same length.
+Before the \(\ell\)-th zero, at least \(\ell-1\) positive input indices
+are supported, so \(i_\ell<j_\ell\). The submatrix in \eqref{minor}
+annihilates the selected input vector, contradicting \(x_0=1\).
+
+By \eqref{prefix} the two supports together have at least \(m\) entries
+at positive indices through every \(m\le k\), counting overlaps twice.
+The \(\ell\)-th such entry therefore contributes at least \(r^\ell\)
+for \(\ell\le k\). The product of the two sums includes both lists
+of positive-index terms, as each sum has constant term one.
+This proves the asserted minimum for every truncation \(h\ge k\).
+The same proof through \(h<k\) gives \(1+r+\cdots+r^h\).
+Thus for fixed \(p\) the normalized minimum eventually equals
+\((1+r+\cdots+r^k)/(1+r)\). Multiplying by \(\De\) as in
+Theorem~\ref{best} gives, for either kernel,
+\[
+ C_\nu=\prod_p (1-1/p)(1+1/p+\cdots+1/p^k)
+       =\prod_p(1-p^{-k-1})=\frac1{\zeta(k+1)}.
+\]
+Here the normalized factors lie between \(1\) and \(1+2/p^2\),
+so the limit passes through the product.
+
+What would it take to attain this value? For \(\nu=d_k\), if both
+series have a nonzero term of positive degree, multiplying their support
+sums gives a positive cross term in addition to the entire lower bound
+from \eqref{prefix}. If the input series is \(1\), the output
+\((1-z)^{-k}\) has nonzero coefficients beyond degree \(k\). Thus
+equality for the full series forces the output to be \(1\) and the
+input to be \((1-z)^k\).
+
+Since the product of the local lower bounds in \eqref{euler} is positive,
+global equality requires equality at every prime. For \(d_k\) this would
+force \(g(p)=-k\) for every prime, contradicting \(H_g(\infty)<\infty\).
+For the inverse kernel the two series exchange roles. The input series
+must be the constant \(1\) at every prime, so \(g=\ind_{\{1\}}\).
+This input is admissible and its output is supported on exactly the
+integers divisible by no \((k+1)\)-st power of a prime.
+\end{proof}
+
+\subsection{When the kernel and its inverse are nowhere zero}
+
+One might expect the best constant to be the smaller of the support
+densities of \(\nu\) and \(\nu^{-1}\), since a single nonzero term in one of the two local series
+leaves the entire kernel or its inverse on the other side.
+Even when both densities are one, splitting the cancellation can do better.
+
+\begin{corollary}\label{full}
+If \(\nu\) and its Dirichlet inverse are both nowhere zero, then
+\(C_\nu\ge 1/\zeta(4)\). Equality is possible.
+\end{corollary}
+
+\begin{proof}
+At each prime we need only the first four coefficients in \eqref{local}.
+If \(x_1,y_1\ne0\), the product of the two support sums is at least
+\((1+r)^2\ge(1+r)(1+r^2)\). Otherwise we can assume \(x_1=0\),
+by exchanging input and output and inverting the kernel if necessary.
+Then \(y_1=\nu(p)\ne0\). If \(x_2\ne0\) we again have
+\((1+r)(1+r^2)\). If \(x_2=0\), then \(y_2=\nu(p^2)\ne0\) and
+\(y_3-x_3=\nu(p^3)\ne0\), giving at least \(1+r+r^2+r^3\).
+Multiplying by \(1-r\) at each prime and taking the product proves
+the bound.
+
+For equality define the multiplicative kernel at every prime by
+\[
+ \sum_{j\ge0}\nu(p^j)z^j=\frac{1+z}{1+z^2}.
+\]
+This series and its reciprocal have no zero coefficients. Take \(g\)
+to be the indicator of the squares of squarefree integers. Its local
+series \(1+z^2\) gives output \(1+z\), so \(\nu*g\) is the squarefree
+indicator. The reciprocal sum of the input is finite and the local
+product attains \((1+r)(1+r^2)\) at every prime.
+\end{proof}
+
+\section*{Verification}\label{checks}
+
+The proofs are independent of computation. From the root of the
+accompanying verification archive, run \texttt{python3 checks/check.py}.
+It tests Lemma~\ref{boolean} and the equality criterion on small
+families, checks the five-element example, and verifies the divisor
+grouping and the support bound for the coefficients in \eqref{coef}.
+It checks the two identities used in Section~\ref{strict} and bounds
+the common constant in Theorem~\ref{sharp} by rational arithmetic.
+It also checks the local minima in Theorem~\ref{divisor} and the example
+in Corollary~\ref{full} by solving finite systems of linear equations
+over the rationals.
+
+An independent AI audit checked the mathematics and exposition of the
+nine-page draft of 26 December 2026 and reproduced its finite checks.
+Theorem~\ref{sharp} and the attainment claims in Theorem~\ref{divisor}
+arose during that review and are new to this version.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{3pt}
+
+\bibitem{CL}
+X.~Cao and Z.~L\"u,
+\href{https://doi.org/10.1007/s10801-011-0296-2}{M\"obius transform,
+moment-angle complexes and Halperin--Carlsson conjecture},
+\emph{J. Algebraic Combin.} \textbf{35} (2012), 121--140.
+Numbering follows \href{https://arxiv.org/abs/0908.3174v2}{arXiv:0908.3174v2}.
+
+\bibitem{G}
+M.~K. Goh,
+\href{https://doi.org/10.55016/6ej3y980}{An uncertainty principle for
+M\"obius inversion on posets},
+\emph{Contrib. Discrete Math.} \textbf{21} (2026), 142--148.
+
+\bibitem{K0}
+J.~Karamata,
+\href{https://doi.org/10.1007/BF01194636}{\"Uber die Hardy-Littlewoodschen
+Umkehrungen des Abelschen Stetigkeitssatzes},
+\emph{Math. Z.} \textbf{32} (1930), 319--320.
+
+\bibitem{K}
+J.~Karamata,
+\href{https://doi.org/10.1515/crll.1931.164.27}{Neuer Beweis und
+Verallgemeinerung der Tauberschen S\"atze, welche die Laplacesche
+und Stieltjessche Transformation betreffen},
+\emph{J. Reine Angew. Math.} \textbf{164} (1931), 27--39.
+
+\bibitem{P}
+P.~Pollack,
+\href{https://doi.org/10.4171/EM/178}{The M\"obius transform and the
+infinitude of primes},
+\emph{Elem. Math.} \textbf{66} (2011), 118--120.
+
+\bibitem{PS}
+P.~Pollack and C.~Sanna,
+\href{https://doi.org/10.1017/S0004972712001128}{Uncertainty principles
+connected with the M\"obius inversion formula},
+\emph{Bull. Aust. Math. Soc.} \textbf{88} (2013), 460--472.
+
+\bibitem{Sa}
+A.~Sahay,
+\href{https://arxiv.org/abs/2603.01018v2}{A note on the M\"obius
+uncertainty principle for posets}, arXiv:2603.01018v2 (2026).
+
+\bibitem{S}
+C.~Sanna,
+\href{https://doi.org/10.1016/j.jnt.2013.07.012}{On the asymptotic density
+of the support of a Dirichlet convolution},
+\emph{J. Number Theory} \textbf{134} (2014), 1--12.
+Numbering follows \href{https://arxiv.org/abs/1303.5617v1}{arXiv:1303.5617v1}.
+\end{thebibliography}
+\end{document}

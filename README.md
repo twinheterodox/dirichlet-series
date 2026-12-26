@@ -4,6 +4,12 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 [Original paper and verification files](beta4-investigations/)
 
+## Arithmetic functions and Dirichlet convolution
+
+**[A sharp uncertainty principle for Möbius inversion](mobius-uncertainty/output/pdf/mobius-uncertainty.pdf)** · [Source and checks](mobius-uncertainty/) · [Verification archive](mobius-uncertainty/output/pdf/mobius-uncertainty-checks.zip)
+
+How sparse can a nonzero arithmetic function and its Möbius transform both be? [Pollack and Sanna](https://doi.org/10.1017/S0004972712001128) showed that both can have $O(x/\sqrt{\log x})$ nonzero values up to $x$. We prove that the exponent is optimal and determine the sharp constants. For a function nonzero at $1$, a common eventual bound of $Cx/\sqrt{\log x}$ is possible exactly when $C>\sqrt{6/\pi^3}$. The paper also gives the full criterion for unequal exponents and constants.
+
 ## Dirichlet series with periodic coefficients
 
 - [Irrational values of Dirichlet series with periodic coefficients](periodic-dirichlet-values/output/pdf/periodic-dirichlet-values.pdf) · [Source and checks](periodic-dirichlet-values/) · [Lean proofs](https://github.com/twinheterodox/dirichlet-series/blob/9d53142c95c76b32ad5c61dd8a071a91cb1dc6db/periodic-dirichlet-values/lean/README.md)
