@@ -53,6 +53,12 @@ Section 6 answers [Sanna’s question on the best density constant](https://arxi
 
 If both the kernel and its inverse are nowhere zero, the sharp uniform lower bound is $1/\zeta(4)$.
 
+## Lean
+
+The [Lean formalization](https://github.com/twinheterodox/dirichlet-series/blob/7b7e2f5c4c3fbf66630509c85df83a3d00a31231/mobius-uncertainty/lean/README.md) proves the endpoint obstruction in Theorem 1 and the strict product inequality in Theorem 2 as stated. For the existence criteria it assumes the mean value formula for multiplicative sets with bounded discrepancy in the count of primes. Lean constructs the two supports and adjusts both constants.
+
+For Theorem 7 the proof assumes Sanna’s support density formula. It establishes the finite minima, both bounds with error factor $e^{4/T}$, convergence to the normalized infimum and invariance under Dirichlet inversion. The guide lists all ten results and states the two external inputs. Separate statements of the finite and general convolution bounds, their equality and density consequences, the special kernels and the numerical examples are outside this selection.
+
 ## Reproduction
 
 - [Sources and scope](sources/README.md)

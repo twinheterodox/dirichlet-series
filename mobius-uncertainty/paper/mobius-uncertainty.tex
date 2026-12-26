@@ -975,6 +975,24 @@ nine-page draft of 26 December 2026 and reproduced its finite checks.
 Theorem~\ref{sharp} and the attainment claims in Theorem~\ref{divisor}
 arose during that review and are new to this version.
 
+\section*{Lean}
+
+The \href{https://github.com/twinheterodox/dirichlet-series/blob/7b7e2f5c4c3fbf66630509c85df83a3d00a31231/mobius-uncertainty/lean/README.md}{Lean formalization} proves the endpoint obstruction in
+Theorem~\ref{threshold} and the strict inequality in Theorem~\ref{sharp},
+even for upper limits, without additional hypotheses.
+
+For existence in Theorems~\ref{threshold} and~\ref{sharp}, the formal proof
+assumes the mean value formula for multiplicative sets with bounded
+discrepancy in their prime counts. It constructs the two supports and
+adjusts finitely many primes to fit both constants. For
+Theorem~\ref{best} it assumes Sanna's density formula
+\cite[Lemma~2.4]{S} and proves the local minima, the bounds
+\eqref{bestestimate}, the limit and invariance under inversion.
+The linked guide states both hypotheses and identifies their sources.
+The separate finite and general convolution inequalities, their equality
+and density consequences, the special kernels and the numerical examples
+lie outside this selection.
+
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{3pt}
 

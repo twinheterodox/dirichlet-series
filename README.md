@@ -6,7 +6,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Arithmetic functions and Dirichlet convolution
 
-**[A sharp uncertainty principle for Möbius inversion](mobius-uncertainty/output/pdf/mobius-uncertainty.pdf)** · [Source and checks](mobius-uncertainty/) · [Verification archive](mobius-uncertainty/output/pdf/mobius-uncertainty-checks.zip)
+**[A sharp uncertainty principle for Möbius inversion](mobius-uncertainty/output/pdf/mobius-uncertainty.pdf)** · [Source and checks](mobius-uncertainty/) · [Lean formalization](https://github.com/twinheterodox/dirichlet-series/blob/7b7e2f5c4c3fbf66630509c85df83a3d00a31231/mobius-uncertainty/lean/README.md) · [Verification archive](mobius-uncertainty/output/pdf/mobius-uncertainty-checks.zip)
 
 How sparse can a nonzero arithmetic function and its Möbius transform both be? [Pollack and Sanna](https://doi.org/10.1017/S0004972712001128) showed that both can have $O(x/\sqrt{\log x})$ nonzero values up to $x$. We prove that the exponent is optimal and determine the sharp constants. For a function nonzero at $1$, a common eventual bound of $Cx/\sqrt{\log x}$ is possible exactly when $C>\sqrt{6/\pi^3}$. The paper also gives the full criterion for unequal exponents and constants.
 
