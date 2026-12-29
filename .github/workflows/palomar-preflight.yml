@@ -1,0 +1,22 @@
+name: Palomar preflight for local-divisor-sums
+
+on:
+  push:
+    branches: [palomar-preflight-chain-d2ccbb9]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/dirichlet-series
+      commit: d2ccbb9fe73c71ff93bb0729afdcabf759f6db65
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chaind2ccbb9
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"local-divisor-sums/lean","comparator_config_path":"local-divisor-sums/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
