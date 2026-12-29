@@ -1,0 +1,129 @@
+version: v0.4
+project:
+  name: Matching divisor counts before and after sampling
+  description: One fixed table has no global match. Before sampling the optimal probabilities tend to 1, 1/e and
+    0 for the three tests in the abstract. After sampling one set matches the full window with probability tending
+    to one.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A25
+  - 11N64
+  - 11N37
+sources:
+- title: Matching divisor counts before and after sampling
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2612.11234v1
+  note: One fixed table has no global match. Before sampling the optimal probabilities tend to 1, 1/e and 0 for
+    the three tests in the abstract. After sampling one set matches the full window with probability tending to
+    one. Source TeX SHA-256 70aaa1e1eeb46e073ac94609886d08b575c7a05c957023c3e5f55adf242655e6.
+  license: CC-BY-4.0
+- title: Gráfok páros körüljárású részgráfjairól
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  location: Pages 283 and 288.
+  id: https://users.renyi.hu/~p_erdos/1967-06.pdf
+  note: Graph comparison in the introduction.
+- title: 'On the irrationality of certain series: problems and results'
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  location: Page 105.
+  id: https://doi.org/10.1017/CBO9780511897184.009
+  note: Motivation for the dyadic condition.
+- title: Lois locales de la fonction ω dans presque tous les petits intervalles
+  authors:
+  - É. Goudout
+  type: paper
+  relationship: background
+  location: Preprint p. 2 and Theorem 2.
+  id: https://doi.org/10.1112/plms.12048
+  note: Short interval estimates for the stronger detection result.
+- title: Multiplicative functions in short intervals
+  authors:
+  - K. Matomäki
+  - M. Radziwiłł
+  type: paper
+  relationship: background
+  location: Section 1.
+  id: https://doi.org/10.4007/annals.2016.183.3.6
+  note: Short interval method discussed in the manuscript.
+- title: Ein Beitrag zur analytischen Zahlentheorie
+  authors:
+  - F. Mertens
+  type: paper
+  relationship: background
+  location: Pages 52–53, formulas (13)–(15).
+  id: https://doi.org/10.1515/crll.1874.78.46
+  note: Reciprocal prime estimates in the manuscript. The Lean argument uses weaker estimates proved within Lean
+    and Mathlib.
+related_formalizations:
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/commit/2651d7943fc077c828f532efdeff18499d339cd5
+  relationship: adapts
+  note: Adapted finite averaging and prime selection arguments from the Average, PrimeMean, Mass and Miss modules
+    in mersenne-digits-and-carries/lean/Carries by twinheterodox under Apache 2.0. The corresponding files here
+    are Average, PrimeMean, Supply and Miss.
+status:
+  scope: One fixed table has no global match. Before sampling the optimal probabilities tend to 1, 1/e and 0 for
+    the three tests in the abstract. After sampling one set matches the full window with probability tending to
+    one. The same fixed set attains the three advance limits. The real scale X gives the uniform draw in (X,2X].
+    The last test includes n, all n/p and all n/(pq) for distinct prime divisors. The window includes offsets from
+    zero through floor(sqrt(log X)). Each individual positive n admits an exact match at all three depths. No additional
+    mathematical assumptions. The following lie outside the verified scope. The specific table of Theorem 1 and
+    its dyadic sum condition. Lists of sets, errors, arbitrary prime powers, general interval lengths, joint Poisson
+    laws and the other strengthened bounds. Theorem 2, the transition for growing depth, the general auxiliary results
+    and examples beyond the abstract.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: The preparation account at https://hexagonmath.org/2612.11234v1 credits AI agents with most of the
+      research, proof development, computational verification and writing. The human contributor chose the problem
+      and guided strategy and exposition.
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Developed an alternative mathematical construction and formalized the joint result in Lean. Checked
+      statements against the manuscript. Scripts assembled the challenge from the definitions and theorem signatures
+      and ran Comparator and kernel replay. Finite examples were checked separately.
+  spend_usd: not tracked
+  notes: The single statement placeholder occurs only in the separate challenge.
+fidelity:
+  divergences: The abstract asks for one example. The proof gives a different one using nested periodic sets, sparse
+    corrections and exact interpolation. It neither verifies the paper’s particular construction nor establishes
+    its stronger results. The table takes natural values. Counts use only positive divisors. The logarithm is natural
+    and the sampled window includes both endpoints. The individual positive integer conclusion is additional.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib 4.36.0. No independent human review of the correspondence is claimed.
+alignment:
+  namespace: Counts
+  statements:
+  - source: Abstract, simultaneous existence and sampling limits
+    lean: Counts.matching_divisor_counts
+    module: Counts.Main
+    status: proved
+acknowledgements: Prepared using OpenAI Codex, Lean and Mathlib. The proof guide records the adapted sources.
