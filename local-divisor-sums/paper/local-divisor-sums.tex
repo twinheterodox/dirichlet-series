@@ -1,0 +1,1272 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.23in,top=.865in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,xcolor,booktabs}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={Matching divisor counts before and after sampling},
+ pdfsubject={Local and global recognition of binary divisor sums}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\lcm}{lcm}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\begin{center}
+{\fontsize{18}{22}\selectfont\bfseries Matching divisor counts before and after sampling\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+
+
+\begin{abstract}
+For each positive integer \(n\), a table specifies how many of its
+divisors must belong to a set \(A\). If row \(6\) says \(2\), for
+example, exactly two of \(1,2,3,6\) must belong to \(A\).
+
+We construct a table that no set can match in full. Suppose we know
+the whole table but need to match only certain rows. How much does
+it help to know which rows before choosing \(A\)?
+
+Draw \(n\) uniformly from the integers in \((X,2X]\). We prove that
+one fixed set chosen before the draw matches row \(n\) with probability
+tending to one as \(X\to\infty\). If the same set must also match
+row \(n/p\) for every prime divisor \(p\) of \(n\), the best success
+probability tends to \(1/e\). Requiring a match at every \(n/(pq)\)
+for distinct prime divisors \(p,q\) reduces the limit to zero.
+For \(n=6\), we ask for row \(6\) alone, then for rows \(6,3,2\),
+and finally for rows \(6,3,2,1\).
+
+Yet if we see \(n\) first, with probability tending to one we can
+choose a single set that matches all these rows for \(n\) and the
+next \(\lfloor\sqrt{\log X}\rfloor\) integers.
+\end{abstract}
+
+\section{Can the same set explain all the counts?}
+
+Choose a set \(A\) of positive integers. For each \(n\), count how
+many divisors of \(n\) belong to \(A\). Take \(A=\{2,3\}\). We write \(2\)
+in row \(6\) because both elements divide \(6\), and \(1\) in row \(10\)
+because only one of them divides \(10\).
+
+Now work backwards. Could one set \(A\) give all four counts in the
+last column?
+\par\smallskip{\centering
+\begin{tabular}{@{}rll@{}}
+\toprule
+\(n\) & Positive divisors of \(n\) & How many of these must belong to \(A\)?\\
+\midrule
+30 & \(1,2,3,5,6,10,15,30\) & \multicolumn{1}{c}{6}\\
+15 & \(1,3,5,15\) & \multicolumn{1}{c}{4}\\
+10 & \(1,2,5,10\) & \multicolumn{1}{c}{4}\\
+ 6 & \(1,2,3,6\) & \multicolumn{1}{c}{4}\\
+\bottomrule
+\end{tabular}
+\par}\smallskip\noindent
+Each of the last three rows requires all four of its divisors to
+belong to \(A\). Together they force \(A\) to contain
+\(1,2,3,5,6,10,15\). All seven divide \(30\). The first row allows only six.
+
+Yet any three rows can be matched. Omit the first and take \(A\)
+to be those seven integers. Omit any other row and take the union of
+the two remaining lists of four divisors. They have two elements in
+common, so the union contains exactly six divisors of \(30\).
+
+The last three rows are \(30/2,30/3,30/5\). Suppose we want to match
+row \(n\) and every row \(n/p\) for primes \(p\) dividing \(n\). How
+much does it help to see \(n\) before choosing \(A\)?
+
+We construct a table that no set matches in full. We know the whole
+table before drawing \(n\) uniformly from the integers in \((X,2X]\).
+In each case below, one set \(A\) must match all the indicated rows.
+Here are the best limiting probabilities as \(X\to\infty\), with
+\(p,q\) ranging over the prime divisors of \(n\).
+\par\smallskip{\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Rows to match & Choose \(A\) before the draw & Choose \(A\) after the draw\\
+\midrule
+\(n\) alone & \(1\) & \(1\)\\
+Also every \(n/p\) & \(1/e\) & \(1\)\\
+Also every \(n/(pq)\), \(p\ne q\) & \(0\) & \(1\)\\
+\bottomrule
+\end{tabular}
+\par}\smallskip\noindent
+The same fixed set attains all three limits in the middle column.
+Even if we prepare \(\lfloor\log\log X\rfloor\) sets before the draw and
+use a different one for each row, the limits stay the same.
+
+Why \(1/e\)? Near \(X\) the fixed set misses roughly one count in
+every \(T=\log\log X\). A typical \(n\) has about \(T\) distinct prime
+divisors. We arrange that the number of misses among the \(n/p\)
+has a Poisson limit of mean one. The chance of no misses therefore
+tends to \(1/e\).
+
+\newpage
+\subsection{What each choice allows}
+
+Write \(f\) for the indicator of \(A\), so \(f(d)=1\) if \(d\in A\)
+and \(f(d)=0\) otherwise. The count that \(A\) gives at \(u\) is the
+\emph{binary divisor sum}
+\[
+                  F_f(u)=\sum_{d\mid u} f(d).
+\]
+We call a table \(F:\N\to\Z\) \emph{global} if \(F=F_f\) for some
+binary \(f\). Given the whole table, M\"obius inversion determines the
+only possible indicator \(f\). Thus the condition is exactly
+\[
+        (\mu*F)(u):=\sum_{d\mid u}\mu(u/d)F(d)\in\{0,1\}
+                      \quad\text{for every }u\ge1.
+\]
+Our question concerns how much we can learn from a sample.
+
+Choose \(x+1\) uniformly among the integers in \((X,2X]\) and consider
+the \(J\) consecutive integers \(n=x+1,\ldots,x+J\).
+Write \(\omega(b)\) for the
+number of distinct prime factors of \(b\), \(\Omega(b)\) for their
+number with multiplicity and \(\tau(b)\) for the number of divisors.
+For each \(n\) the test at \emph{depth} \(r\) asks for
+\begin{equation}\label{test}
+          F(n/b)\qquad (b\mid n,\ \omega(b)\le r).
+\end{equation}
+We call \(F(n)\) the \emph{direct count}. Taking \(r=0\) asks only for
+direct counts. At \(r=1\) we may divide by any prime power, and at
+\(r=2\) by products of powers of two different primes as well.
+
+\paragraph{Before the draw.}
+Knowing the table, the range and the test, prepare a nonempty list of
+at most \(B\) candidate sets. Let \(\mathcal L\) be the list of their
+indicators. A request at \(u\) succeeds if some \(f\in\mathcal L\) gives
+\(\lvert F_f(u)-F(u)\rvert\le B\). The choice of \(f\) may vary
+with \(u\). Let \(P_r(J)\) be the supremum over such lists of the
+probability that every request in \eqref{test} succeeds.
+
+\paragraph{After the draw.}
+The table \emph{passes} at length \(W\) and depth \(r\) if, after
+seeing \(x\), we can choose a single set \(A\) whose indicator \(f\) gives
+\(F_f(n/b)=F(n/b)\) for all the requests in \eqref{test} with \(J=W\).
+Here we require exact agreement throughout.
+
+With \(T=\log\log X\), using natural logarithms, put
+\[
+        s=\lfloor T^{2/3}\rfloor,\qquad
+        \delta_s=e^{-T}\frac{T^{s-1}}{(s-1)!}.
+\]
+Near \(X\) a proportion asymptotic to \(\delta_s\) of the integers have
+exactly \(s\) distinct prime factors \cite[p.~2]{goudout}. This sets
+the scale on which a distant interval can reveal a particular entry
+\(F(d)\). Whenever the interval contains \(db\) with \(\omega(b)=s\),
+the test at depth \(s\) asks for that entry.
+
+\begin{theorem}\label{short}
+Let \(\psi(T)\to\infty\) and \(B=B(X)\ge1\) with \(\log B=o(T)\).
+For these functions there is a fixed nonglobal table \(F\) with
+\(\lceil\tau(u)/2\rceil\le F(u)\le\tau(u)\) for all \(u\) and
+\(\sum_{u\ge1}F(u)2^{-u}\) a nonintegral dyadic rational, satisfying
+both of the following.
+
+\smallskip
+\noindent\textup{(i) After the draw.}
+With probability tending to one, the table passes at depth \(s\) and
+length
+\begin{equation}\label{win}
+               W=\max\{1,\lfloor\delta_s^{-1}\exp(-s\psi(T))\rfloor\}.
+\end{equation}
+
+\noindent\textup{(ii) Before the draw.}
+With \(B\) as both the list size bound and the allowed error per
+count, uniformly in integers \(J\ge1\), with \(y_+=\max(y,0)\),
+\begin{equation}\label{bad}
+   P_0(J)=(1-J/T)_++o(1),\qquad
+   P_1(J)=e^{-J}+o(1),\qquad P_2(J)=o(1).
+\end{equation}
+These formulas also hold if only squarefree \(b\) are used.
+The single set \(A_0=\{d:\Omega(d)\text{ is even}\}\) attains all
+three asymptotics with zero error.
+\end{theorem}
+
+We may prescribe any list size growing more slowly than every positive
+power of \(\log X\). The table can depend on this choice, but it is
+fixed across all sampling scales. For instance, taking \(B=2^{T/\log T}\)
+gives one table that works even for \(2^{T^\alpha}\) sets with
+error \(2^{T^\alpha}\) per count, for every fixed \(0<\alpha<1\).
+The same table works with the shorter lists on page~1 and no
+tolerance, since the single set giving the lower bound is exact
+whenever it succeeds.
+
+For direct counts alone the
+best probability tends to one half at
+\(J=\lfloor T/2\rfloor\) and to zero at \(J=\lfloor T\rfloor\).
+Once we know the starting point, we can match every interval of
+\(\lfloor\sqrt X\rfloor+1\) direct counts exactly.
+This last fact has a short proof for any table in the stated range
+(Proposition~\ref{direct}). The difficulty in (i) is making those
+choices consistent with all the quotients.
+
+\begin{theorem}\label{long}
+At depth \(s\) and every length \(W\ge T(\log T)^4/\delta_s\), the
+probability of passing tends to zero for each fixed nonglobal table.
+A global table passes everywhere.
+\end{theorem}
+
+To compare the two lengths, take \(\psi(T)=\log\log T\).
+Stirling's formula gives
+\begin{equation}\label{stirl}
+          \log(1/\delta_s)=T-\tfrac13s\log T-s+O(\log T).
+\end{equation}
+Consequently at \(W=\lfloor\exp(T-cs\log T)\rfloor\) every fixed
+nonglobal table fails with probability tending to one for \(c\le1/3\),
+including equality because of the term \(-s\). The table in
+Theorem~\ref{short} for this choice of \(\psi\) passes with probability
+tending to one for every fixed \(c>1/3\). In particular, its admissible
+length eventually exceeds \((\log X)^{1-\varepsilon}\) for each fixed
+\(0<\varepsilon<1\). These results
+determine the first correction to the logarithm of the length.
+They leave open a finer transition near \(1/\delta_s\).
+
+\subsection{Why impose all these conditions on one table?}
+
+A similar distinction arises in graph colouring. Ask for a red and
+a blue endpoint on each edge. For any \(k\) and \(\varepsilon>0\),
+Erd\H{o}s \cite[pp.~283, 288]{graph} constructed graphs in which any
+\(k\) edges form a forest, yet every cut contains at most a fraction
+\((1+\varepsilon)/2\) of all edges. We can two-colour
+the forest after seeing the edges. A colouring chosen beforehand succeeds
+on \(k\) uniformly sampled distinct edges with probability at most
+\(((1+\varepsilon)/2)^k\), since the successful edges form a cut.
+In our problem divisibility specifies every row and which other rows
+we must inspect with it. Moreover, in our example one fixed set gets almost every
+individual row right.
+
+There is an easy way to pass short windows at depth \(s\). Use the
+counts from \(A_0\) and change just the count at \(4\) from two to
+three. The counts at \(1\) and \(2\) are both one. Hence any set \(A\)
+giving these counts must contain \(1\) and omit \(2\). It cannot
+contain all three divisors of \(4\). Still, \(A_0\) works unless some \(4b\)
+with \(\omega(b)\le s\) occurs in the window. For \(W=o(1/\delta_s)\)
+this has probability \(O(W\delta_s)=o(1)\).
+Indeed, Goudout's uniform density formula \cite[p.~2]{goudout} at
+scale \(X/4\) gives \(O(X\delta_s)\) possible multipliers in
+\((X/4,3X/4]\). Summing the estimates for \(1\le k\le s\) costs a
+bounded factor since the ratio of consecutive factorial terms going
+down from \(s\) is \(O(s/T)\). Each multiplier affects at most \(W\)
+starts. But \(A_0\) predicts every direct count beyond \(4\)
+exactly, so this example misses \eqref{bad} entirely.
+
+The dyadic constraint comes from the geometric series identity
+\begin{equation}\label{mersenne}
+      \sum_{u\ge1}\frac{F_f(u)}{2^u}=\sum_{d\ge1}\frac{f(d)}{2^d-1}.
+\end{equation}
+Erd\H{o}s asked whether every infinite selection on the right gives
+an irrational number \cite[p.~105]{erdos}. A finite selection has odd
+reduced denominator. A global table with a nonintegral dyadic sum
+would therefore give a counterexample. Theorem~\ref{short} shows how
+far one can get by allowing the set to vary from window to window.
+
+\subsection{Building the table}
+
+Start with the counts from \(A_0\). We change about one
+count in every \(T\) near \(X\) to obtain the dyadic sum. At the changed
+positions we have enough freedom to make almost all the new counts
+hard for any given list to predict. We space these positions regularly
+over short distances, so a direct window of length \(J\le T\) has
+about \(J/T\) chance of encountering one.
+
+Prime quotients probe the table at widely separated positions.
+We restart the regular pattern independently in different blocks.
+This is how we obtain the Poisson law on page~1. In fact the numbers
+of misses at the prime quotients of any fixed number of consecutive
+integers converge jointly to independent Poisson variables of mean one.
+Dividing by pairs of primes gives about \(T^2/2\) chances per integer
+and typically about \(T/2\) misses. Section~\ref{quotients} shows how to
+fix one arrangement that works at every scale.
+
+After the draw, we can exploit the divisors of an integer with many
+prime factors to correct a large array of related counts at once
+(Section~\ref{inter}). Sections~\ref{few} and~\ref{assign} show why the
+few integers without this freedom almost never require an adjustment
+anywhere in the window.
+
+\section{What an interval can reveal}
+
+\subsection{Direct counts alone}
+
+The following guarantee for direct counts holds for every starting
+point. It explains why we also inspect quotients.
+
+\begin{proposition}\label{direct}
+Let \(G\) be any integer table with
+\(\lceil\tau(u)/2\rceil\le G(u)\le\tau(u)\). For every integer
+\(x\ge1\), one set \(A\) gives the counts \(G(u)\) throughout
+\[
+                 x+1\le u\le x+1+\lfloor\sqrt x\rfloor .
+\]
+For infinitely many \(x\), adding one more row invalidates the
+guarantee for this class of tables.
+\end{proposition}
+\begin{proof}
+Start with \(A=\{1,\ldots,a\}\), where \(a=\lfloor\sqrt x\rfloor\).
+For each row \(u\), every divisor \(d\in A\) has a distinct partner
+\(u/d>a\), so at most half the divisors are in \(A\). No divisor
+larger than \(a\) can divide two rows, since their difference is at
+most \(a\). For each row we can therefore add enough of its larger
+divisors to \(A\) to reach \(G(u)\) without affecting any other row.
+
+More generally, call a divisor \emph{shared} if it occurs in at least
+two of a finite collection of rows. Every choice of counts in the
+stated range is attainable precisely when each row \(u\) has at most
+\(\lceil\tau(u)/2\rceil\) shared divisors. For sufficiency, include
+all shared divisors in \(A\) and complete each row separately.
+For necessity, ask for the minimum in one row and the maximum in
+every other row. Then \(A\) must contain every shared divisor.
+
+Now take \(x=a(a+1)-1\) with \(a\ge1\). The first row \(u=a(a+1)\)
+is a nonsquare. Exactly half its divisors are at most \(a\), and
+\(a+1\) is a further divisor. In a window of \(a+2\) rows each of
+these divisors \(d\) reappears at \(u+d\), violating the criterion.
+\end{proof}
+
+\subsection{Recovering a fixed contradiction from quotients}
+
+The analytic input for Theorem~\ref{long} is Goudout's short-interval
+theorem for integers with few prime factors \cite[Theorem~2]{goudout},
+developed from the method of Matom\"aki and Radziwi\l\l\
+\cite[Section~1]{mr}. We need the range in which \(s/T\to0\).
+For each fixed \(d\ge1\), we claim that almost every window contains
+\(db\) with \(\omega(b)=s\). We may shorten the window to
+\(W=\lceil T(\log T)^4/\delta_s\rceil\). Apply the cited theorem at
+\(Y=X/d,\ k=s,\ h=W/(2d)\). Write \(t=\log\log Y=T+O_d(1/\log X)\).
+Goudout's density is
+\(\delta_k(Y)=\lambda((k-1)/t)e^{-t}t^{k-1}/(k-1)!\sim\delta_s\),
+where the continuous Euler factor has \(\lambda(0)=1\). His factor
+in equation (1) is
+\[
+        F_k(Y)=\frac{t^2}{k^2}(1-\exp(-k\log t/t))^{-1}
+                  \sim\frac{T^3}{s^3\log T}\sim\frac{T}{\log T}.
+\]
+Thus \(5\le k\le t\) and
+\(F_k(Y)(\log t)^3\le\delta_k(Y)h\le Y\) eventually. Taking his
+\(\epsilon=1\) gives a positive count for almost all real starts
+in \((Y,2Y]\). If the integer window fails, every real start in
+\([x/d,(x+1)/d)\) fails at length \(h\), since \(1+W/2\le W\).
+These intervals are disjoint and the endpoint loss is negligible.
+
+Now fix a witness \(u\) with \((\mu*F)(u)\notin\{0,1\}\).
+Apply the claim to each divisor \(d\) of \(u\). With probability tending
+to one the required counts include all \(F(d)\), so no common binary
+function can work. This proves Theorem~\ref{long}.
+
+\begin{corollary}\label{compact}
+Suppose \(0\le F_X(n)\le\tau(n)\) are integer tables passing the
+long test of Theorem~\ref{long} with probability bounded below by a
+positive constant along a sequence \(X\to\infty\). If their sums
+\(\sum_n F_X(n)2^{-n}\) tend along that sequence to a rational with
+even reduced denominator, that rational is an infinite subsum in
+\eqref{mersenne}.
+\end{corollary}
+\begin{proof}
+For each fixed \(u\), with probability tending to one every entry
+through \(u\) is tested. Intersect this event with success.
+Along a subsequence we thus have binary functions realizing prefixes
+of lengths tending to infinity. Take a further subsequence on which
+each binary coordinate stabilizes. The summable majorant
+\(\tau(n)2^{-n}\) gives the indicated sum for the limiting function,
+and its support must be infinite by the denominator.
+\end{proof}
+
+\section{Changing many counts on one divisor lattice}\label{inter}
+
+Let \(f_0\) be the indicator of \(A_0\), the set of integers with an
+even number of prime factors counted with multiplicity. Then
+\[
+            F_0(n):=F_{f_0}(n)=\frac{\tau(n)+\ind_{\{n\ {\rm square}\}}}{2}.
+\]
+Indeed the alternating sum over divisors factors into alternating
+sums on the prime powers. The advantage of the parity choice is that
+we can change a count while cancelling the change at a larger index.
+For example, take distinct primes \(p,q\). Add \(p\) to \(A_0\) and
+remove \(p^2\). The changes \(+1,-1\) cancel at \(p^2q\), while the count
+at \(pq\) increases by one. To decrease the count at \(pq\) instead,
+remove \(pq\) and add \(p^2q\). With many unused primes there are many
+ways to do this.
+
+Later we will do this for many indices \(n\) in one window of length
+\(W\). A divisor larger than \(W\) cannot divide two of these indices.
+To keep the changes separate, we reserve \(s+1\) prime factors of
+\(n\) larger than \(W\). Even after dividing by a factor involving
+\(s\) primes, at least one reserved prime remains. We will make sure
+that every divisor we add or remove contains such a prime.
+
+\begin{lemma}\label{interpolate}
+Let \(n=\prod_{i=1}^m p_i^{e_i}\). Reserve any \(s+1\) coordinates
+\(R\subseteq\{1,\ldots,m\}\). Suppose \(s\ge1\) and
+\[
+          m/s\to\infty,\qquad 0<g\le m/4,\qquad
+                         s\log(em/s)=o(g).
+\]
+For sufficiently large parameters we can prescribe arbitrary integer
+changes of absolute value at most \(B_0=2^{m-g}\) to the counts \(F_0(n/b)\)
+for all \(b\mid n,\ \omega(b)\le s\) simultaneously by changing
+\(f_0\) on divisors of \(n\) containing at least one reserved prime.
+The assertion is uniform in the exponents.
+\end{lemma}
+
+\begin{proof}
+A requested divisor is described by a set \(J\) of at most \(s\)
+coordinates lowered from \(e_i\) to specified levels
+\(0\le\alpha_i<e_i\). We include the levels in the description \(J\).
+Write \(J\preceq K\) if \(K\) extends that description with the same
+levels on \(J\). Process the descriptions in order of increasing size,
+starting with the empty one.
+
+\paragraph{One move.}
+Use the \(2^{|J|}\) corners with levels
+\(\alpha_i,\alpha_i+1\) on \(J\). On the remaining coordinates use
+level one on \(R\setminus J\) and a free vector of zeros and ones
+elsewhere. Flip the bits at these corners, requiring them all to be
+fresh. The changes alternate in sign. Only the lower corner enters
+the count at \(J\), with sign chosen by the parity of the free vector.
+There are at least \(2^{m-2s-2}\) vectors of either parity.
+At least one reserved coordinate lies outside \(J\) and is fixed at
+level one. At any other requested divisor the changes cancel unless
+its description \(K\) extends \(J\). Indeed, a coordinate of \(J\)
+at a different level either excludes both corners of each pair or
+admits both with opposite signs. At an extension the same sign as
+at \(J\) contributes if all the extra lowered coordinates admit their
+assigned levels, fixed or free.
+
+\paragraph{Average effect.}
+An absolute bound at each successive step would charge an error many
+times along different chains. Instead first invert the average effect.
+For a uniform vector of the required parity, admission at \(K\) has
+probability
+\[
+ P_{KJ}=\prod_{i\in K\setminus J}w_i(\alpha_i(K)),\qquad
+ w_i(u)=\begin{cases}1&u\ge1,\\0&u=0,\ i\in R,\\
+                                  1/2&u=0,\ i\notin R.\end{cases}
+\]
+At least one unused bit remains to supply the parity. Set \(P_{KJ}=0\)
+unless \(J\preceq K\). The factors multiply along each chain, and
+each interval of descriptions is Boolean. The alternating binomial sum
+therefore gives
+\begin{equation}\label{inverse}
+       (P^{-1})_{KJ}=(-1)^{|K|-|J|}P_{KJ}\quad(J\preceq K),
+                 \qquad \norm{P^{-1}}_\infty\le2^s ,
+\end{equation}
+where the norm is maximum absolute row sum. This also holds on each
+initial segment.
+
+\paragraph{Fresh corners.}
+Put \(N=\lceil 2^{s+2}B_0\rceil\), \(H=\sum_{j=0}^s\binom mj6^j\).
+Suppose fewer than \(N\) moves were used per earlier description.
+For a previous move to touch a possible corner at \(J\), each lowered
+level in its description has at most three possibilities once its
+coordinate set is fixed. On a shared coordinate two consecutive pairs
+must intersect. Elsewhere the earlier pair must meet \(\{0,1\}\).
+Each earlier corner excludes at most one free vector at \(J\).
+Counting the \(2^j\) corners for a previous set of size \(j\), the
+excluded fraction for either parity is at most
+\[
+          \eta=HN/2^{m-2s-2}=2^{-g+o(g)},
+          \qquad \log H=O(s\log(em/s))=o(g).
+\]
+This bound has no factor depending on the largest \(e_i\). More than
+\(N\) vectors remain.
+
+\paragraph{Rounding the average.}
+For \(l\le N\) moves of the same sign, sample \(l\) distinct available
+vectors uniformly without replacement. At any extension the expected
+number admitted differs from \(lP_{KJ}\) by at most \(l\eta\), and the
+variance is at most \(l\) by negative covariance. There are at most
+\(H\) different admission tests, since a new level matters only through
+whether it is zero. Chebyshev's inequality and a union bound thus
+give a choice with every signed error at most
+\[
+                      E=N\eta+\sqrt{2HN}.
+\]
+The diagonal change is exact, and \(2^s E=o(B_0)\) by the assumptions,
+using \(g\le m/4\) for the square root term.
+
+Let \(r\) record the signed numbers of moves, and \(c\) the prescribed
+changes. Before sampling at the next description, enter its outstanding
+integer discrepancy as the proposed next entry of \(r\).
+Any choice of that many fresh moves of the required sign would have
+exactly this effect on the current count. Thus on the enlarged prefix
+\(Pr=c-\text{errors}\), with errors only from earlier choices.
+There are at most \(2^s\) such contributions per row.
+Equation~\eqref{inverse} gives
+\(\norm r_\infty\le2^s(B_0+2^s E)<N\). Hence enough fresh moves are
+available and we can sample them as above. Induction completes the proof.
+\end{proof}
+
+\section{Constructing one table with a dyadic sum}\label{table}
+
+The corrections must be large enough to obtain a dyadic sum and
+to frustrate a list of \(B(X)\) sets. We also need each correction
+small enough for Lemma~\ref{interpolate} to implement it once the
+window is known. We first set the upper limits and then show how to
+fit both requirements inside them.
+
+\subsection{Where to place the changes}
+
+We build the table once on all positive integers. We can decrease
+\(\psi(T)\) to a nondecreasing function tending to infinity, bounded between
+one and \(\log\log(T+16)\) for large \(T\), using the lower envelope
+over the tail and truncation. This only lengthens the tested windows.
+Set the function equal to one on the remaining initial interval and put
+\(h(q)=\sqrt{\psi(q/10)}\).
+
+Write \(F(u)=F_0(u)+c_u\) with nonnegative integer corrections.
+Freeze \(c_u=0\) up to a sufficiently large power of two. Above it call
+\(u\) weak if \(q=\omega(u)<(\log\log u)/20\), and strong otherwise.
+The permitted corrections are
+\[
+ \begin{array}{ll}
+ 0\le c_u\le 2^{q-q/h(q)} & \text{if \(u\) is strong},\\
+ 0\le c_u\le1 &\text{if \(u,u+1\) are both weak},\\
+ c_u=0&\text{otherwise}.
+ \end{array}
+\]
+At strong sites the upper limit eventually exceeds three uniformly
+and is at most \(2^{q-2}\). Since \(\tau(u)\ge2^q\), these permissions
+keep \(\lceil\tau(u)/2\rceil=F_0(u)\le F(u)\le\tau(u)\), including at weak sites since \(u>1\).
+
+The role of a weak pair is simple. A unit at \(u\) in the weighted sum
+can be replaced by two units at \(u+1\). If \(u\) is weak we can
+therefore skip it whenever the next site is strong. Pairs of consecutive
+weak sites will have a convergent reciprocal sum, a substantial saving
+when all the quotients in \eqref{test} are inspected.
+
+\subsection{Grouping the binary places}\label{group}
+
+Three consecutive binary digits \(1,0,1\) ending at place \(u\)
+contribute \(5\cdot2^{-u}\). One correction of size five at \(u\)
+can therefore replace all three. More generally a run of \(L\) bits
+needs a correction of at most \(2^L-1\) at its end. A typical end near
+\(Y\) can store nearly \(\log\log Y\) bits. We use fewer so that we
+can also prescribe a residue of the count there.
+
+On each dyad \((Y,2Y]\) with \(Y\) a sufficiently large power of two, set
+\(t=\log\log Y\). This dyad can be sampled from several scales \(X\),
+especially by division. To deal with all the relevant lists, put
+\[
+   B_*(t)=\sup_{t/2\le\log\log z\le 2t} B(z),\qquad
+   H=2\lceil t^2 B_*(t)\rceil,\qquad U=H^2 .
+\]
+The supremum is finite for large \(t\) and \(\log B_*(t)=o(t)\)
+by the hypothesis of Theorem~\ref{short}. We will prescribe counts
+modulo \(U\). Section~\ref{advance} shows that one candidate set can
+predict at most \(O(Y/H)\) of the prescribed counts to within \(H\).
+Whenever \(t=T+O(1)\), we have
+\begin{equation}\label{listmargin}
+                B(X)/H\le 1/(2t^2)\ll 1/T^2 .
+\end{equation}
+Thus an entire list can predict only \(O(Y/T^2)\) of the roughly
+\(Y/T\) prescribed counts.
+
+To pay for the modulus, shorten the runs by \(\log_2 U\) binary
+places, where \(\log_2\) denotes the base-two logarithm. Take
+\[
+ L=\left\lfloor t-5t^{7/8}-4t/h(t/2)-\log_2 U\right\rfloor\sim t .
+\]
+The last term is \(o(t)\), so the spacing still gives the direct
+probability in \eqref{bad}.
+
+If we always ended the runs at \(Y+L,Y+2L,\ldots\), then for even
+\(L\) no odd integer could meet such an end anywhere among its
+quotients in this dyad. We need regular spacing for nearby counts
+without imposing a common residue on distant quotients.
+
+Partition the dyad into blocks of \(\lfloor\sqrt Y\rfloor\) consecutive
+sites, allowing a shorter last block. In each block choose a residue
+modulo \(L\). Call every site in that class a \emph{scheduled end}.
+Place a full run of length \(L\) at each scheduled end for which the
+entire run lies in the block. Leave the initial and final fragments as
+singles. For the moment the residues are arbitrary. We will choose them
+independently and uniformly in Section~\ref{quotients} and then fix them.
+
+Retain a full run if its last site
+\(u\) satisfies
+\begin{equation}\label{normal}
+             |\omega(u)-t|\le t^{7/8},\qquad
+             \Omega(u)-\omega(u)\le t^{2/3}.
+\end{equation}
+Split the other full runs into singles. The incomplete fragments
+cost \(O(L\sqrt Y)\) sites in all.
+At most \(O(Y/t^5)\) sites are singles. Here are details of the estimate.
+Counting distinct primes only through \(Y^{1/40}\) loses at most 41.
+The truncated count, centered at the sum of their reciprocals
+\(t+O(1)\) by Mertens' theorem \cite{mertens}, has sixteenth moment
+\(O(t^8)\). Indeed expansion and counting multiples replace the
+divisibility indicators by independent Bernoulli variables of means
+\(1/p\) with total error \(O(Y^{-1+16/40})\) in the average.
+In a surviving term each prime occurs at least twice, and a centered
+factor of multiplicity at least two costs \(O(1/p)\) in expectation.
+Also the mean of \((3/2)^{\Omega-\omega}\) is bounded. Expand this
+multiplicative function as a divisor sum with nonnegative coefficients
+by successive differences at prime powers. The local factor of the
+reciprocal-weighted coefficient sum is \(1+O(1/p^2)\), since the first
+difference vanishes at \(p\). Markov's inequality now gives \(O(Y/t^6)\)
+failures of \eqref{normal}, each costing at most \(L\) sites.
+
+At any retained end the permitted correction is at least
+\(M=64(L+1)U2^L\). Indeed \(t-t^{7/8}\le q\le2t\) and
+\(h(q)\ge h(t/2)\), so for large \(t\)
+\[
+  q-q/h(q)-L-\log_2 U\ \ge\ 4t^{7/8}+2t/h(t/2)
+      \ >\ \log_2(64(L+1)).
+\]
+Use a digit in \([0,M]\) there, and zero at earlier sites of the run.
+Each single has its own binary digit. Move the digit of a weak single
+followed by a strong site to that next site, doubling it. The recipient
+is a single or the first site of a retained run of length at least two.
+It receives at most three units in total. This works across dyad
+boundaries as well. We may thus compute the real sum with the digits
+in their original places.
+
+\subsection{Fixing residues without changing the target}\label{coverage}
+
+Fix the positions of all runs for now. The interval of possible
+targets for the sum may depend on these positions. Within that interval
+we can choose the target independently of the residues we prescribe
+for the counts. The key is that
+the next run can compensate for rounding a digit to the required
+residue. This is why we prescribe residues only at ends followed
+by another full retained run.
+
+Call an end \emph{principal} if its run and the next are both retained
+in the same block. At each principal end \(u\), prescribe \emph{any}
+odd residue for \(F(u)\bmod U\), and require
+\begin{equation}\label{fail}
+                       |(\mu*F)(u)|>L .
+\end{equation}
+There are \((1+o(1))Y/t\) principal ends. Indeed, only \(O(Y/t^5)\)
+sites are singles and only \(O(\sqrt Y)\) blocks can lose a final
+end at their boundary. Thus \eqref{fail} rules out a global explanation.
+
+\paragraph{Which digits survive?}
+Fix any choices at earlier places. No transfer lands at a retained
+end, and every proper divisor of \(u\) is earlier. Thus both \(F(u)\)
+and \((\mu*F)(u)\) are the current digit plus a known integer.
+The residue selects an arithmetic progression of step \(U\) in
+\([0,M]\). Since \(U>2L+1\), condition \eqref{fail} removes at most
+one member. Write \(D\) for the surviving digits. Consecutive members
+of \(D\) differ by at most \(2U\), and
+\(\min D\le2U\), \(\max D\ge M-2U\).
+
+\paragraph{How much can later places supply?}
+For each run ending at \(u\), use the following interval \(C_u\)
+of real contributions in units of \(2^{-u}\), before transfers.
+\[
+ C_u=\begin{cases}
+      [2U,M-2U]&\text{at a principal end},\\
+      [0,M]&\text{at any other retained end},\\
+      [0,1]&\text{at a single}.
+     \end{cases}
+\]
+These intervals specify targets. The actual integer digit can lie
+outside \(C_u\). Their weighted sum is a nondegenerate interval with
+finite endpoints since \(M\) grows at most as a fixed power of \(\log Y\).
+For a run of length \(\ell\) the width of \(2^{-u}C_u\) is at least
+\[
+       (2^\ell-1)2^{-u}=2^{-(u-\ell)}-2^{-u}.
+\]
+Summing over later runs telescopes. In units of the current place,
+the interval \(I=\sum_{v>u}2^{u-v}C_v\) supplied by all later ends
+(including singles) has width at least one. At a principal end the
+next run alone gives width at least \((M-4U)2^{-L}>2U\).
+
+\paragraph{Choosing the digits.}
+At a principal end the translates \(d+I\) for consecutive \(d\in D\)
+overlap. The first starts at or before \(2U+\min I\), and the last
+ends at or beyond \(M-2U+\max I\). Consequently
+\[
+            [2U,M-2U]+I\ \subseteq\ \bigcup_{d\in D}(d+I).
+\]
+At all other ends the same inclusion with \(C_u\) on the left holds
+because the available digits are consecutive integers spanning \(C_u\).
+Thus, if the amount still needed in units of \(2^{-u}\) is
+\(r\in C_u+I\), we can choose a digit \(d\) with \(r-d\in I\).
+At the next end \(v\) the amount still needed is \(2^{v-u}(r-d)\)
+in its own units, exactly the condition needed to repeat the step.
+
+Choose a nonintegral dyadic rational in
+\(\sum_{n\ge1}F_0(n)2^{-n}+\sum_u2^{-u}C_u\).
+This interval is independent of the prescribed residues. For any such
+prescription, subtract the first sum and choose digits successively by
+the inclusion above. In the original units the endpoints of the
+remaining interval tend to zero, so the digits give exactly the desired
+correction. The transfers preserve its value.
+
+\section{Predicting consecutive counts}\label{advance}
+
+Suppose a set gives the correct counts everywhere except at multiples
+of six. A window of length three avoids those multiples for three of
+the six possible starts modulo six. A window of length six always meets one.
+In our construction the spacing is \(L\sim T\). We choose the
+residues so that any given list predicts very few of the principal
+ends. Apart from a negligible proportion of starts, success will
+again mean fitting between consecutive ends.
+
+\subsection{Making the principal ends hard to predict}
+
+For now, fix any arrangement of the runs allowed in
+Section~\ref{group}. The residues we now choose specify the
+\emph{values} of \(F\) at the principal ends.
+
+In a dyad \((Y,2Y]\) recall that \(H=\sqrt U\).
+Knowing \(f(d)\) for \(d\le2Y/H\) determines any direct count
+\(F_f(u)\) in this dyad to within \(H\). Indeed, every omitted
+divisor has a different complementary divisor below \(H\).
+There are at most \(2^{2Y/H}\) possible initial strings of bits.
+Increasing \(H\) shortens each string but increases the uncertainty
+in the count. Taking \(H=\sqrt U\) balances
+the scales \(1/H\) and \(H/U\) in the estimate below.
+
+Choose the odd residues of \(F(u)\) independently and uniformly at
+the principal ends. If \(|F_f(u)-F(u)|\le H\), the count from the
+initial string must be within \(2H\) of the chosen residue modulo
+\(U\). For a fixed string these necessary modular tests are
+independent, even though the eventual digits depend on earlier
+choices. At most \(2H+1\) of the \(U/2\) odd residues pass each
+test, giving probability at most \(8/H\).
+
+Put \(K=\lceil128Y/H\rceil\). A union bound over strings and sets
+of \(K\) ends bounds the probability that any string passes at least
+\(K\) tests by
+\[
+  2^{2Y/H}\binom{Y}{K}(8/H)^K
+   \le 2^{2Y/H}(8e/128)^K=o(1).
+\]
+Fix a successful prescription in each dyad and realize the common
+target from Section~\ref{coverage}. For the resulting fixed table,
+every binary \(f\) comes within \(H\) at fewer than \(K\) principal
+ends per dyad. This holds even for \(f\) chosen with full knowledge
+of the table.
+
+\subsection{Counting successful windows of direct counts}\label{periods}
+
+Write \(S\) for the scheduled ends, \(P\) for the principal ends and
+\(C=\{u:F(u)\ne F_0(u)\}\) for the actual changes. In each dyad
+\begin{equation}\label{exception}
+ P\subseteq S\cap C,\qquad
+ \#\{u\in(Y,2Y]: u\in(S\cup C)\setminus P\}\ll Y/t^5 .
+\end{equation}
+To see the inclusion, recall that every principal end \(u\) is
+scheduled and satisfies \eqref{normal}. At least
+\(t-t^{7/8}-t^{2/3}\) primes occur in \(u\) to exponent one. Eventually
+there are at least two, so \(u\) is nonsquare and \(4\mid\tau(u)\).
+Thus \(F_0(u)=\tau(u)/2\) is even, while \(F(u)\) was prescribed odd.
+
+Outside \(P\) we need only count singles, their immediate successors
+for possible transfers, and the last retained end of each stretch of
+consecutive retained runs in a block. Each such stretch ends before
+a single or at a block boundary. There are \(O(\sqrt Y)\) blocks and
+\(O(Y/t^5)\) singles, proving \eqref{exception}. In particular \(S\)
+and \(C\) differ at only \(O(Y/t^5)\) sites, and there are \(O(Y/t)\)
+changed counts in the dyad.
+
+Consider \(1\le J\le\lceil T\rceil\). The windows meet a bounded
+number of dyads with \(Y\asymp X\), \(t=T+o(1)\) and \(L/T\to1\).
+Discard the \(O(J\sqrt X)\) starts whose windows cross a block
+boundary. Within a block, exactly \((L-J)_+\) of any \(L\) consecutive
+starts give windows avoiding \(S\). Each additional place in the
+window rules out one more starting residue until none remains.
+For \(N\) consecutive starts in this block the number is therefore
+\[
+                      N(1-J/L)_++O(L).
+\]
+The total error from incomplete periods is \(O(T\sqrt X)=o(X)\).
+
+By \eqref{exception}, only \(O(JX/T^5)\) windows meet a scheduled end
+or change outside \(P\). Of the remaining windows, those missing \(S\)
+are answered exactly by \(f_0\). All others meet a principal end.
+For any list as in Theorem~\ref{short}(ii), even to answer that one
+question some member must come within \(B\) at that end. By
+\eqref{listmargin} we have \(B\le H\) eventually. In each dyad
+the entire list accounts for at most
+\[
+                    BJK\ll YTB/H\ll Y/T=o(Y)
+\]
+starts. This bound is uniform in the list.
+
+Replacing \(L\) by \(T\) in the positive part costs \(o(1)\) uniformly
+for \(J\le\lceil T\rceil\). This proves the formula for \(P_0(J)\)
+in \eqref{bad} in this range. Success at any greater length implies
+success on the first \(\lceil T\rceil\) rows, where the probability
+already tends to zero.
+
+\section{What division by primes reveals}\label{quotients}
+
+We now choose where the runs start in each block.
+Our aim is to count the errors made by the original set \(A_0\)
+when we ask about quotients. Almost all these errors will defeat the
+whole list, even when its members may share the work.
+
+Fix positive integers \(J,k\). Write \(n_i=x+i\) for \(1\le i\le J\).
+Count one question for each pair \((i,b)\) with \(b\mid n_i\) and
+\(\omega(b)=k\). This counts only the new questions at depth \(k\),
+with repetitions if two pairs give the same row. Let \(D_k\) count
+those with \(F(n_i/b)\ne F_0(n_i/b)\). Let \(D_k(\mathcal L)\) count
+those at which \emph{every} list member misses by more than \(B\).
+
+For \(k=1\) we want to know how the errors are distributed among
+the \(J\) integers. Two misses in a window of length two might both
+occur at the first integer, or one might occur at each. Write \(E_i\)
+for the number of errors of \(f_0\) among the questions at \(n_i\)
+with \(\omega(b)=1\). Define \(E_i(\mathcal L)\) in the same way for
+the list. Thus \(D_1=\sum_{i=1}^J E_i\), and similarly for the list.
+
+\begin{proposition}\label{misses}
+We can fix one arrangement of the runs such that, for each fixed
+\(J\), as \(X\to\infty\),
+\[
+        (E_1,\ldots,E_J)\ \xrightarrow{\ \mathrm{law}\ }\
+            (Z_1,\ldots,Z_J),
+        \qquad Z_i\ \text{independent Poisson variables of mean one}.
+\]
+In particular \(D_1\) converges in law to a Poisson variable of mean \(J\).
+For each fixed \(k\ge2\),
+\[
+                   \frac{D_k}{T^{k-1}}\ \longrightarrow\
+                   \frac{J}{k!}\qquad\text{in probability}.
+\]
+These conclusions also hold for the list error counts, uniformly over
+allowed lists containing \(f_0\). They remain true if we count only
+squarefree \(b\).
+\end{proposition}
+
+For example, the probability of exactly one miss among the prime
+quotients of \(n\) and exactly one among those of \(n+1\) tends to
+\(e^{-2}\).
+
+For a list omitting \(f_0\), adjoining it can only decrease the number
+of misses. We allow this one extra member throughout the proof, keeping
+the tolerance \(B\) unchanged.
+
+\subsection{Separating the questions}
+
+First restrict attention to squarefree multipliers \(b\) with
+\[
+                    J<b\le Z=X^{1/8}.
+\]
+We will count these questions at \emph{scheduled} ends, obtaining a
+number \(N_k(x)\). Write \(N_{1,i}(x)\) for the contribution of
+\(n_i\) to \(N_1(x)\). There are two reasons for the restriction. The
+questions now fall in distinct blocks, and nearly all choices of \(k\)
+prime factors of a typical \(n_i\) still qualify.
+
+Indeed, the same \(b>J\) cannot divide two different \(n_i\).
+For different \(b,b'\) the corresponding rows satisfy
+\[
+ \left|\frac{x+i}{b}-\frac{x+i'}{b'}\right|
+ \ \ge\ \frac{X-2JZ}{Z^2}\gg X^{3/4}.
+\]
+Every relevant block has length \(O(\sqrt X)\). Also, for all but
+\(o(X)\) starts, each \(n_i\) has \((1+o(1))T\) distinct prime factors
+by the estimates in Section~\ref{group}. Only \(O_{J,k}(1)\) can be
+at most \(J\) or exceed \(X^{1/(8k)}\). Any \(k\) of the others give
+a permitted \(b\), so each \(n_i\) contributes
+\((1+o(1))T^k/k!\) questions.
+
+Choose the residue of each block independently and uniformly.
+For a fixed start the events that the retained questions hit scheduled
+ends are independent, by separation. All the rows are above \(X^{7/8}\),
+so \(t=T+O(1)\) in their dyads. Each hit probability is therefore
+\(1/L=(1+o(1))/T\), uniformly.
+
+For \(k=1\) and a typical start, consider just the questions at \(n_i\).
+Their hit probabilities \(p_{ij}\) have sum \(1+o(1)\) and maximum
+\(O(1/T)\). Thus the probability generating function of \(N_{1,i}(x)\)
+satisfies
+\[
+       \prod_j\big(1+p_{ij}(z-1)\big)\ \longrightarrow\ \exp(z-1).
+\]
+The logarithm expansion has error \(O(\sum_j p_{ij}^2)=o(1)\) on
+\(|z|\le1\), so the coefficients tend to the Poisson probabilities.
+Different \(i\) also use disjoint blocks. For this fixed
+start the \(J\) counts are therefore independent over the random
+placements. Their joint point probabilities converge to the product
+of the \(J\) limiting probabilities, uniformly over typical starts.
+
+For \(k\ge2\) the mean of \(N_k(x)\) is asymptotic to \(JT^{k-1}/k!\)
+and the variance is at most the mean. Chebyshev's inequality gives
+relative concentration. Averaging the event probabilities over starts
+preserves both limits since the atypical starts have proportion \(o(1)\).
+
+\subsection{Fixing one arrangement for all scales}
+
+So far the probabilities average over both the starting integer and
+the random arrangement of the runs. The table must be fixed before
+any start is drawn. We show that for almost every arrangement the
+fraction of starts giving each specified event has the required limit.
+
+For \(k=1\) take the event
+\[
+       (N_{1,1}(x),\ldots,N_{1,J}(x))=(a_1,\ldots,a_J)
+\]
+for any fixed vector of nonnegative integers. For \(k\ge2\) take
+\(N_k(x)>aT^{k-1}\) with \(a>0\) rational
+and \(a\ne J/k!\). Let \(V\) be the fraction of starts satisfying
+this event. Its expectation has the desired limit by the preceding
+calculation.
+
+The indicators for two starts are independent if they consult disjoint
+blocks. A given start consults at most \(JZ\) blocks. A single block
+can be consulted by at most \(O_J(\sqrt X Z)\) starts, since each
+site \(u\) in that block and each pair \((i,b)\) specify at most one
+start \(ub-i\). Thus each start has at most \(O_J(\sqrt X Z^2)\)
+others with which its indicator can have nonzero covariance. Bounding
+each covariance in absolute value by one gives
+\[
+                   \Var V\ll_J X^{-1/2}Z^2=X^{-1/4}.
+\]
+At \(X_m=m^8\) this bound is summable. Chebyshev's inequality and
+the first Borel--Cantelli lemma give \(V-\E V\to0\) almost surely
+along these scales. There are only countably many choices of
+\(J,k\), vectors and rational thresholds. Fix one arrangement for
+which all these limits hold.
+
+For \(m^8\le X<(m+1)^8\), the integer cutoff \(\lfloor Z\rfloor\)
+is still \(m\), and the range of starts changes by a proportion
+\(O(1/m)\). The ratio of the two normalizations \(T^{k-1}\) tends to
+one. For \(k\ge2\) use rational thresholds on either side of \(J/k!\).
+This proves the limits for the scheduled counts at all scales.
+We now choose a dyadic target in the interval of Section~\ref{coverage},
+prescribe the residues of the \emph{values} \(F(u)\) as in
+Section~\ref{advance} and realize the target.
+
+\subsection{Which scheduled ends cause errors?}
+
+We first keep the restriction on \(b\). A given multiplier \(b\) can
+ask for a site \(u\) only in \((X/b,3X/b]\). Each such site gives
+at most one start per \(i\). In these dyads \(t=T+O(1)\). Thus
+Section~\ref{periods} bounds the probability that \(b\) divides some
+\(n_i\) and the question encounters \(S\triangle C\) or \(S\setminus P\)
+by \(O_J(1/(bT^5))\).
+
+For a list containing \(f_0\), every question outside \(C\) succeeds.
+At a principal end, \(f_0\) errs and only a successful prediction
+by the list can prevent a miss. In each relevant dyad, at most
+\((B+1)K\) principal ends are predictable by the list. Indeed,
+\eqref{listmargin} applies since \(t=T+O(1)\), so \(B\le H\) and
+\[
+               (B+1)K\ll YB/H\ll Y/T^2.
+\]
+Thus for this \(b\) the chance of meeting even one such end is
+\(O_J(1/(bT^2))\), uniformly in the list.
+
+By Mertens' estimate \cite[formulas (13)--(15)]{mertens},
+\begin{equation}\label{reciprocal}
+  \sum_{\substack{b\le3X\\\omega(b)=k}}\frac1b
+   \le \frac1{k!}\bigg(\sum_{p\le3X}\frac1{p-1}\bigg)^k
+   \le \frac{(T+O(1))^k}{k!}.
+\end{equation}
+Indeed \(1/(p-1)\) sums the reciprocals of the positive powers of \(p\).
+It follows that for the restricted questions the expected number of
+discrepancies between scheduled hits and actual errors is
+\(O_{J,k}(T^{k-2})\), for either count of errors. This bound is uniform
+over lists chosen in advance. The exceptional draws themselves can
+depend on the list.
+
+\subsection{Restoring all the other questions}
+
+It suffices to bound the extra errors of \(f_0\), since the list can
+use \(f_0\). We sum over multipliers when the queried row \(u=n_i/b\)
+is large and over rows when it is small. This distinction matters
+because a fixed small row might be queried many times.
+
+For \(u>\sqrt X\) the changed sites in a dyad have proportion
+\(O(1/T)\), so each \(b\) contributes \(O_J(1/(bT))\) to the expected
+number of errors. Among the omitted multipliers with \(\omega(b)=k\)
+the reciprocal sum is \(O_{J,k}(T^{k-1})\). The \(b\le J\) cost
+\(O_J(1)\). A repeated prime costs the bounded sum
+\(\sum_p\sum_{a\ge2}p^{-a}\), and a squarefree \(b>Z\) has a prime
+factor above \(X^{1/(8k)}\). The reciprocal sum of primes between
+this cutoff and \(3X\) is bounded in terms of \(k\) by Mertens'
+estimate. In either case the other \(k-1\) primes cost
+\(O_k(T^{k-1})\) by \eqref{reciprocal}, with cost one for \(k=1\).
+
+For \(u\le\sqrt X\) the number of \(b\) with \(\omega(b)=k\) and
+\(X<ub\le3X\) is \(O_k(XT^{k-1}/(u\log X))\) by the fixed-\(k\)
+density estimate \cite[p.~2]{goudout} at scale \(X/u\ge\sqrt X\).
+Moreover
+\[
+                    \sum_{\substack{u\le\sqrt X\\u\in C}}1/u
+                        \ll (\log X)/T .
+\]
+Below \(\exp(\sqrt{\log X})\) the unrestricted sum is
+\(O(\sqrt{\log X})\). On each remaining dyad \(t\ge T/2-O(1)\),
+so the changed sites contribute \(O(1/T)\) per dyad.
+
+Each \(u,b\) gives at most \(J\) starts. Multiplying the last sum by
+\(O_{J,k}(T^{k-1}/\log X)\) gives \(O_{J,k}(T^{k-2})\) extra errors in
+expectation, as for the larger rows. Thus for \(k=1\) the expected
+number of discrepancies across the whole window is \(O_J(1/T)\).
+With probability tending to one no component changes, so the joint
+limit transfers to both error vectors. For fixed \(k\ge2\) the expected
+discrepancy is \(o(T^{k-1})\). Markov's inequality gives the result for
+both totals, proving Proposition~\ref{misses}.
+
+\paragraph{Completing the probability formulas.}
+For fixed \(J\) the probability of \(J\) zeroes on the prime questions
+tends to \((e^{-1})^J=e^{-J}\). Including the direct counts costs at
+most \(O_J(1/T)\), since \(f_0\) alone answers them with this failure
+probability. Dividing by pairs of distinct primes typically gives
+about \(JT/2\) errors. Using \(f_0\) for the lower bounds and adjoining
+it to any list for the upper bounds proves \eqref{bad} for fixed \(J\).
+For \(J\ge J_0\) success implies success on the first \(J_0\) rows.
+Taking \(J_0\) fixed and then letting it grow proves uniformity.
+
+\subsection{When a longer list can match any table}\label{large}
+
+With unlimited lists, all initial segments of \(\{1,\ldots,\lfloor3X\rfloor\}\),
+including the empty set, suffice for exact answers. Their counts at
+each row \(u\le3X\) visit every integer from zero to \(\tau(u)\).
+
+Far fewer sets suffice with error tolerance \(B\). Fix \(\varepsilon>0\)
+and let \(B=\lceil 2^{(1/2+\varepsilon)T}\rceil\). For any table with
+\(0\le F(u)\le\tau(u)\), a list of \(B\) sets can answer all divisor
+questions at all \(J=O(T)\) sampled integers with probability tending
+to one, using a separate member for each question.
+
+Colour the positive integers through \(3X\) independently and uniformly
+with colours \(1,\ldots,B\). The \(j\)th candidate contains all integers
+of colour at most \(j\). If no colour occurs more than \(B\) times among
+the divisors of \(n\), the same holds for every \(u\mid n\). At \(u\)
+the counts for these nested sets start at most \(B\) above zero,
+increase by at most \(B\) at each step and end at \(\tau(u)\).
+Thus some member answers each question to within \(B\).
+
+By Section~\ref{group}, outside a proportion \(O(T^{-6})\) of integers
+near \(X\) we have \(\Omega(n)\le(1+\varepsilon)T\) for large \(X\),
+hence \(\tau(n)\le2^{(1+\varepsilon)T}\). For any such \(n\) the
+probability that a colour occurs at least \(B\) times is at most
+\[
+           B\binom{\tau(n)}B B^{-B}
+           \le B\left(\frac{e\,\tau(n)}{B^2}\right)^B
+           \le B\big(e\,2^{-\varepsilon T}\big)^B .
+\]
+Both bounds remain negligible after summing over the \(J\) integers.
+Averaging over colourings fixes the list before the draw. This leaves
+a gap between the two bounds on list size.
+
+\section{How often a quotient asks for a difficult correction}\label{few}
+
+To prove Theorem~\ref{short}(i), we must control every index of the
+longer interval in \eqref{win} and all its tested quotients. One small
+quotient \(u\) can occur at many multiples. Even the crude bound on
+the number of its multiples near \(X\) costs a factor \(1/u\), so we
+want a convergent reciprocal sum over the difficult quotients.
+For a single weak integer the sieve below gives an exponent of about
+\(-0.80\) on \(\log Y\), insufficient for this purpose. Requiring two
+successive weak integers doubles the saving in the exponent. Write
+\(\mathcal B\) for the set of first sites of such pairs above the frozen
+range.
+
+\begin{lemma}\label{sieve}
+For large \(Y\) one has
+\[
+       \#(\mathcal B\cap(Y,3Y])\ll Y(\log Y)^{-3/2},
+                     \qquad \sum_{u\in\mathcal B}u^{-1}<\infty.
+\]
+For integers in \((X,3X]\) the proportions with at most \(s\) distinct
+prime factors exceeding \(W\), or with more than \(10T\) distinct
+prime factors in total, are respectively
+\(O(T^{C}\delta_s)\) and \(O(e^{-4T})\), for an absolute \(C\).
+The first bound holds also for \(\omega(n)\le s\) on \((Y,3Y]\)
+for \(\sqrt X\le Y\le X\).
+\end{lemma}
+\begin{proof}
+Here is the elementary sieve estimate we use. Put \(t=\log\log Y\).
+At primes in a subset of \([3,Y^{1/t^3}]\), count hits \(V\) of
+specified residue classes, \(r_p\le2\) classes per prime. For uniform
+integers in \((Y,3Y]\) and \(0<z<1\),
+\begin{equation}\label{thin}
+      \E z^V\le\exp\Big(-(1-z)\sum_p r_p/p\Big)+O(e^{-10t}).
+\end{equation}
+Independently retain each hit with probability \(1-z\).
+Then \(z^V\) is the conditional probability of no retained hit.
+Bound it above by inclusion-exclusion through the first even order
+at least \(40t\). The Chinese remainder theorem permits replacement
+by independent events of probabilities \((1-z)r_p/p\) with total
+error \(Y^{-1+O(1/t^2)}\), counting at most \(2^j\) classes per
+prime set at order \(j\). The independent truncation error is bounded
+by the next intersection sum, at most
+\((e(2t+O(1))/j)^j\) by Mertens' estimate. This proves \eqref{thin}.
+
+For a weak pair count the two classes \(0,-1\) at each prime,
+using \(z=1/20\). Then \(V\le t/10+O(1)\), while the prime reciprocal
+sum is \(t-3\log t+O(1)\). The upper bound for the logarithm of the
+proportion is
+\[
+                  \big(-2(1-z)+(\log20)/10\big)t+O(\log t)
+                          \le -3t/2
+\]
+eventually. Summing over dyads gives convergence. For the single
+integer use the class zero, \(z=s/T\) and only primes above \(W\).
+As \(W\le\log X\), their reciprocal sum up to \(X^{1/T^3}\)
+is \(T-O(\log T)\). Hence the probability of at most \(s\) hits is at
+most \(\exp(-T+s+s\log(T/s)+O(\log T))\ll T^C\delta_s\).
+The same calculation works with all primes from 3 at the smaller
+scales since \(t=T+O(1)\). Finally \(2^{\omega(n)}\) counts squarefree
+divisors and has mean \(O(\log X)\) by counting multiples. Markov's
+inequality gives the stated upper tail.
+\end{proof}
+
+\subsection{Weak quotients}
+Call \(n\) a parent of \(u\) if \(n=ub\), \(\omega(b)\le s\).
+Count parents in \((X,3X]\) of any \(u\in\mathcal B\).
+For \(u\le\sqrt X\) the multiplier bound in Lemma~\ref{sieve}
+and the reciprocal sum give \(O(XT^C\delta_s)\) parents.
+For larger \(u\) sum the weak-pair estimate at scale \(X/b\)
+over \(b\le3\sqrt X\). This gives
+\[
+    \ll Xe^{-3T/2}\sum_{\substack{b\le3\sqrt X\\\omega(b)\le s}}1/b
+                 \le X\exp(-3T/2+O(s\log T)).
+\]
+Indeed summing arbitrary positive powers of each prime gives an
+upper bound \(\sum_{j\le s}(T+O(1))^j/j!\) since
+\(\sum_{p\le3\sqrt X}1/(p-1)=T+O(1)\).
+Multiplying either proportion by \(W\) gives \(o(1)\).
+Thus with probability tending to one no weak quotient needs a change.
+
+\subsection{Parents with few prime factors}
+Put \(R=s\psi(T)/40\). If \(m=\omega(n)\le R\) and a strong quotient
+\(u\) needs a correction, then \(\log\log u\le20R\).
+Thus \(u\le V=\exp(\exp(20R))\le\sqrt X\) eventually since \(R=o(T)\).
+The multiplier bound again gives proportion
+\[
+                \ll T^C\delta_s\sum_{u\le V}1/u
+                       \ll T^C\delta_s e^{20R}.
+\]
+Even after multiplying by \(W\) this tends to zero. Combining these
+bounds with the two other exceptions in Lemma~\ref{sieve}, we can
+suppose simultaneously throughout the window that each parent with
+\(m\le R\) needs no changes and every other parent has
+\(R<m\le10T\) with more than \(s\) primes above \(W\).
+
+\section{One assignment throughout the window}\label{assign}
+
+For such a remaining parent, each requested quotient has
+\(m-s\le q=\omega(u)\le m\). Since \(h(q)\le\sqrt{\psi(T)}\), every
+permitted correction there is at most \(2^{m-g}\), where
+\(g=m/(2\sqrt{\psi(T)})\). We have \(g\le m/4\) eventually and
+\[
+         \frac{s\log(em/s)}g
+            \ll\frac{\log(e \psi(T))}{\sqrt{\psi(T)}}\longrightarrow0
+\]
+by \(m/s>\psi(T)/40\) and the decrease of \(\log(er)/r\) for \(r\ge1\).
+Apply Lemma~\ref{interpolate}, reserving \(s+1\) primes exceeding \(W\).
+
+Every changed divisor now exceeds \(W\). If a change affected a
+quotient of a second parent, that divisor would divide both parents
+and hence their nonzero difference, which is smaller than \(W\).
+We can therefore make all the changes to \(f_0\) at once. The
+resulting binary function answers every request, including those
+of parents needing no change. This proves Theorem~\ref{short}(i).
+
+For the example with \(\psi(T)=\log\log T\), this same assignment thus
+matches every requested count across an interval longer than
+\((\log X)^{1-\varepsilon}\) for any fixed \(\varepsilon>0\), with
+probability tending to one. A list chosen before the draw typically
+misses at least \((\tfrac12-o(1))\log\log X\) questions at the first
+integer alone, even counting only divisions by pairs of distinct primes. Seeing the
+interval tells us which primes we can reserve to keep the corrections
+at different integers from interfering.
+
+\clearpage
+\appendix
+\section{How many binary places can one changed count affect?}
+
+There is a further way to see the concentration of the changes.
+If a positive integer \(v\) has \(a\) trailing zeros in binary, then
+\(v2^{-n}\) uses no place to the right of \(n-a\). Let \(Q\) be
+the reduced denominator of the chosen dyadic sum and measure the
+extra places available to \(QF(n)\) compared with \(\tau(n)\) by
+\[
+                \Delta(n)=(v_2(\tau(n))-v_2(QF(n)))_+.
+\]
+For our table we have
+\[
+      \#\{X<n\le2X:\Delta(n)>0\}\sim X/T,\qquad
+                         \sum_{X<n\le2X}\Delta(n)\sim X .
+\]
+Indeed \(Q\) is even, so \(\Delta(n)=0\) wherever \(F=F_0\).
+At squares this holds for any count because \(\tau\) is odd. At a principal end \(F(n)\)
+is odd. Every multiplicity-one prime contributes one to
+\(v_2(\tau(n))\), and \(\Omega(n)\) is an upper bound. Thus
+\eqref{normal} gives \(\Delta(n)=t+O(t^{7/8})\) there. By \eqref{exception} there are
+only \(O(Y/t^5)\) other possible changes in the dyad.
+By the moment estimates in Section~\ref{group},
+\(\sum_{Y<n\le2Y}\Omega(n)^2=O(Yt^2)\), so Cauchy--Schwarz bounds
+their total cost by \(o(Y)\). For an arbitrary interval \((X,2X]\)
+apply this to its intersections with the scheduled dyads. In each
+intersection of length \(l\) there are \(l/L+O(Y/t^5+1)\)
+principal ends, since incomplete periods cost at most \(O(\sqrt Y)\)
+ends across all blocks. This gives both asymptotics.
+
+\section*{Verification}
+Independent AI audits of the eight-page draft of 27 December 2026 and
+the fifteen-page draft of 28 December reviewed both the mathematics
+and the exposition. The joint Poisson limit, the extended list bounds
+and the comparison in Section~\ref{large} were checked locally after
+the second audit.
+
+In the verification archive, \texttt{checks/check.py} checks the
+opening example, Proposition~\ref{direct}, the corner changes and
+inverse in Section~\ref{inter}, interval coverage and digit transfers
+in Section~\ref{table}, and the window counts of Section~\ref{periods}.
+It also checks joint counts for several consecutive integers
+and the nested sets of Section~\ref{large} in finite examples.
+From the extracted \texttt{checks/}
+directory run
+\begin{center}
+  \texttt{python3 -I check.py | diff -u expected-output.txt -}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{graph} P.~Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1967-06.pdf}{Gr\'afok p\'aros k\"or\"ulj\'ar\'as\'u r\'eszgr\'afjair\'ol},
+\emph{Matematikai Lapok} \textbf{18} (1967), 283--288.
+\bibitem{erdos} P.~Erd\H{o}s,
+\href{https://doi.org/10.1017/CBO9780511897184.009}{On the irrationality of certain series: problems and results},
+in \emph{New Advances in Transcendence Theory}, Cambridge University Press,
+1988, 102--109.
+\bibitem{goudout} \'E.~Goudout,
+\href{https://doi.org/10.1112/plms.12048}{Lois locales de la fonction
+\(\omega\) dans presque tous les petits intervalles},
+\emph{Proc. Lond. Math. Soc.} (3) \textbf{115} (2017), no.~3, 599--637.
+Page, equation and theorem numbers refer to
+\href{https://arxiv.org/abs/1607.08666v1}{arXiv:1607.08666v1}.
+\bibitem{mr} K.~Matom\"aki and M.~Radziwi\l\l,
+\href{https://doi.org/10.4007/annals.2016.183.3.6}{Multiplicative functions
+in short intervals}, \emph{Ann. of Math.} \textbf{183} (2016), 1015--1056.
+\bibitem{mertens} F.~Mertens,
+\href{https://doi.org/10.1515/crll.1874.78.46}{Ein Beitrag zur analytischen
+Zahlentheorie}, \emph{J. reine angew. Math.} \textbf{78} (1874), 46--62.
+\end{thebibliography}
+\end{document}

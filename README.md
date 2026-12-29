@@ -6,6 +6,10 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Arithmetic functions and Dirichlet convolution
 
+**[Matching divisor counts before and after sampling](local-divisor-sums/output/pdf/local-divisor-sums.pdf)** · [Source and checks](local-divisor-sums/) · [Verification archive](local-divisor-sums/output/pdf/local-divisor-sums-checks.zip)
+
+In row $n$ of a table we specify how many divisors of $n$ must belong to a set $A$. We construct a table that no set can match in full. Draw one large integer $n$ at random. One fixed set almost always matches the count at $n$. Requiring a match also at every $n/p$ for primes dividing $n$ reduces the best limiting success probability to $1/e$. Including all $n/(pq)$ for distinct prime divisors reduces it to zero. Yet after seeing $n$ we can almost always choose one set that matches all these counts exactly. Over any fixed number of consecutive integers the error counts at prime quotients for the optimal fixed set converge jointly to independent Poisson variables of mean one.
+
 **[A sharp uncertainty principle for Möbius inversion](mobius-uncertainty/output/pdf/mobius-uncertainty.pdf)** · [Source and checks](mobius-uncertainty/) · [Lean formalization](https://github.com/twinheterodox/dirichlet-series/blob/7b7e2f5c4c3fbf66630509c85df83a3d00a31231/mobius-uncertainty/lean/README.md) · [Verification archive](mobius-uncertainty/output/pdf/mobius-uncertainty-checks.zip)
 
 How sparse can a nonzero arithmetic function and its Möbius transform both be? [Pollack and Sanna](https://doi.org/10.1017/S0004972712001128) showed that both can have $O(x/\sqrt{\log x})$ nonzero values up to $x$. We prove that the exponent is optimal and determine the sharp constants. For a function nonzero at $1$, a common eventual bound of $Cx/\sqrt{\log x}$ is possible exactly when $C>\sqrt{6/\pi^3}$. The paper also gives the full criterion for unequal exponents and constants.

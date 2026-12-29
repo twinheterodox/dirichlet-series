@@ -1,0 +1,19 @@
+{
+  "edition_date_utc": "2026-12-28",
+  "entry_point": "paper/local-divisor-sums.tex",
+  "build": "python3 tools/build_paper.py",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 16,
+  "author": "twinheterodox",
+  "clean_builds_byte_identical": true,
+  "clean_archive_reproduced": true,
+  "archived_checks_replayed": true,
+  "programs": [
+    "check.py"
+  ],
+  "sha256": {
+    "paper/local-divisor-sums.tex": "70aaa1e1eeb46e073ac94609886d08b575c7a05c957023c3e5f55adf242655e6",
+    "output/pdf/local-divisor-sums.pdf": "046562cbe4923c1cbe6828637397d367531be914162623321d59a24c10e53afc",
+    "output/pdf/local-divisor-sums-checks.zip": "ca1dcc1a089d5b29e0fe5b2a3515b4fab36f1a91a4c47d481650471cac718bb3"
+  }
+}

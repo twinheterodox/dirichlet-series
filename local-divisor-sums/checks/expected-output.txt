@@ -1,0 +1,16 @@
+Assignments omitting 30, 15, 10, 6 or nothing: 2 1 1 1 0
+Windows checked, windows admitting all upper-half counts: 75 64
+Sharpness examples for the class of tables: 1000
+Explicit assignments for entire direct windows: 3000
+Corner and target comparisons: 326784
+Average matrix entries checked in both orientations: 5476
+Inverse product entries: 5476
+Coverage tests for a finite digit interval: 4208
+Transfers of six binary digits: 8192
+Whole periods of window starts: 2990
+Arbitrary offsets and partial periods: 73980
+Separated blocks, windows and queries: 8032 62420
+Block-residue assignments in exact joint counts: 12000
+Blocks with clipped runs and tested splitting rules: 1365
+Consecutive prime-count vectors and residue assignments: 117 9864
+Colourings, admissible colourings and target comparisons: 7290 2190 71040
