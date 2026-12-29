@@ -6,7 +6,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Arithmetic functions and Dirichlet convolution
 
-**[Matching divisor counts before and after sampling](local-divisor-sums/output/pdf/local-divisor-sums.pdf)** · [Source and checks](local-divisor-sums/) · [Verification archive](local-divisor-sums/output/pdf/local-divisor-sums-checks.zip)
+**[Matching divisor counts before and after sampling](local-divisor-sums/output/pdf/local-divisor-sums.pdf)** · [Source and checks](local-divisor-sums/) · [Verification archive](local-divisor-sums/output/pdf/local-divisor-sums-checks.zip) · [Lean formalization](https://github.com/twinheterodox/dirichlet-series/blob/d2ccbb9fe73c71ff93bb0729afdcabf759f6db65/local-divisor-sums/lean/README.md)
 
 In row $n$ of a table we specify how many divisors of $n$ must belong to a set $A$. We construct a table that no set can match in full. Draw one large integer $n$ at random. One fixed set almost always matches the count at $n$. Requiring a match also at every $n/p$ for primes dividing $n$ reduces the best limiting success probability to $1/e$. Including all $n/(pq)$ for distinct prime divisors reduces it to zero. Yet after seeing $n$ we can almost always choose one set that matches all these counts exactly. Over any fixed number of consecutive integers the error counts at prime quotients for the optimal fixed set converge jointly to independent Poisson variables of mean one.
 

@@ -33,6 +33,12 @@ The difficult case is matching the quotients as well. Put $s=\lfloor T^{2/3}\rfl
 
 Our table has a nonintegral dyadic sum $\sum_{n\ge1}F(n)/2^n$. A single set explaining the whole table would give a counterexample to Erdős Problem 257. Our example admits only local explanations. The problem remains open.
 
+## Lean
+
+The [Lean formalization](https://github.com/twinheterodox/dirichlet-series/blob/d2ccbb9fe73c71ff93bb0729afdcabf759f6db65/local-divisor-sums/lean/README.md) proves all the claims in the abstract for one table. No set matches the whole table. One fixed set attains the limiting success probabilities $1$, $1/e$ and $0$, even when compared with the best choice at each scale. After seeing $n$, one set can meet the third test from $n$ through $n+\lfloor\sqrt{\log X}\rfloor$ with probability tending to one.
+
+The proof constructs a different table and uses no extra mathematical assumptions. The particular construction in Theorem 1, the results on lists, errors, prime powers, longer windows and growing depth, the joint Poisson law and the dyadic sum are outside the formalization.
+
 ## Reproduction
 
 From this directory run `python3 tools/build_paper.py` with Python 3.10 or later, pdfLaTeX with New TX fonts and microtype, and Poppler’s `pdfinfo`. The script compares two fresh builds, creates the verification archive twice and replays the packaged checks in isolation. See the [build record](paper/build-record.json).

@@ -1248,6 +1248,19 @@ directory run
   \texttt{python3 -I check.py | diff -u expected-output.txt -}
 \end{center}
 
+\section*{Lean}
+The \href{https://github.com/twinheterodox/dirichlet-series/blob/d2ccbb9fe73c71ff93bb0729afdcabf759f6db65/local-divisor-sums/lean/README.md}{Lean formalization} proves the existence claim
+in the abstract by constructing a different table. No set matches it
+everywhere. One fixed set attains the limiting probabilities
+\(1,1/e,0\) for the three tests. These limits remain optimal even if
+the set may depend on \(X\). After the draw, with probability tending
+to one, a single set matches the third test throughout the window
+from \(n\) to \(n+\lfloor\sqrt{\log X}\rfloor\).
+The proof requires no additional mathematical assumptions.
+It does not verify the particular construction in Theorem~1 or
+the stronger results on lists, errors, prime powers, longer windows,
+growing depth, the joint Poisson law or the dyadic sum.
+
 \begin{thebibliography}{9}
 \bibitem{graph} P.~Erd\H{o}s,
 \href{https://users.renyi.hu/~p_erdos/1967-06.pdf}{Gr\'afok p\'aros k\"or\"ulj\'ar\'as\'u r\'eszgr\'afjair\'ol},
